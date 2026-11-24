@@ -1,94 +1,139 @@
-# Page Bagels & Deli — pickup ordering prototype
+# Page Bagels & Deli
 
-Phase 1 is a local, buildless demo. Open **index.html** in a current browser. No installation, account, build step, or internet connection is needed. The existing cream/terracotta branding, hero, catering, address, hours, map, and delivery links are preserved.
+A responsive bagel shop and deli website built with HTML, CSS, and vanilla JavaScript. It combines a browsable menu, catering and store information, and an interactive pickup-ordering demo in a static site with no build step.
 
-**No real order is sent, no payment is collected, and no pickup slot is reserved.** The 12 menu items and prices were transcribed from the existing site's **sample menu**, not verified against the restaurant's actual menu. Keep all demo/sample notices until a separately tested production system exists.
+> **Demo status:** Menu items and prices are samples, and business details need owner review. Checkout generates a local preview only. No order is sent, no payment is collected, and no pickup time is reserved.
 
-## Try it with your father
+## Features
 
-1. Open `index.html` and choose **Try pickup demo** or **Explore the menu**.
-2. Choose **Customize & add** on Bacon, egg & cheese. Choose Bagel or Roll, optionally request no cheese, add item instructions, and choose quantity.
-3. Add the same item with a different bread or instruction. It becomes a separate cart entry. Identical choices and trimmed instructions merge, up to 20 units per entry.
-4. Open the floating **Demo cart**. Increase/decrease quantities or remove a line. Refresh the page to check persistence.
-5. Continue to **Demo checkout**. Try submitting blank fields to see validation, then use `Demo Guest` and `212-555-0100`.
-6. Choose an ASAP preference or request a later time. The latter is free-text only, not a booked slot or operational promise.
-7. Select **Preview demo confirmation**. Check the demo number, customer name, items, estimated total, and pickup preference. Nothing is sent to the restaurant. The cart is retained so you can repeat the demo.
+- Responsive layout with mobile navigation, a cream and terracotta color palette, and an illustrated hero placeholder.
+- Filterable menu with 12 sample items across breakfast, sandwiches, and sides and drinks.
+- Product customization with item-specific options, special instructions, and quantities.
+- Shopping cart with quantity controls, separate customized items, and browser storage persistence.
+- Demo checkout with customer validation, pickup preferences, and a confirmation preview.
+- Catering, store hours, contact information, map links, and external delivery links.
+- Keyboard focus styles, labeled controls, native modal dialogs, and live status messages.
+- A readable static menu when JavaScript is disabled.
 
-Cart storage belongs to the current browser and origin/path behavior. `file://`, `localhost`, and `127.0.0.1` may have different carts. If local storage is blocked or full, a visible notice explains that the cart will only last for the current page. For predictable development storage, optionally run:
+## Tech stack
+
+| Technology | Use |
+| --- | --- |
+| HTML5 | Page structure, static menu fallback, and forms |
+| CSS3 | Responsive layouts, theme variables, and component styles |
+| Vanilla JavaScript | Navigation, menu rendering, cart logic, and demo checkout |
+| Local Storage | Cart persistence in the current browser |
+| Node.js built-in test runner | Dependency-free tests for menu and cart behavior |
+
+The website runs entirely in the browser. It has no framework, package installation, backend, database, or payment integration. Node.js is only needed to run the tests and JavaScript syntax checks.
+
+## Run locally
+
+Download or clone this repository, then open `index.html` in a modern browser. No installation or build command is required.
+
+For a local HTTP preview with a consistent storage origin, run this command from the project folder with Python 3 installed:
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8765`. Stop the server with Ctrl+C. This is a local development server, not production hosting.
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Stop the server with `Ctrl+C`.
 
-## Files and responsibilities
+The page and pickup demo use local assets. External map and delivery destinations require an internet connection. Ordering requires JavaScript and a browser that supports native `<dialog>` elements.
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Business copy, existing static menu fallback, modal markup, checkout form, demo notices, local script loading. |
-| `styles.css` | Original design and breakpoints, with a commented pickup-demo section for forms, cart, buttons, and dialogs. |
-| `script.js` | Existing navigation, menu filters, delivery/contact placeholders, copyright year. |
-| `menu-data.js` | Canonical interactive menu, per-product options, integer-cent prices, availability, optional image, demo settings. |
-| `cart.js` | Pure validation, line identity, merging, pricing, storage recovery, tax estimates, and customer validation. |
-| `ordering.js` | Menu rendering, modal interaction, cart persistence, demo checkout, local confirmation. No network submission. |
-| `store-placeholder.svg` | Existing illustrated store image, unchanged. |
-| `tests/cart.test.js` | Dependency-free Node tests for data and cart rules. |
-| `docs/ORDERING-ARCHITECTURE.md` | Proposed production backend, authenticated admin, sourced Toast research, and launch milestones. |
-| `docs/TESTING.md` | Verified checks, known limits, and a manual regression checklist. |
+## Try the pickup demo
 
-Classic deferred scripts are intentional: ES module fetch restrictions can complicate opening a site directly from disk. `cart.js` has no DOM dependency, so it can also be tested with Node. No React, package manager, runtime dependency, API credential, database, or payment SDK was added.
+1. Select **Try pickup demo** or **Explore the menu**.
+2. Choose **Customize & add** on an item, select any required options, and add it to the cart.
+3. Add another variation or adjust quantities in **Demo cart**. Identical choices and trimmed instructions merge; different choices or instructions create separate entries.
+4. Refresh the page to check that the cart persists.
+5. Continue to **Demo checkout** and enter sample details, such as `Demo Guest` and `212-555-0100`.
+6. Choose an ASAP preference or enter a later pickup request, then select **Preview demo confirmation**.
 
-## Edit menu items and options
+The confirmation is generated locally, and the cart is retained so the demo can be repeated. Pickup preferences are requests only. Totals show **Estimated total before tax** while tax is unconfigured.
 
-Edit `menu-data.js` for the live menu. Each product has a unique stable `id`, `name`, `category`, `description`, `priceCents`, `image` (local filename or `null`), `available`, `taxable`, `allowInstructions`, and `optionGroups`. `pricePrefix` preserves starting-price wording. For example, $7.50 is `750`, never `7.50`.
+## Project structure
 
-- Existing categories are `breakfast`, `sandwiches`, and `sides`. A new category also needs a matching group and filter in `index.html`.
-- To add a product, copy a product object, give it a new ID, and edit its real details. To remove it from ordering, set `available: false` (shows Sold out) or remove the object. Saved unavailable or invalid entries are dropped with a visible review message on reload.
-- Images are optional; use local filenames and put the actual image in the folder. Do not insert credentials or tracking URLs.
-- Keep the static `.menu-item` articles in `index.html` in sync as the readable no-JavaScript fallback. These are replaced from data when ordering initializes. This intentional duplication avoids a build dependency; a future server can render both from one database.
-- Do not change IDs for simple name/price edits. Prices are recalculated from current menu data, not trusted from storage.
+```text
+.
+├── index.html                    # Page content, static menu, and dialogs
+├── styles.css                    # Theme, responsive layout, and ordering styles
+├── script.js                     # Navigation, filters, and placeholder links
+├── menu-data.js                  # Sample catalog, options, and configuration
+├── cart.js                       # Validation, pricing, merging, and storage recovery
+├── ordering.js                   # Menu UI, cart persistence, and demo checkout
+├── store-placeholder.svg         # Illustrated hero placeholder
+├── tests/
+│   └── cart.test.js              # Menu and cart logic tests
+└── docs/
+    ├── ORDERING-ARCHITECTURE.md   # Proposed production architecture and roadmap
+    └── TESTING.md                 # Recorded checks, limitations, and manual checklist
+```
 
-Each product's `optionGroups` defines its own controls. A group has `id`, `name`, `type` (`single` for a select or `multi` for checkboxes), `required`, and `choices`. Each choice has a unique ID within its group, a display `name`, and an integer `priceCents` surcharge. Use stable, simple lowercase IDs. Required single choices have an empty prompt; required multiple choices need at least one selection. Optional groups can be left as described.
+Scripts use classic deferred loading so the site can also run directly from disk. The menu data and cart logic expose CommonJS exports for Node.js tests.
 
-The supplied choices only reference bread/ingredients already named in the sample menu. No extra topping price, cheese variety, bagel variety, or egg preparation has been invented. Add owner-confirmed choices and surcharges in this schema later; the renderer and calculator already support them. Until then, free-text requests are **not priced extras** and do not promise availability. Build-your-own, deli salads, and chips/drinks still need a real catalog of choices before launch.
+## Customization
 
-`config.orderingEnabled: false` disables new additions and checkout in the demo. It is a local configuration flag, not a secure operational/admin control. `config.demo` documents the current mode; changing it does not enable real payments or submission.
+### Business details and design
 
-## Tax and estimates
+Edit `index.html` to update the business name, page metadata, catering copy, address, hours, phone number, and map and delivery links. Search for `EDIT:` comments to find common editing points. Review the existing details before publishing; some links are still placeholders.
 
-`config.tax` and each product's `taxable` flag start as `null`. Unknown tax is displayed as **Not configured**, with **Estimated total before tax**; it is never presented as a confirmed tax-free total. Unconfigured extras are excluded.
+Replace `store-placeholder.svg` with a store photo, update the image's `src` and alt text, and remove its placeholder caption. Adjust colors and fonts through the `:root` variables in `styles.css`.
 
-After the restaurant's actual tax rules are confirmed, the simple demo calculation accepts `tax: { label: 'Sales tax', rateBasisPoints: <confirmed integer> }` and boolean `taxable` flags on every relevant product. One basis point is 0.01 percentage point. The calculator rounds once on the taxable subtotal. This is a limited demonstration of configuration, not tax advice or a production tax engine. Product-specific exemptions, modifier taxability, jurisdiction rules, and legally required rounding must be implemented/verified server-side before launch.
+### Menu and product options
 
-## Business details and appearance
+Edit `menu-data.js` to change the interactive menu. Each product defines a stable `id`, name, category, description, price, availability, optional image, taxability, instructions setting, and option groups.
 
-Edit business text, catering, address, phone, hours, and outbound links in `index.html`. Those details are carried over unchanged from your current files and still need owner review. The existing phone link remains a `#` placeholder; set an owner-confirmed `tel:` destination to activate it. Existing configured delivery links remain outbound services and are separate from the direct pickup demo.
+- Store prices and option surcharges as integer cents: `$7.50` becomes `750`.
+- Keep product and option IDs stable when changing display names or prices.
+- Set `available: false` to display an item as sold out.
+- Use `single` option groups for select controls and `multi` groups for checkboxes. Each group can require a selection.
+- Keep the static `.menu-item` articles in `index.html` synchronized with the catalog for visitors without JavaScript.
+- Adding a category also requires a matching menu group and filter in `index.html`.
 
-Replace `store-placeholder.svg` in the hero's `src` with your photo filename, update the alt text, and remove the placeholder caption when ready. Change colors and fonts in the `:root` variables in `styles.css`. Ordering styles reuse those variables; the original responsive page remains intact.
+Saved carts are checked against the current catalog on reload. Invalid or unavailable entries are removed with a review notice, and prices are recalculated from current menu data.
 
-The previous `.gitignore` excluded `README.md`; that rule was removed so the guide can be committed with the project.
+Free-text instructions do not add priced extras or guarantee availability. Replace the sample menu and incomplete option lists with owner-confirmed products, choices, and prices before real use.
 
-Two existing issues were repaired: the missing `delivery-note` status element (which caused a JavaScript error) is restored, and the navigation's `Our shop` link now points to the existing visit section instead of missing `#about`.
+### Ordering and tax settings
 
-## Privacy and accessibility
+Set `config.orderingEnabled` to `false` in `menu-data.js` to disable new additions and checkout. This is a local demo setting, not an authenticated store control. Changing `config.demo` does not enable real ordering.
 
-Only product IDs, option IDs, quantities, and item instructions are saved under `page-bagels-demo-cart-v1`. Avoid personal details in item instructions. Contact information and pickup instructions stay in page memory/DOM and are cleared when closing the cart or refreshing; browser-managed autofill is outside this app's storage. There are no card fields and no order-submission requests.
+Tax configuration and product `taxable` flags initially use `null`, which means unknown rather than tax-free. The demo supports a configured `rateBasisPoints` and boolean product taxability flags, with rounding on the taxable subtotal. Production tax calculation and validation still require server-side implementation and review.
 
-Text is inserted with `textContent`, not interpreted as HTML. Restored carts are validated, unknown fields/prices ignored, and quantities are bounded (20 per entry; 50 entries). These browser checks are usability safeguards, not a production security boundary.
+## Data handling
 
-Native modal dialogs provide focus containment and Escape handling, with focus restored to the opener. Controls have labels, keyboard focus styles, readable text, and touch targets. Checkout uses associated field errors and a focused error summary; cart updates have a live region. The menu remains readable without JavaScript; ordering requires JavaScript and a current browser supporting `<dialog>`.
+Cart data is stored under `page-bagels-demo-cart-v1` in Local Storage. It contains product IDs, selected option IDs, quantities, and item instructions. Avoid including personal information in item instructions.
 
-## Validation and next steps
+Customer contact details and pickup instructions remain in page memory and form fields; the app clears them when the cart closes or the page refreshes. Browser autofill is managed separately by the browser. There are no card fields or order-submission requests.
 
-With Node installed, run:
+If browser storage is unavailable, a notice explains that the cart may disappear on refresh. `file://`, `localhost`, and `127.0.0.1` can have different storage behavior or separate carts.
+
+User-entered text is displayed as text rather than HTML. Restored cart entries are validated, with limits of 20 units per entry and 50 entries per cart. These client-side checks support the demo; a production backend must independently validate orders and prices.
+
+## Testing
+
+With a recent Node.js version installed, run the existing test suite:
 
 ```sh
 node --test tests/cart.test.js
+```
+
+Check JavaScript syntax:
+
+```sh
 node --check script.js
 node --check menu-data.js
 node --check cart.js
 node --check ordering.js
 ```
 
-See [test evidence and checklist](docs/TESTING.md). See [architecture and Toast plan](docs/ORDERING-ARCHITECTURE.md) for the path to December 31, 2026. First collect the real menu/options, tax decisions, pickup hours/capacity, and restaurant notification workflow. Then choose hosted Toast ordering or a custom backend and payment provider. Neither production integration is implemented here.
+The tests cover catalog data, customized-item merging, storage recovery, current-price recalculation, quantity and option validation, tax estimates, modifier surcharges, customer validation, and empty-cart totals.
+
+See [testing notes](docs/TESTING.md) for recorded browser checks, known coverage limits, and a manual regression checklist.
+
+## Production roadmap
+
+The current implementation is a frontend prototype. Real pickup ordering still needs a verified menu and business information, server-side order validation and storage, payment processing, pickup availability, restaurant notifications, and authenticated administration.
+
+See [ordering architecture and roadmap](docs/ORDERING-ARCHITECTURE.md) for proposed implementation stages and Toast integration research. These integrations are planned, not implemented.
