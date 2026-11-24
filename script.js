@@ -1,6 +1,7 @@
 /*
  * SMALL WEBSITE INTERACTIONS
- * Edit your business text, menu, prices, hours, and links in index.html.
+ * Edit business text, hours, links, and the no-JS menu fallback in index.html.
+ * Edit the interactive menu and prices in menu-data.js.
  * Edit colors, spacing, and fonts in styles.css.
  * This file handles the mobile navigation, menu filters, and unfinished links.
  * No installation or build tools required: open index.html in a browser.

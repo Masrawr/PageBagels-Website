@@ -218,3 +218,391 @@ address { font-style: normal; font-size: 16px; line-height: 1.8; margin-bottom: 
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* PICKUP DEMO — uses the existing cream, ink, terracotta, and serif branding. */
+
+.pickup-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: var(--white);
+}
+
+.demo-label {
+  display: inline-block;
+  color: var(--accent-dark);
+  font-size: .875rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.pickup-intro h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.75rem;
+  margin-block: 8px;
+}
+
+.pickup-intro p, .ordering-notice {
+  font-size: 1rem;
+}
+
+.ordering-notice {
+  background: #efe7d7;
+  border-radius: 4px;
+  padding: 16px;
+  margin-block: 16px;
+}
+
+.pickup-intro .button, .order-dialog .button, .floating-cart {
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.menu-item .item-heading h4, .menu-item .price {
+  font-size: 1rem;
+}
+
+.menu-item p {
+  font-size: .9375rem;
+}
+
+.menu-filters .filter-button {
+  min-height: 44px;
+  font-size: .875rem;
+}
+
+.add-item-button {
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.add-item-button:hover {
+  background: #f6e8df;
+}
+
+button:disabled, button[aria-disabled="true"] {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.menu-product-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+
+.floating-cart {
+  position: fixed;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 12;
+  border-radius: 50px;
+  box-shadow: 0 6px 24px #182c3733;
+  gap: 14px;
+  background: var(--ink);
+}
+
+.floating-cart:hover {
+  background: #294653;
+}
+
+[data-cart-count] {
+  border-radius: 50%;
+  min-width: 26px;
+  padding: 1px 7px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: center;
+}
+
+body:has(.floating-cart:not([hidden])) .site-footer {
+  padding-bottom: 100px;
+}
+
+.ordering-modal-open {
+  overflow: hidden;
+}
+
+.order-dialog {
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 80px #182c3740;
+}
+
+.order-dialog::backdrop {
+  background: #10232bb3;
+}
+
+.cart-dialog {
+  width: min(620px, calc(100% - 24px));
+}
+
+.dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.order-dialog h2 {
+  font-size: 2.25rem;
+  letter-spacing: -.06rem;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.order-dialog p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.order-dialog label, .order-dialog legend {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 7px;
+}
+
+.order-dialog label span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.order-dialog input:not([type="checkbox"]), .order-dialog select, .order-dialog textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #89918b;
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.order-dialog textarea {
+  resize: vertical;
+}
+
+.order-dialog select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%23182c37' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 40px;
+}
+
+.order-dialog :is(input, textarea, select):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.order-dialog [aria-invalid="true"] {
+  border: 2px solid var(--accent-dark);
+}
+
+.order-dialog fieldset {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 16px 0;
+  padding: 0 16px 12px;
+}
+
+.order-dialog legend {
+  padding-inline: 5px;
+}
+
+.order-dialog .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.checkbox-label input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+
+.order-dialog .form-help {
+  font-size: .875rem;
+  color: var(--muted);
+  margin-block: 10px;
+}
+
+.form-error {
+  color: var(--accent-dark);
+  font-size: .9375rem;
+  font-weight: 600;
+  margin-block: 10px;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.quiet-button {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px;
+  font-size: .9375rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.cart-line {
+  border-bottom: 1px solid var(--line);
+  padding-block: 22px;
+}
+
+.line-summary {
+  margin-block: 14px;
+  overflow-wrap: anywhere;
+}
+
+.line-summary h3 {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.line-summary p {
+  font-size: .9375rem;
+  color: var(--muted);
+}
+
+.line-summary .line-price {
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.cart-line-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.quantity-value {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.remove-item {
+  margin-left: auto;
+  color: var(--accent-dark);
+}
+
+.order-totals {
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+  margin-top: 20px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.total-row strong {
+  white-space: nowrap;
+}
+
+.total-row:nth-child(3) {
+  padding-top: 12px;
+  font-size: 1.125rem;
+}
+
+.empty-cart {
+  padding-block: 32px;
+  color: var(--muted);
+}
+
+.confirmation-mark {
+  font-size: 3rem;
+  color: var(--accent);
+}
+
+.demo-order-number {
+  font-weight: 800;
+  letter-spacing: .05em;
+  margin-block: 20px;
+}
+
+@media (max-width: 650px) {
+  .order-dialog {
+    padding: 20px;
+  }
+
+  .floating-cart {
+    left: 18px;
+    right: 18px;
+    justify-content: space-between;
+  }
+
+  .pickup-intro {
+    padding: 20px;
+  }
+
+  .pickup-intro .button {
+    width: 100%;
+  }
+
+  .total-row {
+    gap: 12px;
+  }
+
+}

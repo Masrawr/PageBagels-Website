@@ -11,6 +11,9 @@
   <meta name="theme-color" content="#182c37">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="menu-data.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="ordering.js" defer></script>
 </head>
 
 <body>
@@ -31,9 +34,9 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#menu">Deli menu</a>
         <a href="#catering">Catering</a>
-        <a href="#about">Our shop</a>
+        <a href="#visit">Our shop</a>
         <a href="#visit">Visit &amp; contact</a>
-        <a class="button button-small" href="#order">Order online <span aria-hidden="true">↗</span></a>
+        <a class="button button-small" href="#menu">Try pickup demo</a>
       </nav>
     </div>
   </header>
@@ -77,6 +80,13 @@
         <p>From your first coffee to your lunch break.<br><span class="sample-note">All items and prices below are
             samples.</span></p>
       </div>
+      <div class="pickup-intro">
+        <div><span class="demo-label">PICKUP DEMO</span><h3>Your favorites, ready for your cart.</h3>
+          <p>Try a sample order. Nothing is sent to the deli and no payment is taken.</p></div>
+        <button class="button" type="button" data-open-cart hidden>View cart <span data-cart-count>0</span></button>
+      </div>
+      <noscript><p class="ordering-notice">Enable JavaScript to try the pickup demo. The sample menu is available below.</p></noscript>
+      <p id="ordering-notice" class="ordering-notice" role="status" hidden></p>
       <!-- EDIT: Keep each filter's data-filter value matched to its menu group's data-category. -->
       <div class="menu-filters" role="group" aria-label="Filter deli menu">
         <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">Full menu</button>
@@ -87,7 +97,8 @@
       </div>
       <p class="sr-only" id="menu-status" role="status" aria-live="polite"></p>
       <div class="menu-grid">
-        <!-- EDIT: Duplicate a menu-item article to add an item. All names, descriptions, and prices are below. -->
+        <!-- No-JavaScript menu fallback. Live ordering renders menu-data.js into these groups.
+             Keep this readable fallback in sync when editing the canonical menu. -->
         <section class="menu-group" data-category="breakfast" aria-labelledby="breakfast-heading">
           <div class="menu-group-heading"><span class="category-number">01</span>
             <h3 id="breakfast-heading">Bagels &amp; breakfast</h3>
@@ -180,8 +191,8 @@
           </div>
         </section>
       </div>
-      <p class="menu-disclaimer">Replace this line with your tax information, pricing policy, and any menu notes. Please
-        tell us about any food allergies when ordering.</p>
+      <p class="menu-disclaimer">Demo prices only. Tax is not configured; estimates exclude tax and any unconfigured extras. Please
+        discuss food allergies with the deli before placing a real order.</p>
     </section>
 
     <section class="catering-section" id="catering" aria-labelledby="catering-heading">
@@ -243,6 +254,7 @@
             rel="noopener noreferrer"><span><strong>Grubhub</strong><small class="delivery-status">Delivery with
                 Grubhub</small></span><span aria-hidden="true">↗</span></a>
         </div>
+        <p id="delivery-note" class="delivery-note" role="status"></p>
 
       </div>
     </section>
@@ -294,6 +306,75 @@
     </section>
 
   </main>
+
+  <!-- Native modal dialogs provide focus containment and Escape support. -->
+  <dialog id="product-dialog" class="order-dialog" aria-labelledby="product-title">
+    <div class="dialog-top"><span class="demo-label">MAKE IT YOURS · DEMO</span><button type="button" class="quiet-button" data-close-dialog aria-label="Close item options">Close</button></div>
+    <h2 id="product-title"></h2>
+    <p id="product-description"></p>
+    <p class="form-help">Sample choices only. Other requests and any extra charges need deli confirmation.</p>
+    <form id="product-form">
+      <div id="product-options"></div>
+      <label for="item-instructions">Item instructions <span>(optional)</span></label>
+      <textarea id="item-instructions" maxlength="300" rows="2" placeholder="Bagel type, preparation, or another request"></textarea>
+      <p class="form-help">Saved with your cart on this device. Do not include personal or payment details.</p>
+      <label for="item-quantity">Quantity</label>
+      <input id="item-quantity" type="number" inputmode="numeric" min="1" max="20" value="1" required>
+      <p id="product-error" class="form-error" role="alert"></p>
+      <button class="button full-width" id="add-to-cart" type="submit">Add to demo cart</button>
+    </form>
+  </dialog>
+
+  <dialog id="cart-dialog" class="order-dialog cart-dialog" aria-labelledby="cart-title">
+    <div class="dialog-top"><span class="demo-label">PICKUP DEMO</span><button type="button" class="quiet-button" data-close-dialog aria-label="Close cart">Close</button></div>
+    <div id="cart-step">
+      <h2 id="cart-title" tabindex="-1">Your pickup cart</h2>
+      <p class="form-help">Sample order · no payment or restaurant submission.</p>
+      <div id="cart-items"></div>
+      <div id="cart-totals" class="order-totals"></div>
+      <p id="cart-feedback" class="form-error" role="status"></p>
+      <button type="button" class="button full-width" id="checkout-button">Continue to demo checkout</button>
+      <button type="button" class="quiet-button full-width" data-close-dialog>Keep browsing</button>
+    </div>
+    <div id="checkout-step" hidden>
+      <button type="button" class="quiet-button" id="back-to-cart">Back to cart</button>
+      <h2 id="checkout-title" tabindex="-1">Demo checkout</h2>
+      <p class="ordering-notice">Nothing will be submitted. Use sample contact details. No card information is requested.</p>
+      <div id="checkout-summary"></div>
+      <form id="checkout-form" novalidate>
+        <p id="checkout-errors" class="form-error" role="alert" tabindex="-1"></p>
+        <label for="customer-name">Name <span>(required)</span></label>
+        <input id="customer-name" name="customerName" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+        <p id="name-error" class="form-error"></p>
+        <label for="customer-phone">Phone number <span>(required)</span></label>
+        <input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="phone-help phone-error">
+        <p id="phone-help" class="form-help">10-digit US number, optionally starting with +1. For testing: 212-555-0100.</p>
+        <p id="phone-error" class="form-error"></p>
+        <label for="pickup-preference">Pickup preference</label>
+        <select id="pickup-preference" name="pickup"><option value="asap">As soon as possible (demo)</option><option value="later">Request a later time (demo)</option></select>
+        <div id="pickup-request-field" hidden>
+          <label for="pickup-request">Requested pickup time <span>(required for later pickup)</span></label>
+          <input id="pickup-request" maxlength="100" placeholder="For example: tomorrow around noon" aria-describedby="pickup-error">
+          <p id="pickup-error" class="form-error"></p>
+        </div>
+        <p class="form-help">No pickup slot is reserved. Ordering hours, lead times, and capacity are not configured.</p>
+        <label for="order-instructions">Pickup instructions <span>(optional)</span></label>
+        <textarea id="order-instructions" name="instructions" maxlength="500" rows="3"></textarea>
+        <p class="form-help">Contact details stay in this page only and are cleared when you close the cart or refresh.</p>
+        <button type="submit" class="button full-width">Preview demo confirmation</button>
+      </form>
+    </div>
+    <div id="confirmation-step" hidden>
+      <span class="confirmation-mark" aria-hidden="true">✦</span>
+      <h2 id="confirmation-title" tabindex="-1">Your demo order</h2>
+      <p class="ordering-notice"><strong>No real order has been placed.</strong> No payment was taken. The deli has not received this order.</p>
+      <div id="confirmation-details"></div>
+      <button class="button full-width" type="button" id="finish-demo">Done — keep browsing</button>
+      <p class="form-help">Your cart is kept so you can try the demo again.</p>
+    </div>
+  </dialog>
+  <button class="button floating-cart" type="button" data-open-cart hidden>Demo cart <span data-cart-count>0</span><span id="floating-total">$0.00</span></button>
+  <p id="cart-live" class="sr-only" role="status" aria-live="polite"></p>
 
   <footer class="site-footer">
     <div class="container footer-inner"><a class="footer-brand" href="#home">PAGE BAGELS <span>&amp; DELI</span></a>
