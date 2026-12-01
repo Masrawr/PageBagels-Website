@@ -606,3 +606,70 @@ body:has(.floating-cart:not([hidden])) .site-footer {
   }
 
 }
+
+/* Supabase menu and owner studio — retain the existing paper, ink and rust palette. */
+.menu-status-pill { border: 1px solid var(--line); border-radius: 30px; padding: 10px 16px; font-size: .875rem; }
+.menu-item h4, .menu-item p, .menu-item .price, .menu-filters button, .menu-disclaimer, .sample-note { font-size: 1rem; }
+.menu-item .price { white-space: normal; text-align: right; }
+.menu-item p { margin-block: 10px 14px; }
+.order-dialog h2 { margin-block: 12px; font-size: 2rem; }
+.order-dialog fieldset { border: 1px solid var(--line); margin: 20px 0; padding: 16px; border-radius: 5px; }
+.order-dialog legend { font-weight: 700; padding-inline: 6px; }
+.order-dialog input, .order-dialog select, .admin-page input, .admin-page textarea, .admin-page select { font: inherit; max-width: 100%; }
+.order-dialog .form-help, .admin-page .form-help { font-size: .875rem; }
+.order-dialog .checkbox-label { display: flex; align-items: baseline; gap: 10px; margin-block: 12px; font-weight: 400; }
+.order-dialog .checkbox-label input { width: 18px; height: 18px; flex: 0 0 18px; }
+button:disabled { cursor: not-allowed; opacity: .6; transform: none; }
+#customization-summary { margin-block: 24px; }
+#customization-summary p { margin-top: 10px; }
+.admin-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 5%; border-bottom: 1px solid var(--line); }
+.admin-brand { font-family: var(--serif); font-size: 1.75rem; text-decoration: none; }
+.admin-brand span { font-style: italic; font-size: 1.1rem; }
+.admin-shell { width: min(1400px, 90%); margin: 60px auto; }
+.admin-shell h1 { font-family: var(--serif); font-size: clamp(2rem,4vw,3.3rem); font-weight: 500; letter-spacing: -1px; }
+.admin-shell h2 { font-size: 1.65rem; letter-spacing: -.5px; margin-bottom: 18px; }
+.admin-shell h3 { font-size: 1.2rem; margin-block: 16px; }
+.admin-panel { background: var(--white); padding: 28px; border: 1px solid var(--line); border-radius: 6px; margin-block: 24px; min-width: 0; }
+.login-panel { max-width: 500px; }
+.admin-page label { display: block; font-size: .9375rem; font-weight: 600; margin-block: 14px; }
+.admin-page input:not([type=checkbox]), .admin-page select, .admin-page textarea { display: block; width: 100%; background: white; border: 1px solid #929c9b; border-radius: 4px; padding: 11px 12px; color: var(--ink); margin-top: 7px; }
+.admin-page textarea { min-height: 110px; resize: vertical; }
+.admin-page .checkbox-label { display: flex; align-items: center; gap: 10px; }
+.admin-page .checkbox-label input { width: 18px; height: 18px; }
+.admin-page fieldset { border: 1px solid var(--line); border-radius: 5px; padding: 16px; margin-block: 24px; }
+.admin-page legend { padding-inline: 8px; font-weight: 700; }
+.admin-page button { font-size: .9375rem; }
+.admin-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-block: 28px; }
+.admin-metrics > div { border-top: 3px solid var(--accent); background: var(--white); padding: 20px; }
+.admin-metrics strong { display: block; font: 2.5rem var(--serif); }
+.admin-metrics span { display: block; margin-top: 8px; color: var(--muted); font-size: .9375rem; }
+.admin-toolbar { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.admin-layout { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.6fr); gap: 24px; align-items: start; }
+.admin-layout aside { position: sticky; top: 16px; }
+#product-list { max-height: 70vh; overflow-y: auto; }
+.admin-item { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); padding: 17px 12px; background: transparent; color: var(--ink); cursor: pointer; }
+.admin-item span { display: block; font-size: .875rem; color: var(--muted); margin-top: 6px; }
+.admin-item.selected { background: var(--paper); box-shadow: inset 3px 0 var(--accent); }
+.admin-inline { display: flex; gap: 16px; align-items: end; flex-wrap: wrap; padding-block: 10px; }
+.admin-inline label { flex: 1 1 180px; margin: 0; }
+.admin-inline button { margin-bottom: 2px; }
+.admin-review { border-top: 2px solid var(--ink); margin-top: 30px; padding-top: 15px; }
+.admin-review > button { margin: 15px 12px 12px 0; }
+.review-issue { border-left: 3px solid var(--gold); padding: 16px; background: var(--paper); margin-block: 18px; }
+.admin-page details { margin-top: 30px; }
+.admin-page summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 760px) {
+  .admin-shell { width: calc(100% - 32px); margin-block: 32px; }
+  .admin-layout, .admin-toolbar { grid-template-columns: 1fr; gap: 0; }
+  .admin-layout aside { position: static; }
+  #product-list { max-height: 280px; }
+  .admin-panel { padding: 18px; }
+  .admin-metrics { gap: 8px; }
+  .admin-metrics > div { padding: 12px; }
+  .admin-metrics strong { font-size: 2rem; }
+  .admin-metrics span { font-size: .875rem; }
+  .admin-header { padding: 18px 16px; }
+  .admin-brand { font-size: 1.3rem; }
+  .admin-header .eyebrow { font-size: .625rem; }
+  .menu-status-pill { margin-top: 14px; }
+}

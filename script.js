@@ -1,7 +1,7 @@
 /*
  * SMALL WEBSITE INTERACTIONS
  * Edit business text, hours, links, and the no-JS menu fallback in index.html.
- * Edit the interactive menu and prices in menu-data.js.
+ * Manage the interactive menu in admin.html after configuring Supabase.
  * Edit colors, spacing, and fonts in styles.css.
  * This file handles the mobile navigation, menu filters, and unfinished links.
  * No installation or build tools required: open index.html in a browser.
@@ -36,25 +36,6 @@ document.addEventListener('keydown', (event) => {
 
 window.addEventListener('resize', () => {
   if (window.innerWidth > 900) closeNavigation();
-});
-
-const filterButtons = document.querySelectorAll('.filter-button');
-const menuGroups = document.querySelectorAll('.menu-group');
-const menuStatus = document.querySelector('#menu-status');
-
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const category = button.dataset.filter;
-    filterButtons.forEach((filterButton) => {
-      const selected = filterButton === button;
-      filterButton.classList.toggle('active', selected);
-      filterButton.setAttribute('aria-pressed', String(selected));
-    });
-    menuGroups.forEach((group) => {
-      group.hidden = category !== 'all' && group.dataset.category !== category;
-    });
-    menuStatus.textContent = `Showing ${button.textContent.trim().toLowerCase()}.`;
-  });
 });
 
 // Adding a real URL in index.html enables a delivery link automatically.

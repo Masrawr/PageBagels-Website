@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Menu studio · Page Bagels &amp; Deli</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js" defer></script><script src="menu-api.js" defer></script>
+  <script src="menu-model.js" defer></script><script src="customizer.js" defer></script><script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header"><a href="index.html" class="admin-brand">Page Bagels <span>&amp; Deli</span></a><div><span class="eyebrow">MENU STUDIO</span> <button id="sign-out" class="quiet-button" hidden>Sign out</button></div></header>
+  <main class="admin-shell">
+    <div class="section-heading"><div><p class="eyebrow">GOOD FOOD. CLEAR DETAILS.</p><h1>Your menu, at a glance.</h1></div><p>Review the food. Confirm the prices.<br>Publish when it’s ready.</p></div>
+    <p id="admin-status" class="ordering-notice" role="status" aria-live="polite"></p>
+    <form id="login-form" class="admin-panel login-panel">
+      <h2>Owner sign in</h2><p>Use the account authorized for this store.</p>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <button class="button" type="submit">Sign in securely</button>
+    </form>
+    <div id="admin-workspace" hidden>
+      <div id="menu-metrics" class="admin-metrics"></div>
+      <div class="admin-toolbar"><label>Find an item<input id="search-menu" type="search" placeholder="Search food or ingredients"></label><label>Review status<select id="review-filter"><option value="all">All items</option><option value="pending">Needs review</option><option value="published">Published</option><option value="unpriced">Missing base or portion price</option></select></label></div>
+      <div class="admin-layout"><aside class="admin-panel"><h2>Food &amp; catering</h2><div id="product-list"></div></aside><section id="product-editor" class="admin-panel" aria-label="Product editor"><p>Select a product to review its details.</p></section></div>
+      <section class="admin-panel admin-categories"><h2>Menu categories</h2><p>Categories must be published separately before their products appear on the website.</p><div id="category-editor"></div><form id="new-category-form" class="admin-inline"><label>New category name<input name="name" required></label><button class="button" type="submit">Add category</button></form></section>
+      <section class="admin-panel"><h2>Source review</h2><p>Historical photographs are references for food descriptions only. Printed prices were not imported.</p><div id="source-review"></div></section>
+    </div>
+  </main>
+  <dialog id="product-dialog" class="order-dialog" aria-labelledby="product-title">
+    <div class="dialog-top"><span class="demo-label">CUSTOMER VIEW · PREVIEW</span><button type="button" class="quiet-button" data-close-dialog>Close</button></div>
+    <h2 id="product-title"></h2><p id="product-description"></p>
+    <form id="product-form"><div id="product-options"></div><label for="item-quantity">Quantity</label><input id="item-quantity" type="number" min="1" max="999" value="1" required>
+      <div id="customization-summary" class="ordering-notice" role="status" aria-live="polite"></div><button class="button full-width" type="button" disabled>Checkout unavailable</button><p class="form-help">No order is sent. Online checkout is not connected.</p>
+    </form>
+  </dialog>
+</body>
+</html>

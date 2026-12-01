@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrated bagel placeholder</title>
+  <desc id="desc">A simple toasted bagel illustration on a golden background. Replace with the store's own photograph.</desc>
+  <rect width="800" height="900" fill="#e8bb64"/>
+  <path d="M0 660 800 470v430H0Z" fill="#dca74d"/>
+  <ellipse cx="406" cy="576" rx="274" ry="145" fill="#bd853b" opacity=".35"/>
+  <ellipse cx="400" cy="520" rx="285" ry="206" fill="#f7f3e9"/>
+  <ellipse cx="400" cy="505" rx="249" ry="177" fill="none" stroke="#d9d8cb" stroke-width="3"/>
+  <path d="M402 298c-142-5-233 78-231 186 1 111 96 176 225 182 140 6 235-70 238-174 2-107-87-188-232-194Zm0 134c47 0 76 28 76 62s-33 58-78 57-77-25-76-60 31-60 78-59Z" fill="#9a582d" fill-rule="evenodd"/>
+  <path d="M402 271c-142-5-233 78-231 186 1 111 96 176 225 182 140 6 235-70 238-174 2-107-87-188-232-194Zm0 134c47 0 76 28 76 62s-33 58-78 57-77-25-76-60 31-60 78-59Z" fill="#c9823b" fill-rule="evenodd"/>
+  <path d="M215 436c19-71 82-119 164-127M470 318c60 16 103 52 123 100M206 503c19 55 68 91 123 102" fill="none" stroke="#e9ad5d" stroke-width="20" stroke-linecap="round"/>
+  <g stroke="#f7e6b2" stroke-width="8" stroke-linecap="round">
+    <path d="m284 365 10 6m39-36 6 11m42-24 10-2m45 22 5 10m57-4 9 5m49 34 5 9m29 37-6 10m-30 47 8 5m-34 45 5 9m-52 31 10 2m-63-1-5 10m-48-22-9 6m-45-29 5 8m-44-51-7 4m-12-52 9-5m29-31-2 10m80-31 8 3m121 4-4 9m26 150-8 3m-127-9 9 3m-41-169-5 8"/>
+  </g>
+</svg>
