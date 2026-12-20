@@ -16,6 +16,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - Read [transcription review](docs/MENU-REVIEW.md) for source coverage and ambiguities.
 - Read [architecture](docs/ORDERING-ARCHITECTURE.md) for schema, access boundaries and the separate future checkout service.
 - Read [validation](docs/TESTING.md) for checks and remaining limits.
+- Read [interaction design](docs/INTERACTIONS.md) for motion, feedback and accessibility behavior.
 - Read [public repository security](docs/REPOSITORY-SECURITY.md) for local commit checks, secret scanning, ignored files and email privacy. Draft menu source is still visible in this public GitHub repository.
 
 ## Files
@@ -24,6 +25,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 | --- | --- |
 | `index.html`, `styles.css`, `script.js` | Existing public design, store content, navigation and placeholder links |
 | `ordering.js` | RLS-filtered public catalog and responsive category filters |
+| `motion.js` | Shared success feedback, expanding controls, reveals and reduced-motion handling |
 | `customizer.js`, `menu-model.js` | Default ingredient removal, product-specific options, portions, quantities and pending-price handling |
 | `admin.html`, `admin.js` | Owner login, product editing, source review, categories, draft approval and publication |
 | `menu-api.js` | Supabase Auth and PostgREST requests; session access token stays in memory |

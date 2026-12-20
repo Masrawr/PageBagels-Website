@@ -1,5 +1,12 @@
 # Validation
 
+## December 20, 2026 — Interaction design
+
+- **6 interaction scenarios passed**: four menu families and category filtering; original card/dialog identity and focus restoration; immediate pending, confirmed save success and failed-save feedback; preserved editor controls and reopening invalid collapsed fields; reduced animation with repeated use, interrupted toggles and reduced-motion/storage restrictions; mobile navigation and bounded elastic dragging.
+- **6 existing DOM scenarios and 13 menu logic tests passed**. JavaScript syntax, whitespace checks and static packaging passed; `motion.js` is included in the deployment allowlist.
+- Chrome was checked through native UI automation: the actual local owner preview opened, expanded ingredients, accepted removal/choice changes and returned focus on Escape. An isolated temporary public catalog fixture verified filtering, card expansion/return and mobile navigation at 320px. The fixture did not modify source data, Supabase configuration or publication state.
+- Save requests were simulated in DOM tests. Real Supabase writes, screen-reader announcements, touch-device behavior and production network latency remain unverified. Immediate feedback is implemented; no measured network response-time guarantee is implied.
+
 ## December 20, 2026 — Public repository safeguards
 
 - Gitleaks 8.30.1 with default rules plus a Supabase server-secret rule found no secret matches in the available Git history or the tracked/nonignored working-tree snapshot. GitHub main matched the local HEAD at the start of the audit.
@@ -38,7 +45,7 @@ The PGlite tests execute PostgreSQL, but emulate Supabase's `auth.users`, `auth.
 
 ## Verification limits
 
-The browser access host was unavailable, so this run could not visually inspect desktop/mobile layouts or perform browser interaction checks. No real Supabase credentials were provided; real login, session expiry, API grants/default privileges, hosted RLS requests and deployment remain unverified. No real order/payment/provider integration exists or was tested. No photos were copied from the temporary Photos export path; source filenames and transcription provenance are retained.
+The original foundation run could not visually inspect layouts because the browser access host was unavailable. The later interaction-design checks above used native Chrome automation. No real Supabase credentials were provided; real login, session expiry, API grants/default privileges, hosted RLS requests and deployment remain unverified. No real order/payment/provider integration exists or was tested. No photos were copied from the temporary Photos export path; source filenames and transcription provenance are retained.
 
 ## Repeatable checks
 
@@ -55,9 +62,10 @@ Optional development-only dependencies (do not ship them):
 npm install --prefix /tmp/pagebagels-check --no-audit --no-fund @electric-sql/pglite jsdom
 node scripts/test-database.mjs /tmp/pagebagels-check/node_modules/@electric-sql/pglite/dist/index.js
 node scripts/test-ui.cjs /tmp/pagebagels-check/node_modules/jsdom
+node scripts/test-interactions.cjs /tmp/pagebagels-check/node_modules/jsdom
 ```
 
-Both harnesses create isolated in-memory test state. They never connect to a Supabase project, create real users, deploy migrations remotely or submit orders. The Node logic tests need no dependencies.
+These harnesses create isolated in-memory test state. They never connect to a Supabase project, create real users, deploy migrations remotely or submit orders. The Node logic tests need no dependencies.
 
 ## Before production
 

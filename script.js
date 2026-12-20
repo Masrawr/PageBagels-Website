@@ -15,12 +15,16 @@ const siteNav = document.querySelector('.site-nav');
 function closeNavigation() {
   navToggle.setAttribute('aria-expanded', 'false');
   siteNav.classList.remove('is-open');
+  document.body.classList.remove('navigation-open');
+  if(window.innerWidth<=900) MenuMotion.disclose(siteNav,false,'navigation');
 }
 
 navToggle.addEventListener('click', () => {
   const expanded = navToggle.getAttribute('aria-expanded') === 'true';
   navToggle.setAttribute('aria-expanded', String(!expanded));
   siteNav.classList.toggle('is-open', !expanded);
+  document.body.classList.toggle('navigation-open', !expanded);
+  MenuMotion.disclose(siteNav,!expanded,'navigation');
 });
 
 siteNav.querySelectorAll('a').forEach((link) => {
@@ -34,9 +38,16 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+let wasMobile=window.innerWidth<=900;
+siteNav.hidden=wasMobile;siteNav.inert=wasMobile;
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 900) closeNavigation();
+  const mobile=window.innerWidth<=900;
+  if(mobile===wasMobile)return;
+  wasMobile=mobile;navToggle.setAttribute('aria-expanded','false');siteNav.classList.remove('is-open');
+  document.body.classList.remove('navigation-open');
+  MenuMotion.disclose(siteNav,!mobile,'navigation');
 });
+document.addEventListener('click',e=>{if(!e.target.closest('.site-header')&&navToggle.getAttribute('aria-expanded')==='true')closeNavigation();});
 
 // Adding a real URL in index.html enables a delivery link automatically.
 const deliveryLinks = document.querySelectorAll('[data-delivery]');
@@ -69,4 +80,5 @@ document.querySelectorAll('[data-placeholder]').forEach((link) => {
   }
 });
 
-document.querySelector('#current-year').textContent = new Date().getFullYear();
+const currentYear=document.querySelector('#current-year');
+if(currentYear)currentYear.textContent = new Date().getFullYear();

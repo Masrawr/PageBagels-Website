@@ -3,7 +3,7 @@
   const {node}=MenuCustomizer;
   const $=s=>document.querySelector(s);
   let data, products=[], activeId=null, offline=false, busy=false;
-  const status=message=>{$('#admin-status').textContent=message;};
+  const status=(message,state='idle')=>{const el=$('#admin-status');el.textContent=message;el.dataset.state=state;if(state==='success')MenuMotion.pulse(el);};
   const field=(label,value,type='text')=>{
     const wrap=node('label',label);const input=node(type==='textarea'?'textarea':'input');
     if(type!=='textarea') input.type=type;
@@ -31,8 +31,10 @@
     const b=node('button',label,className);b.type='button';b.disabled=offline;
     b.onclick=async()=>{
       if(busy||offline) return;busy=true;b.disabled=true;
-      try {await callback();await load();status('Saved. Review the updated item before publishing.');}
-      catch(error) {status(error.message);}finally{busy=false;b.disabled=offline;}
+      MenuMotion.feedback(b,'pending','Saving…');status('Saving your change…','pending');
+      let written=false;
+      try {await callback();written=true;await load();status('Saved. Review the updated item before publishing.','success');}
+      catch(error) {status(written?`Saved, but the refreshed menu could not load. Reload to review it. ${error.message}`:error.message,'error');MenuMotion.feedback(b,'error','Try again');}finally{busy=false;b.disabled=offline;}
     };return b;
   }
   function drawList() {
@@ -43,7 +45,7 @@
     for(const p of filtered) {
       const b=node('button',undefined,`admin-item ${p.id===activeId?'selected':''}`);b.type='button';b.setAttribute('aria-pressed',String(p.id===activeId));
       b.append(node('strong',p.name),node('span',`${data.categories.find(c=>c.id===p.category_id)?.name} · ${p.published?'Published':'Draft'}`));
-      b.onclick=()=>{activeId=p.id;drawList();editProduct(p);};list.append(b);
+      b.onclick=()=>{if(busy)return;activeId=p.id;drawList();editProduct(p);MenuMotion.reveal($('#product-editor'),'editor');$('#product-editor h2').focus({preventScroll:true});if(window.innerWidth<=760)$('#product-editor').scrollIntoView?.({block:'start'});};list.append(b);
     }
     if(!filtered.length) list.append(node('p','No matching food items.'));
   }
@@ -59,7 +61,9 @@
   }
   function editProduct(p) {
     const host=$('#product-editor');host.replaceChildren();
-    host.append(node('p',`${p.published?'PUBLISHED':'DRAFT'} · ${p.review_status==='approved'?'Reviewed':'Awaiting review'}`,'eyebrow'),node('h2',p.name));
+    const heading=node('h2',p.name);heading.tabIndex=-1;
+    const stateLabel=node('p',`${p.published?'PUBLISHED':'DRAFT'} · ${p.review_status==='approved'?'Reviewed':'Awaiting review'}`,'eyebrow');
+    host.append(stateLabel,heading);
     const source=data.menu_sources.find(s=>s.id===p.source_id);
     host.append(node('p',`${source?.filename||'Owner entry'} · ${p.source_locator||''}`,'form-help'));
     const preview=node('button','Preview customization','quiet-button');preview.type='button';preview.onclick=()=>MenuCustomizer.open(p,preview,true);host.append(preview);
@@ -81,7 +85,7 @@
       for(const c of g.choices) {
         const row=node('div',undefined,'admin-inline');const cost=price(`${c.name} · additional charge ($)`,c.additional_price_cents),enabled=check('Available',c.available);
         row.append(cost.wrap,enabled.wrap);fs.append(row);choices.push({c,cost,enabled});
-      }form.append(fs);
+      }form.append(MenuMotion.disclosure(`Edit ${g.name.toLowerCase()} choices and prices`,fs));
     }
     for(const v of p.variants) {
       const fs=node('fieldset');fs.append(node('legend',`Portion: ${v.name}`));
@@ -96,9 +100,12 @@
       fields.available=check('Portion available',v.available);
       Object.values(fields).forEach(f=>fs.append(f.wrap));form.append(fs);variants.push({v,fields});
     }
-    const save=node('button','Save as draft','button');save.type='submit';save.disabled=offline;form.append(save);
+    const save=node('button','Save as draft','button');save.type='submit';save.disabled=offline;
+    const savebar=node('div',undefined,'editor-savebar');savebar.append(save,node('span',offline?'Local preview · saving unavailable':'Changes stay in draft until reviewed.','form-help'));form.append(savebar);
     form.onsubmit=async event=>{
       event.preventDefault();if(offline||busy) return;busy=true;save.disabled=true;
+      MenuMotion.feedback(save,'pending','Saving…');status('Saving your draft…','pending');form.setAttribute('aria-busy','true');form.inert=true;
+      let written=false;
       try {
         const names=[...new Set(ingredientNames.input.value.split('\n').map(s=>s.trim()).filter(Boolean))];
         const ingredients=names.map((name,sort_order)=>{
@@ -110,8 +117,12 @@
           groups:groups.map(({g,min,max})=>({id:g.id,min_selections:integer(min.input),max_selections:integer(max.input)})),
           choices:choices.map(({c,cost,enabled})=>({id:c.id,additional_price_cents:cents(cost.input),available:enabled.input.checked})),
           variants:variants.map(({v,fields})=>Object.fromEntries([['id',v.id],...Object.entries(fields).map(([k,f])=>[k,k==='available'?f.input.checked:k==='price_cents'?cents(f.input):['name','unit'].includes(k)?(f.input.value||null):integer(f.input)])]))};
-        await MenuAPI.rpc('save_menu_product',{pid:p.id,patch});await load();status('Draft saved. Check the preview, resolve review notes, then approve and publish.');
-      }catch(error){status(error.message);}finally{busy=false;save.disabled=offline;}
+        await MenuAPI.rpc('save_menu_product',{pid:p.id,patch});written=true;await load({keepEditor:true});
+        p=products.find(item=>item.id===p.id);heading.textContent=p.name;stateLabel.textContent='DRAFT · Awaiting review';
+        publish.disabled=true;publish.textContent='Publish reviewed item';
+        status('Draft saved. Check the preview, resolve review notes, then approve and publish.','success');MenuMotion.feedback(save,'success','Draft saved');
+      }catch(error){status(written?`Draft saved, but refreshing failed. Reload before reviewing. ${error.message}`:error.message,'error');MenuMotion.feedback(save,'error',written?'Reload to review':'Try again');}
+      finally{busy=false;save.disabled=offline;form.removeAttribute('aria-busy');form.inert=false;}
     };
     host.append(form);
     const issues=data.import_issues.filter(i=>i.product_id===p.id);
@@ -135,8 +146,9 @@
     gf.append(gn.wrap,kl,gc.wrap,gmin.wrap,gmax.wrap,gb);extras.append(gf);host.append(extras);
     gf.onsubmit=async event=>{
       event.preventDefault();if(offline||busy)return;busy=true;gb.disabled=true;
-      try{await MenuAPI.rpc('add_menu_option_group',{pid:p.id,group_input:{name:gn.input.value.trim(),kind:kind.value,min_selections:integer(gmin.input),max_selections:integer(gmax.input),choices:gc.input.value.split('\n').map(s=>s.trim()).filter(Boolean)}});await load();status('Option group added to draft. Set charges and review before publishing.');}
-      catch(error){status(error.message);}finally{busy=false;gb.disabled=offline;}
+      MenuMotion.feedback(gb,'pending','Adding…');status('Adding your option group…','pending');
+      try{await MenuAPI.rpc('add_menu_option_group',{pid:p.id,group_input:{name:gn.input.value.trim(),kind:kind.value,min_selections:integer(gmin.input),max_selections:integer(gmax.input),choices:gc.input.value.split('\n').map(s=>s.trim()).filter(Boolean)}});await load();status('Option group added to draft. Set charges and review before publishing.','success');}
+      catch(error){status(error.message,'error');MenuMotion.feedback(gb,'error','Try again');}finally{busy=false;gb.disabled=offline;}
     };
   }
   function drawCategories() {
@@ -148,26 +160,28 @@
     }
     $('#new-category-form button').disabled=offline;
   }
-  async function load() {
+  async function load({keepEditor=false}={}) {
     data=offline?await (await fetch('data/menu-import.json')).json():await MenuAPI.catalog(true);
     products=MenuModel.hydrate(data);$('#admin-workspace').hidden=false;
     const metrics=$('#menu-metrics');metrics.replaceChildren();
     for(const [value,label] of [[products.length,'Food items'],[products.filter(p=>p.published).length,'Published'],[data.import_issues.filter(i=>!i.resolved).length,'Review notes']]) {
       const card=node('div');card.append(node('strong',String(value)),node('span',label));metrics.append(card);
     }
-    drawList();drawCategories();if(activeId)editProduct(products.find(p=>p.id===activeId));
+    drawList();drawCategories();if(activeId&&!keepEditor)editProduct(products.find(p=>p.id===activeId));
     const review=$('#source-review');review.replaceChildren();data.import_issues.filter(i=>!i.product_id).forEach(i=>review.append(issueCard(i)));
   }
   $('#search-menu').oninput=drawList;$('#review-filter').onchange=drawList;
   $('#new-category-form').onsubmit=async event=>{
     event.preventDefault();if(offline||busy)return;busy=true;
-    try {await MenuAPI.rpc('add_menu_category',{category_name:event.target.elements.name.value.trim()});await load();event.target.reset();status('Category added as draft.');}
-    catch(error){status(error.message);}finally{busy=false;}
+    const button=event.target.querySelector('button');button.disabled=true;MenuMotion.feedback(button,'pending','Adding…');status('Adding your category…','pending');
+    try {await MenuAPI.rpc('add_menu_category',{category_name:event.target.elements.name.value.trim()});await load();event.target.reset();status('Category added as draft.','success');MenuMotion.feedback(button,'success','Category added');}
+    catch(error){status(error.message,'error');MenuMotion.feedback(button,'error','Try again');}finally{busy=false;button.disabled=offline;}
   };
   $('#login-form').onsubmit=async event=>{
     event.preventDefault();if(busy)return;busy=true;
-    try{await MenuAPI.signIn($('#email').value,$('#password').value);$('#password').value='';await load();$('#login-form').hidden=true;$('#sign-out').hidden=false;status('Signed in. Edits are saved as drafts until reviewed.');}
-    catch(error){status(error.message);}finally{busy=false;$('#password').value='';}
+    const button=event.target.querySelector('button');button.disabled=true;MenuMotion.feedback(button,'pending','Signing in…');status('Signing in…','pending');
+    try{await MenuAPI.signIn($('#email').value,$('#password').value);$('#password').value='';await load();$('#login-form').hidden=true;$('#sign-out').hidden=false;status('Signed in. Edits are saved as drafts until reviewed.','success');MenuMotion.reveal($('#admin-workspace'),'workspace');}
+    catch(error){status(error.message,'error');MenuMotion.feedback(button,'error','Try again');}finally{busy=false;button.disabled=false;$('#password').value='';}
   };
   $('#sign-out').onclick=async()=>{
     try {await MenuAPI.signOut();}catch{}finally{location.reload();}

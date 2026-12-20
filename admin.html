@@ -5,6 +5,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Menu studio · Page Bagels &amp; Deli</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="motion.js" defer></script>
   <script src="supabase-config.js" defer></script><script src="menu-api.js" defer></script>
   <script src="menu-model.js" defer></script><script src="customizer.js" defer></script><script src="admin.js" defer></script>
 </head>
@@ -29,7 +30,7 @@
   </main>
   <dialog id="product-dialog" class="order-dialog" aria-labelledby="product-title">
     <div class="dialog-top"><span class="demo-label">CUSTOMER VIEW · PREVIEW</span><button type="button" class="quiet-button" data-close-dialog>Close</button></div>
-    <h2 id="product-title"></h2><p id="product-description"></p>
+    <div id="product-context"></div><h2 id="product-title"></h2><p id="product-description"></p>
     <form id="product-form"><div id="product-options"></div><label for="item-quantity">Quantity</label><input id="item-quantity" type="number" min="1" max="999" value="1" required>
       <div id="customization-summary" class="ordering-notice" role="status" aria-live="polite"></div><button class="button full-width" type="button" disabled>Checkout unavailable</button><p class="form-help">No order is sent. Online checkout is not connected.</p>
     </form>

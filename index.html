@@ -10,6 +10,7 @@
     content="Meet your neighborhood bagel shop and deli. Explore our breakfast, lunch, and catering menus, find our hours, and order delivery.">
   <meta name="theme-color" content="#182c37">
   <link rel="stylesheet" href="styles.css">
+  <script src="motion.js" defer></script>
   <script src="script.js" defer></script>
   <script src="supabase-config.js" defer></script>
   <script src="menu-api.js" defer></script>
@@ -31,12 +32,10 @@
         <span class="brand-mark" aria-hidden="true">PB<span>✦</span></span>
         <span class="brand-name">PAGE BAGELS<span>&amp; DELI</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu <span
-          aria-hidden="true">☰</span></button>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu <span class="nav-icons" aria-hidden="true"><span class="nav-menu-icon">☰</span><span class="nav-close-icon">×</span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#menu">Deli menu</a>
         <a href="#catering">Catering</a>
-        <a href="#visit">Our shop</a>
         <a href="#visit">Visit &amp; contact</a>
         <a class="button button-small" href="#menu">Explore food menu</a>
       </nav>
@@ -94,7 +93,8 @@
           pricing information.</p>
       </noscript>
       <p id="ordering-notice" class="ordering-notice" role="status">Loading the food menu…</p>
-      <div class="menu-filters" role="group" aria-label="Filter deli menu"></div>
+      <div class="filter-rail"><div class="menu-filters" role="group" aria-label="Filter deli menu"></div></div>
+      <label class="category-picker" hidden>Choose a category<select id="menu-category"></select></label>
       <p class="sr-only" id="menu-status" role="status" aria-live="polite"></p>
       <div class="menu-grid" id="food-menu"></div>
       <p class="menu-disclaimer">Prices marked pending are awaiting confirmation. Online orders and payments are not yet
@@ -212,6 +212,7 @@
   <dialog id="product-dialog" class="order-dialog" aria-labelledby="product-title">
     <div class="dialog-top"><span class="demo-label">MAKE IT YOURS</span><button type="button" class="quiet-button"
         data-close-dialog>Close</button></div>
+    <div id="product-context"></div>
     <h2 id="product-title"></h2>
     <p id="product-description"></p>
     <form id="product-form">

@@ -9,9 +9,23 @@
   }
   const dialog=document.querySelector('#product-dialog');
   const form=document.querySelector('#product-form');
-  let product=null, preview=false, opener=null;
-  dialog.querySelector('[data-close-dialog]').onclick=()=>dialog.close();
-  dialog.addEventListener('close',()=>{document.body.classList.remove('ordering-modal-open');opener?.focus();});
+  let product=null, preview=false, opener=null, shared=null, closing=false, generation=0;
+  function close() {
+    if(closing||!dialog.open)return;closing=true;
+    const closingGeneration=generation;
+    const finish=()=>{if(closingGeneration===generation&&dialog.open)dialog.close();};
+    if(!dialog.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){finish();return;}
+    if(shared) MenuMotion.fromRect(dialog,shared.slot.getBoundingClientRect(),true).then(finish);
+    else MenuMotion.animate(dialog,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(8px)'}],MenuMotion.duration('dialog-close',140)).then(finish);
+  }
+  dialog.querySelector('[data-close-dialog]').onclick=close;
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  dialog.addEventListener('close',()=>{
+    generation++;
+    if(shared){shared.slot.replaceWith(shared.card);shared.heading.id=shared.headingId;shared=null;}
+    dialog.setAttribute('aria-labelledby','product-title');closing=false;
+    document.body.classList.remove('ordering-modal-open');opener?.focus({preventScroll:true});
+  });
   form.onsubmit=e=>e.preventDefault();
   function selection() {
     return {quantity:Number(form.querySelector('#item-quantity').value),
@@ -33,7 +47,18 @@
   }
   form.addEventListener('input',update);
   function open(p,button,isPreview=false) {
+    if(dialog.open)return;
+    generation++;
     product=p;opener=button;preview=isPreview;form.reset();
+    const card=button.closest('.menu-item'),origin=card?.getBoundingClientRect();
+    if(card) {
+      const slot=node('div',undefined,'menu-card-slot');slot.style.height=`${origin.height}px`;
+      const heading=card.querySelector('h4');shared={card,slot,heading,headingId:heading.id};
+      card.replaceWith(slot);heading.id='active-product-name';document.querySelector('#product-context').append(card);
+      dialog.setAttribute('aria-labelledby',heading.id);
+    }
+    document.querySelector('#product-title').hidden=Boolean(card);
+    document.querySelector('#product-description').hidden=Boolean(card);
     document.querySelector('#product-title').textContent=p.name;
     document.querySelector('#product-description').textContent=p.description;
     const host=document.querySelector('#product-options');host.replaceChildren();
@@ -62,7 +87,7 @@
         const label=node('label',undefined,'checkbox-label');const input=node('input');
         input.type='checkbox';input.dataset.ingredient='';input.value=i.ingredient_id;input.checked=true;input.disabled=!i.removable;
         label.append(input,document.createTextNode(i.name));fs.append(label);
-      }host.append(fs);
+      }host.append(MenuMotion.disclosure('Included ingredients · leave something off',fs));
     }
     for(const g of p.groups) {
       const fs=node('fieldset');fs.append(node('legend',g.name),node('p',`Choose ${g.min_selections}–${g.max_selections}${g.min_selections===0?' (optional)':''}.`,'form-help'));
@@ -72,9 +97,11 @@
         input.type='checkbox';input.dataset.choice='';input.value=c.id;
         input.onchange=()=>{if(input.checked&&g.max_selections===1) fs.querySelectorAll('input').forEach(other=>{if(other!==input) other.checked=false;});update();};
         label.append(input,document.createTextNode(`${c.name} · ${c.additional_price_cents===null?'charge pending':`+${root.MenuModel.money(c.additional_price_cents)}`}`));fs.append(label);
-      }host.append(fs);
+      }host.append(g.min_selections===0?MenuMotion.disclosure(`${g.name} · optional`,fs):fs);
     }
     update();dialog.showModal();document.body.classList.add('ordering-modal-open');
+    dialog.querySelector('[data-close-dialog]').focus({preventScroll:true});
+    if(card)MenuMotion.fromRect(dialog,origin);else MenuMotion.reveal(dialog,'dialog');
   }
   root.MenuCustomizer={open,node};
 })(window);

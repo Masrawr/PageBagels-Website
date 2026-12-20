@@ -12,7 +12,7 @@ function setup(page) {
   const w=dom.window;
   w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
   w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
-  w.eval(read('menu-model.js'));w.eval(read('customizer.js'));
+  w.eval(read('motion.js'));w.eval(read('menu-model.js'));w.eval(read('customizer.js'));
   return {dom,w,d:w.document};
 }
 function selectProduct(w,d,term) {
@@ -70,7 +70,7 @@ function labelled(d,text) {
     const {dom,w,d}=setup('index.html');w.MenuAPI={configured:false};await w.eval(read('ordering.js'));
     assert.equal(d.querySelectorAll('#food-menu .menu-item').length,0);
     assert.ok(d.querySelector('#ordering-notice').textContent.includes('coming soon'));
-    assert.equal(d.querySelector('#product-form button').disabled,true);
+    assert.equal(d.querySelector('#product-form button.full-width').disabled,true);
     console.log('PASS unconfigured public site does not expose draft products');dom.window.close();
   }
   {
@@ -86,7 +86,7 @@ function labelled(d,text) {
     data.products=data.products.filter(p=>p.category_id==='special-sandwiches');
     data.products.forEach(p=>Object.assign(p,{available:true,published:true,review_status:'approved',base_price_cents:999}));
     w.MenuAPI={configured:true,catalog:async()=>data};await w.eval(read('ordering.js'));
-    const category=[...d.querySelectorAll('.menu-filters button')].find(b=>b.textContent==='Special Sandwiches');
+    const category=[...d.querySelectorAll('.menu-filters button')].find(b=>b.textContent==='Lunch');
     assert.ok(category);category.click();
     assert.equal(d.querySelectorAll('#food-menu .menu-item').length,21);
     const item=[...d.querySelectorAll('#food-menu .menu-item')].find(el=>el.querySelector('h4').textContent==='Page Special');
@@ -100,7 +100,7 @@ function labelled(d,text) {
     assert.ok(d.querySelector('#customization-summary').textContent.includes('$12.99'));
     bread[0].click();
     assert.ok(d.querySelector('#customization-summary').textContent.includes('$9.99'));
-    assert.equal(d.querySelector('#product-form button').disabled,true);
+    assert.equal(d.querySelector('#product-form button.full-width').disabled,true);
     console.log('PASS special category, ingredients, confirmed bread charges and disabled checkout');dom.window.close();
   }
   {
@@ -115,7 +115,7 @@ function labelled(d,text) {
     const fillings=d.querySelectorAll('[data-choice]');assert.equal(fillings.length,2);
     fillings[1].click();assert.ok(d.querySelector('#customization-summary').textContent.includes('Nutella'));
     assert.ok(d.querySelector('#customization-summary').textContent.includes('Price pending'));
-    assert.equal(d.querySelector('#product-form button').disabled,true);
+    assert.equal(d.querySelector('#product-form button.full-width').disabled,true);
     d.querySelector('[data-close-dialog]').click();
     selectProduct(w,d,'egg-sandwiches-eggs-meat-cheese');
     [...d.querySelectorAll('#product-editor button')].find(b=>b.textContent==='Preview customization').click();

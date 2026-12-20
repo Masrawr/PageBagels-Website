@@ -2,7 +2,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const files=['index.html','admin.html','styles.css','store-placeholder.svg','script.js','ordering.js','customizer.js','admin.js','menu-api.js','menu-model.js','supabase-config.js'];
+const files=['index.html','admin.html','styles.css','store-placeholder.svg','motion.js','script.js','ordering.js','customizer.js','admin.js','menu-api.js','menu-model.js','supabase-config.js'];
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});
 for(const file of fs.readdirSync(path.join(root,'dist'))) {
   if(!files.includes(file)) throw Error(`Unexpected dist entry ${file}; review and remove it before packaging.`);
