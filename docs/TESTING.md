@@ -1,5 +1,12 @@
 # Validation
 
+## December 20, 2026 — Public repository safeguards
+
+- Gitleaks 8.30.1 with default rules plus a Supabase server-secret rule found no secret matches in the available Git history or the tracked/nonignored working-tree snapshot. GitHub main matched the local HEAD at the start of the audit.
+- **5 security tests passed**: private file ignore rules, rejection of force-added ignored files without printing contents, acceptance of ordinary menu code, rejection/redaction of a synthetic server key in JavaScript, and detection of a deleted synthetic secret in initial-commit history.
+- `.DS_Store` is untracked locally, the commit/push hooks are enabled, and future commits in this checkout use a GitHub no-reply email. Existing history is unchanged.
+- GitHub Actions configuration was prepared with read-only permissions, pinned checkout and checksum-verified Gitleaks. The hosted workflow and GitHub account/repository security settings were not changed or executed remotely.
+
 ## December 20, 2026 — Breakfast board
 
 - **13 Node menu tests passed**, including nine new breakfast dishes, nine linked reviews instead of repeated omelets/platters, two-piece stuffed toast with required filling, three-piece pancakes with optional toppings, and breakfast bread/side choices with unconfirmed charges.

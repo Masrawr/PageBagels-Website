@@ -16,6 +16,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - Read [transcription review](docs/MENU-REVIEW.md) for source coverage and ambiguities.
 - Read [architecture](docs/ORDERING-ARCHITECTURE.md) for schema, access boundaries and the separate future checkout service.
 - Read [validation](docs/TESTING.md) for checks and remaining limits.
+- Read [public repository security](docs/REPOSITORY-SECURITY.md) for local commit checks, secret scanning, ignored files and email privacy. Draft menu source is still visible in this public GitHub repository.
 
 ## Files
 
