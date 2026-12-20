@@ -27,7 +27,7 @@ function labelled(d,text) {
   {
     const {dom,w,d}=setup('admin.html');w.MenuAPI={configured:false};w.fetch=async()=>({json:async()=>structuredClone(fixture)});
     await w.eval(read('admin.js'));
-    assert.equal(d.querySelectorAll('#product-list button').length,105);
+    assert.equal(d.querySelectorAll('#product-list button').length,135);
     assert.ok(d.querySelector('#admin-status').textContent.includes('LOCAL REVIEW'));
     selectProduct(w,d,'Monte Cristo');
     assert.equal(d.querySelector('#product-editor button[type=submit]').disabled,true);
@@ -81,5 +81,47 @@ function labelled(d,text) {
     d.querySelector('#food-menu button').click();assert.equal(d.querySelector('#product-dialog').open,true);
     console.log('PASS configured catalog rendering and customer customization opening');dom.window.close();
   }
-  console.log('4 DOM scenarios passed. No visual/browser verification implied.');
+  {
+    const {dom,w,d}=setup('index.html');const data=structuredClone(fixture);
+    data.products=data.products.filter(p=>p.category_id==='special-sandwiches');
+    data.products.forEach(p=>Object.assign(p,{available:true,published:true,review_status:'approved',base_price_cents:999}));
+    w.MenuAPI={configured:true,catalog:async()=>data};await w.eval(read('ordering.js'));
+    const category=[...d.querySelectorAll('.menu-filters button')].find(b=>b.textContent==='Special Sandwiches');
+    assert.ok(category);category.click();
+    assert.equal(d.querySelectorAll('#food-menu .menu-item').length,21);
+    const item=[...d.querySelectorAll('#food-menu .menu-item')].find(el=>el.querySelector('h4').textContent==='Page Special');
+    assert.ok(item.textContent.includes('Grilled Chicken, Roast Beef'));
+    item.querySelector('button').click();
+    const bread=[...d.querySelectorAll('[data-choice]')].slice(0,3);
+    bread[1].click();
+    assert.ok(d.querySelector('#customization-summary').textContent.includes('$12.99'));
+    bread[2].click();
+    assert.equal(bread[1].checked,false);
+    assert.ok(d.querySelector('#customization-summary').textContent.includes('$12.99'));
+    bread[0].click();
+    assert.ok(d.querySelector('#customization-summary').textContent.includes('$9.99'));
+    assert.equal(d.querySelector('#product-form button').disabled,true);
+    console.log('PASS special category, ingredients, confirmed bread charges and disabled checkout');dom.window.close();
+  }
+  {
+    const {dom,w,d}=setup('admin.html');w.MenuAPI={configured:false};w.fetch=async()=>({json:async()=>structuredClone(fixture)});
+    await w.eval(read('admin.js'));
+    selectProduct(w,d,'Western');
+    assert.ok(d.querySelector('#product-editor').textContent.includes('toast is absent from the older entry'));
+    selectProduct(w,d,'Stuffed French Toast (2 Pieces)');
+    [...d.querySelectorAll('#product-editor button')].find(b=>b.textContent==='Preview customization').click();
+    assert.ok(d.querySelector('#product-dialog').textContent.includes('2 pieces'));
+    const portion=d.querySelector('[data-variant]');portion.selectedIndex=1;portion.dispatchEvent(new w.Event('change'));
+    const fillings=d.querySelectorAll('[data-choice]');assert.equal(fillings.length,2);
+    fillings[1].click();assert.ok(d.querySelector('#customization-summary').textContent.includes('Nutella'));
+    assert.ok(d.querySelector('#customization-summary').textContent.includes('Price pending'));
+    assert.equal(d.querySelector('#product-form button').disabled,true);
+    d.querySelector('[data-close-dialog]').click();
+    selectProduct(w,d,'egg-sandwiches-eggs-meat-cheese');
+    [...d.querySelectorAll('#product-editor button')].find(b=>b.textContent==='Preview customization').click();
+    assert.ok(d.querySelector('#product-dialog').textContent.includes('Home Fries'));
+    assert.ok(d.querySelector('#product-dialog').textContent.includes('Hash Brown'));
+    console.log('PASS breakfast source review, two-piece filling choices and side options');dom.window.close();
+  }
+  console.log('6 DOM scenarios passed. No visual/browser verification implied.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

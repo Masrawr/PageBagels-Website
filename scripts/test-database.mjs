@@ -27,10 +27,31 @@ try {
     grant usage on schema auth to anon, authenticated;
     insert into auth.users values('${admin}'),('${customer}');`);
   for(const file of fs.readdirSync(path.join(root,'supabase/migrations')).sort()) await db.exec(fs.readFileSync(path.join(root,'supabase/migrations',file),'utf8'));
-  const seed=fs.readFileSync(path.join(root,'supabase/seed.sql'),'utf8');await db.exec(seed);
+  const seed=fs.readFileSync(path.join(root,'supabase/seed.sql'),'utf8');
+  const historicalSeed=seed.split('-- Import batch: special-sandwiches-photo-v1')[0]+'commit;\n';
+  const sandwichSeed=seed.split('-- Import batch: breakfast-board-photo-v1')[0]+'commit;\n';
+  await db.exec(historicalSeed);
+  await check('new sandwich batch upgrades an existing import without restoring owner-deleted defaults',async()=>{
+    assert.equal((await db.query('select count(*)::int n from products')).rows[0].n,105);
+    await db.exec("update products set name='Owner corrected name' where id='egg-sandwiches-two-egg'; delete from product_ingredients where product_id='egg-sandwiches-two-egg';");
+    await db.exec(sandwichSeed);
+    assert.equal((await db.query("select count(*)::int n from products where source_id='photo-5'")).rows[0].n,21);
+    assert.equal((await db.query("select name from products where id='egg-sandwiches-two-egg'")).rows[0].name,'Owner corrected name');
+    assert.equal((await db.query("select count(*)::int n from product_ingredients where product_id='egg-sandwiches-two-egg'")).rows[0].n,0);
+    assert.equal((await db.query('select count(*)::int n from private.menu_import_batches')).rows[0].n,2);
+  });
+  await check('breakfast board upgrades the sandwich import with new dishes and linked source reviews',async()=>{
+    assert.equal((await db.query('select count(*)::int n from products')).rows[0].n,126);
+    await db.exec(seed);
+    assert.equal((await db.query("select count(*)::int n from products where source_id='photo-6'")).rows[0].n,9);
+    assert.equal((await db.query("select count(*)::int n from import_issues i join products p on p.id=i.product_id where i.source_id='photo-6' and p.source_id<>'photo-6'")).rows[0].n,9);
+    assert.equal((await db.query("select name from products where id='egg-sandwiches-two-egg'")).rows[0].name,'Owner corrected name');
+    assert.equal((await db.query("select count(*)::int n from product_ingredients where product_id='egg-sandwiches-two-egg'")).rows[0].n,0);
+    assert.equal((await db.query('select count(*)::int n from private.menu_import_batches')).rows[0].n,3);
+  });
   await db.query('insert into public.menu_admins(user_id) values($1)',[admin]);
   await check('migrations and all draft imports execute',async()=>{
-    assert.equal((await db.query('select count(*)::int n from products')).rows[0].n,105);
+    assert.equal((await db.query('select count(*)::int n from products')).rows[0].n,135);
     assert.equal((await db.query('select count(*)::int n from products where base_price_cents is not null or published')).rows[0].n,0);
   });
   await check('anonymous and ordinary authenticated users cannot read draft catalog or source reviews',async()=>{
@@ -49,6 +70,8 @@ try {
   await check('administrator can review, price, publish; public sees only visible relationships',async()=>{
     assert.equal((await role('authenticated',admin,'select menu_admin_access() ok'))[0].ok,true);
     await role('authenticated',admin,"update categories set published=true where id='breakfast-platters'");
+    await assert.rejects(()=>role('authenticated',admin,'update products set available=true,review_status=\'approved\',published=true where id=$1',[pid]),/Resolve product/);
+    await role('authenticated',admin,"update import_issues set resolved=true,resolution='Test confirmation of breakfast board overlap' where product_id=$1",[pid]);
     await role('authenticated',admin,'update products set available=true,review_status=\'approved\',published=true where id=$1',[pid]);
     assert.deepEqual((await role('anon',null,'select id from products')).map(x=>x.id),[pid]);
     assert.ok((await role('anon',null,'select * from ingredients')).length>0);
@@ -116,10 +139,14 @@ try {
     await assert.rejects(()=>role('authenticated',admin,'delete from order_items'));
   });
   await check('reimport never overwrites owner prices or corrections',async()=>{
+    await db.exec("update products set base_price_cents=1300 where id='special-sandwiches-page-special'; delete from product_ingredients where product_id='special-sandwiches-page-special'; update option_choices set additional_price_cents=400 where id='special-sandwiches-page-special-group-1-choice-2';");
     await db.exec(seed);
     assert.equal((await db.query('select base_price_cents,name from products where id=$1',[pid])).rows[0].base_price_cents,1200);
-    assert.equal((await db.query('select count(*)::int n from products')).rows[0].n,105);
+    assert.equal((await db.query('select count(*)::int n from products')).rows[0].n,135);
     assert.equal((await db.query('select count(*)::int n from product_ingredients where product_id=$1',[pid])).rows[0].n,0);
+    assert.equal((await db.query("select base_price_cents from products where id='special-sandwiches-page-special'")).rows[0].base_price_cents,1300);
+    assert.equal((await db.query("select count(*)::int n from product_ingredients where product_id='special-sandwiches-page-special'")).rows[0].n,0);
+    assert.equal((await db.query("select additional_price_cents from option_choices where id='special-sandwiches-page-special-group-1-choice-2'")).rows[0].additional_price_cents,400);
   });
   console.log(`${checks} database scenarios passed.`);
 } finally {await db.close();}

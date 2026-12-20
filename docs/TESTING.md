@@ -1,6 +1,26 @@
-# Validation — November 30, 2026
+# Validation
 
-## Verified in this run
+## December 20, 2026 — Breakfast board
+
+- **13 Node menu tests passed**, including nine new breakfast dishes, nine linked reviews instead of repeated omelets/platters, two-piece stuffed toast with required filling, three-piece pancakes with optional toppings, and breakfast bread/side choices with unconfirmed charges.
+- **14 PostgreSQL scenarios passed** with temporary PGlite, including upgrading the 126-product sandwich import to 135 products, adding cross-source product review notes, retaining owner edits/deletions, and enforcing note resolution before publication.
+- **6 DOM scenarios passed** with temporary jsdom, including the new source-review text in the existing Western editor, two-piece portion selection, Nutella filling, pending-price feedback and breakfast side controls.
+- Changed JavaScript files passed syntax checks. Every previously generated row was compared with a snapshot from before this addition and remained unchanged. The import adds nine products, one category, one source and 34 review notes; totals are 135 products, 14 categories, six sources and 137 notes. `git diff --check` passed.
+
+No live import, publication, deployment or visual browser verification was performed. Photo prices and unconfirmed choices still require owner review. Linked unresolved notes also gate public visibility of affected existing dishes.
+
+## December 20, 2026 — Special Sandwiches
+
+- **11 Node menu tests passed**, including all 21 unique special sandwiches, photo-price references, removable ingredients, required chicken/dressing alternatives, and the confirmed Roll/Wrap/Hero charges of $0/$3/$3.
+- **13 PostgreSQL scenarios passed** with temporary PGlite, including upgrading the original 105-product import to 126 products and replaying both batches without changing owner prices, option charges or intentionally removed ingredients.
+- **5 DOM scenarios passed** with temporary jsdom, including the Special Sandwiches category, 21 rendered items, ingredient descriptions, switching among bread choices and disabled checkout.
+- Changed JavaScript files passed syntax checks. All original rows in the generated JSON were compared against the prior committed import and remained unchanged; the update only adds data. `git diff --check` passed.
+
+These checks run locally with simulated database roles and API data. No live Supabase import, publication, deployment or visual browser verification was performed.
+
+## November 30, 2026 — original foundation
+
+### Verified in that run
 
 - **8 Node menu tests passed:** all 105 imports remain draft/unavailable with null prices, no beverage entries; default inclusion/removal; required and product-specific options; missing versus explicitly free charges; catering units/minimums/serving counts; unavailable variants; quantity limits; no static sample-price/checkout remnants.
 - **12 PostgreSQL scenarios passed** using a temporary PGlite instance running the actual migrations and generated seed. Tests cover anonymous/non-admin draft isolation, write denial and admin self-enrollment denial, authorized publication, relationship visibility, missing-price/choice/removal validation, unresolved-review publication rejection, portion bounds, unavailable variants, atomic edits and rollback, option/category creation, audit/history immutability and replay-safe import.

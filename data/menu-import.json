@@ -19,6 +19,16 @@
       "id": "photo-4",
       "filename": "9ab9f5c6-b6ca-4ddb-8a41-a8dd34cee2d3.jpeg",
       "description": "Breakfast sandwiches, omelets and platters"
+    },
+    {
+      "id": "photo-5",
+      "filename": "User attachment supplied 2026-12-20 (original filename unavailable)",
+      "description": "Special sandwiches: 22 printed rows, 21 unique items. Roll prices are reference only. User confirmed Wrap and Hero +$3 each on 2026-12-20, superseding the printed +$2/+$4 footer."
+    },
+    {
+      "id": "photo-6",
+      "filename": "Breakfast board attachment supplied 2026-12-20 (original filename unavailable)",
+      "description": "7 breakfast rows, 5 omelets and 6 platters. Nine new dishes and nine linked reviews of existing dishes. Home fries/hash brown modeled as sides. Prices and breakfast-specific extra charges are reference only; platter prices are cropped."
     }
   ],
   "categories": [
@@ -92,6 +102,18 @@
       "id": "catering-heros",
       "name": "Catering · Heros",
       "sort_order": 11,
+      "published": false
+    },
+    {
+      "id": "special-sandwiches",
+      "name": "Special Sandwiches",
+      "sort_order": 12,
+      "published": false
+    },
+    {
+      "id": "bagels-spreads",
+      "name": "Breakfast · Bagels & Spreads",
+      "sort_order": 13,
       "published": false
     }
   ],
@@ -1460,6 +1482,396 @@
       "available": false,
       "review_status": "pending",
       "uses_variants": true
+    },
+    {
+      "id": "special-sandwiches-reuben",
+      "source_id": "photo-5",
+      "source_locator": "Reuben",
+      "category_id": "special-sandwiches",
+      "name": "Reuben",
+      "description": "Pastrami, Swiss, Sauerkraut. Russian or 1000 Island dressing. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-blazer",
+      "source_id": "photo-5",
+      "source_locator": "Blazer",
+      "category_id": "special-sandwiches",
+      "name": "Blazer",
+      "description": "Hot Sausalito Turkey, Pepper Jack, Jalapenos, Pickles, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-americano",
+      "source_id": "photo-5",
+      "source_locator": "Americano",
+      "category_id": "special-sandwiches",
+      "name": "Americano",
+      "description": "Ham, Turkey, Cheddar, Bacon, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-cuban",
+      "source_id": "photo-5",
+      "source_locator": "Cuban",
+      "category_id": "special-sandwiches",
+      "name": "Cuban",
+      "description": "Ham, Salami, Swiss, Mustard, Pickle, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-tottenville",
+      "source_id": "photo-5",
+      "source_locator": "Tottenville",
+      "category_id": "special-sandwiches",
+      "name": "Tottenville",
+      "description": "Fried Chicken, Soppressata, Fresh Mozzarella, Cheddar, Onions, Balsamic Glaze. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-page-special",
+      "source_id": "photo-5",
+      "source_locator": "Page Special",
+      "category_id": "special-sandwiches",
+      "name": "Page Special",
+      "description": "Grilled Chicken, Roast Beef, Bacon, Cheddar, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-chop-cheese",
+      "source_id": "photo-5",
+      "source_locator": "Chop Cheese",
+      "category_id": "special-sandwiches",
+      "name": "Chop Cheese",
+      "description": "Ground Beef, Onions, Cheese, Pickles, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-mustang",
+      "source_id": "photo-5",
+      "source_locator": "Mustang",
+      "category_id": "special-sandwiches",
+      "name": "Mustang",
+      "description": "Grilled Chicken, Roast Beef, Fresh Mozzarella, Bacon, Lettuce, Tomato. Choice of dressing. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-chicken-parm",
+      "source_id": "photo-5",
+      "source_locator": "Chicken Parm",
+      "category_id": "special-sandwiches",
+      "name": "Chicken Parm",
+      "description": "Chicken Cutlet, Melted Fresh Mozzarella, Marinara Sauce. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-peter-lugar",
+      "source_id": "photo-5",
+      "source_locator": "Peter Lugar",
+      "category_id": "special-sandwiches",
+      "name": "Peter Lugar",
+      "description": "Grilled Roast Beef, Onion, Fresh Mozzarella, Peter Lugar Sauce. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-cheesestake",
+      "source_id": "photo-5",
+      "source_locator": "Cheesestake",
+      "category_id": "special-sandwiches",
+      "name": "Cheesestake",
+      "description": "Roast Beef, Onions, Peppers, Cheese. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-10307",
+      "source_id": "photo-5",
+      "source_locator": "10307",
+      "category_id": "special-sandwiches",
+      "name": "10307",
+      "description": "Fresh Mozzarella, Broccoli Rabe, Sun Dried Tomatoes, Balsamic. Grilled or fried chicken. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill",
+      "source_id": "photo-5",
+      "source_locator": "Buffalo Bill",
+      "category_id": "special-sandwiches",
+      "name": "Buffalo Bill",
+      "description": "Buffalo Chicken, Ham, Muenster, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-body-builder",
+      "source_id": "photo-5",
+      "source_locator": "Body Builder",
+      "category_id": "special-sandwiches",
+      "name": "Body Builder",
+      "description": "Grilled Chicken, Bacon, Prosciutto, Fresh Mozzarella, Roasted Peppers, Balsamic Glaze. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-hello-honey",
+      "source_id": "photo-5",
+      "source_locator": "Hello Honey",
+      "category_id": "special-sandwiches",
+      "name": "Hello Honey",
+      "description": "Honey Turkey, Ham, Muenster, Pepper Jack, Roasted Peppers, Hot Honey. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-yankees",
+      "source_id": "photo-5",
+      "source_locator": "Yankees",
+      "category_id": "special-sandwiches",
+      "name": "Yankees",
+      "description": "Ham, Turkey, Salami, Roast Beef, Roasted Pepper, Provolone. Balsamic or choice of dressing. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-italiano",
+      "source_id": "photo-5",
+      "source_locator": "Italiano",
+      "category_id": "special-sandwiches",
+      "name": "Italiano",
+      "description": "Prosciutto, Soppressata, Mortadella, Fresh Mozzarella, Roasted Peppers, Balsamic Glaze. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-siscilian",
+      "source_id": "photo-5",
+      "source_locator": "Siscilian",
+      "category_id": "special-sandwiches",
+      "name": "Siscilian",
+      "description": "Salami, Fresh Mozzarella, Olives, Giardiniera, Parsley, Lettuce. Italian or Caesar dressing. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser",
+      "source_id": "photo-5",
+      "source_locator": "Hail Ceaser",
+      "category_id": "special-sandwiches",
+      "name": "Hail Ceaser",
+      "description": "Chicken Cutlet, Provolone, Bacon, Caesar Dressing, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-don-carleone",
+      "source_id": "photo-5",
+      "source_locator": "Don Carleone",
+      "category_id": "special-sandwiches",
+      "name": "Don Carleone",
+      "description": "Hot Capocollo, Fresh Mozzarella, Cherry Peppers, Balsamic Glaze, Olive Oil. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "special-sandwiches-god-father",
+      "source_id": "photo-5",
+      "source_locator": "God Father",
+      "category_id": "special-sandwiches",
+      "name": "God Father",
+      "description": "Prosciutto, Soppressata, Mortadella, Capocollo, Fresh Mozzarella, Sun Dried Peppers, Lettuce, Balsamic Glaze. Served on a roll; Wrap or Hero +$3.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "bagels-spreads-cream-cheese",
+      "source_id": "photo-6",
+      "source_locator": "Printed item cream-cheese",
+      "category_id": "bagels-spreads",
+      "name": "Cream Cheese Bagel / Roll",
+      "description": "Cream Cheese on your choice of bagel or roll.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "bagels-spreads-butter",
+      "source_id": "photo-6",
+      "source_locator": "Printed item butter",
+      "category_id": "bagels-spreads",
+      "name": "Butter Bagel / Roll",
+      "description": "Butter on your choice of bagel or roll.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "bagels-spreads-flavored-cream-cheese",
+      "source_id": "photo-6",
+      "source_locator": "Printed item flavored-cream-cheese",
+      "category_id": "bagels-spreads",
+      "name": "Flavored Cream Cheese Bagel",
+      "description": "Bagel with flavored cream cheese. Flavor selection pending confirmation.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese",
+      "source_id": "photo-6",
+      "source_locator": "Printed item eggs-cheese",
+      "category_id": "egg-sandwiches",
+      "name": "Eggs & Cheese on Bagel / Roll",
+      "description": "Eggs & Cheese on Bagel / Roll. Wrap, hero and croissant alternatives; optional home fries or hash brown. Choices and charges pending review.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat",
+      "source_id": "photo-6",
+      "source_locator": "Printed item eggs-meat",
+      "category_id": "egg-sandwiches",
+      "name": "Eggs & Meat on Bagel / Roll",
+      "description": "Eggs & Meat on Bagel / Roll. Wrap, hero and croissant alternatives; optional home fries or hash brown. Choices and charges pending review.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese",
+      "source_id": "photo-6",
+      "source_locator": "Printed item eggs-meat-cheese",
+      "category_id": "egg-sandwiches",
+      "name": "Eggs, Meat & Cheese",
+      "description": "Eggs, Meat & Cheese. Wrap, hero and croissant alternatives; optional home fries or hash brown. Choices and charges pending review.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "breakfast-platters-deluxe-combination",
+      "source_id": "photo-6",
+      "source_locator": "Printed item deluxe-combination",
+      "category_id": "breakfast-platters",
+      "name": "Deluxe Breakfast Combination",
+      "description": "French toast / pancakes, 2 eggs and 1 choice of meat. Breakfast base pending confirmation.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": false
+    },
+    {
+      "id": "breakfast-platters-stuffed-french-toast-two-piece",
+      "source_id": "photo-6",
+      "source_locator": "Printed item stuffed-french-toast-two-piece",
+      "category_id": "breakfast-platters",
+      "name": "Stuffed French Toast (2 Pieces)",
+      "description": "2 pieces stuffed with cream cheese or Nutella.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": true
+    },
+    {
+      "id": "pancakes-three-piece",
+      "source_id": "photo-6",
+      "source_locator": "Printed item three-piece",
+      "category_id": "pancakes",
+      "name": "Pancakes (3 Pieces)",
+      "description": "3 pancakes; optional chocolate chips or blueberries.",
+      "base_price_cents": null,
+      "published": false,
+      "available": false,
+      "review_status": "pending",
+      "uses_variants": true
     }
   ],
   "ingredients": [
@@ -1950,6 +2362,126 @@
     {
       "id": "ingredient-bc0cbf4ab7dcfad2",
       "name": "Grilled Vegetables"
+    },
+    {
+      "id": "ingredient-a910274407c7ca85",
+      "name": "Pastrami"
+    },
+    {
+      "id": "ingredient-4483ad64b86f6d90",
+      "name": "Hot Sausalito Turkey"
+    },
+    {
+      "id": "ingredient-032c29a7ac7ebd9d",
+      "name": "Jalapenos"
+    },
+    {
+      "id": "ingredient-ebec0b6a6a91e47c",
+      "name": "Pickles"
+    },
+    {
+      "id": "ingredient-4ec51082ce795718",
+      "name": "Mustard"
+    },
+    {
+      "id": "ingredient-f85d4cb7f5b57d83",
+      "name": "Pickle"
+    },
+    {
+      "id": "ingredient-0ee866545a522d5f",
+      "name": "Soppressata"
+    },
+    {
+      "id": "ingredient-5ecacca77f9713dc",
+      "name": "Ground Beef"
+    },
+    {
+      "id": "ingredient-6e5a59d4fd56f798",
+      "name": "Cheese"
+    },
+    {
+      "id": "ingredient-aeb09a906b26643d",
+      "name": "Chicken Cutlet"
+    },
+    {
+      "id": "ingredient-a86942b3309ae20e",
+      "name": "Melted Fresh Mozzarella"
+    },
+    {
+      "id": "ingredient-e4ef0343b6825795",
+      "name": "Marinara Sauce"
+    },
+    {
+      "id": "ingredient-ba34f4a3dc8b7937",
+      "name": "Grilled Roast Beef"
+    },
+    {
+      "id": "ingredient-c4c5685b2f478299",
+      "name": "Peter Lugar Sauce"
+    },
+    {
+      "id": "ingredient-27aa642bd66b2947",
+      "name": "Sun Dried Tomatoes"
+    },
+    {
+      "id": "ingredient-7b6a22f8ad7aa0ee",
+      "name": "Balsamic"
+    },
+    {
+      "id": "ingredient-2866ac1b504725a8",
+      "name": "Honey Turkey"
+    },
+    {
+      "id": "ingredient-71c76273a25a4cdf",
+      "name": "Hot Honey"
+    },
+    {
+      "id": "ingredient-9557e533cf368590",
+      "name": "Olives"
+    },
+    {
+      "id": "ingredient-80f84f4effda84b2",
+      "name": "Giardiniera"
+    },
+    {
+      "id": "ingredient-ae7727bc41d5363a",
+      "name": "Parsley"
+    },
+    {
+      "id": "ingredient-6fe4aba1c3f93bc0",
+      "name": "Hot Capocollo"
+    },
+    {
+      "id": "ingredient-979028dac0670750",
+      "name": "Cherry Peppers"
+    },
+    {
+      "id": "ingredient-6e1376e65fbc2983",
+      "name": "Olive Oil"
+    },
+    {
+      "id": "ingredient-c165ba10ef9ac42e",
+      "name": "Capocollo"
+    },
+    {
+      "id": "ingredient-96cc093f9ea64a52",
+      "name": "Sun Dried Peppers"
+    },
+    {
+      "id": "ingredient-86931f4fe00a7308",
+      "name": "Flavored Cream Cheese"
+    },
+    {
+      "id": "ingredient-e434ca8310cb6e44",
+      "name": "Bagel"
+    },
+    {
+      "id": "ingredient-ba4c9e950f0978e0",
+      "name": "Meat"
+    },
+    {
+      "id": "ingredient-e5997c15b7debd4d",
+      "name": "French Toast"
     }
   ],
   "product_ingredients": [
@@ -3686,6 +4218,786 @@
       "ingredient_id": "ingredient-e922f338d88e753a",
       "removable": true,
       "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-reuben",
+      "ingredient_id": "ingredient-a910274407c7ca85",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-reuben",
+      "ingredient_id": "ingredient-81500ae825ff2255",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-reuben",
+      "ingredient_id": "ingredient-788a08779ddc07e3",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-blazer",
+      "ingredient_id": "ingredient-4483ad64b86f6d90",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-blazer",
+      "ingredient_id": "ingredient-5951bd92bc70778f",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-blazer",
+      "ingredient_id": "ingredient-032c29a7ac7ebd9d",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-blazer",
+      "ingredient_id": "ingredient-ebec0b6a6a91e47c",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-blazer",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-blazer",
+      "ingredient_id": "ingredient-ac61e3f90716334e",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-americano",
+      "ingredient_id": "ingredient-887faf457ae198a2",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-americano",
+      "ingredient_id": "ingredient-07c67d76ef92ac98",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-americano",
+      "ingredient_id": "ingredient-5fc42f5f83fc216f",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-americano",
+      "ingredient_id": "ingredient-bfcddcb062a30e84",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-americano",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-americano",
+      "ingredient_id": "ingredient-ac61e3f90716334e",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "ingredient_id": "ingredient-887faf457ae198a2",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "ingredient_id": "ingredient-4ec3c3ac2171276a",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "ingredient_id": "ingredient-81500ae825ff2255",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "ingredient_id": "ingredient-4ec51082ce795718",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "ingredient_id": "ingredient-f85d4cb7f5b57d83",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "ingredient_id": "ingredient-ac61e3f90716334e",
+      "removable": true,
+      "sort_order": 6
+    },
+    {
+      "product_id": "special-sandwiches-tottenville",
+      "ingredient_id": "ingredient-b6335e755b43d07b",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-tottenville",
+      "ingredient_id": "ingredient-0ee866545a522d5f",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-tottenville",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-tottenville",
+      "ingredient_id": "ingredient-5fc42f5f83fc216f",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-tottenville",
+      "ingredient_id": "ingredient-dd5edb7b5776459d",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-tottenville",
+      "ingredient_id": "ingredient-b4ef0e726be2c1b5",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-page-special",
+      "ingredient_id": "ingredient-06ddf660750792f0",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-page-special",
+      "ingredient_id": "ingredient-455e53de6daca4b5",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-page-special",
+      "ingredient_id": "ingredient-bfcddcb062a30e84",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-page-special",
+      "ingredient_id": "ingredient-5fc42f5f83fc216f",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-page-special",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-page-special",
+      "ingredient_id": "ingredient-ac61e3f90716334e",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-chop-cheese",
+      "ingredient_id": "ingredient-5ecacca77f9713dc",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-chop-cheese",
+      "ingredient_id": "ingredient-dd5edb7b5776459d",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-chop-cheese",
+      "ingredient_id": "ingredient-6e5a59d4fd56f798",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-chop-cheese",
+      "ingredient_id": "ingredient-ebec0b6a6a91e47c",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-chop-cheese",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-chop-cheese",
+      "ingredient_id": "ingredient-ac61e3f90716334e",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-mustang",
+      "ingredient_id": "ingredient-06ddf660750792f0",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-mustang",
+      "ingredient_id": "ingredient-455e53de6daca4b5",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-mustang",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-mustang",
+      "ingredient_id": "ingredient-bfcddcb062a30e84",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-mustang",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-mustang",
+      "ingredient_id": "ingredient-8289a9844fd5125f",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-chicken-parm",
+      "ingredient_id": "ingredient-aeb09a906b26643d",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-chicken-parm",
+      "ingredient_id": "ingredient-a86942b3309ae20e",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-chicken-parm",
+      "ingredient_id": "ingredient-e4ef0343b6825795",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-peter-lugar",
+      "ingredient_id": "ingredient-ba34f4a3dc8b7937",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-peter-lugar",
+      "ingredient_id": "ingredient-cc278ed65b2d4d79",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-peter-lugar",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-peter-lugar",
+      "ingredient_id": "ingredient-c4c5685b2f478299",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-cheesestake",
+      "ingredient_id": "ingredient-455e53de6daca4b5",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-cheesestake",
+      "ingredient_id": "ingredient-dd5edb7b5776459d",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-cheesestake",
+      "ingredient_id": "ingredient-a0abb3a402a0c045",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-cheesestake",
+      "ingredient_id": "ingredient-6e5a59d4fd56f798",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-10307",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-10307",
+      "ingredient_id": "ingredient-6036f058ea814cc2",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-10307",
+      "ingredient_id": "ingredient-27aa642bd66b2947",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-10307",
+      "ingredient_id": "ingredient-7b6a22f8ad7aa0ee",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-buffalo-bill",
+      "ingredient_id": "ingredient-3aedb603f721a2a7",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-buffalo-bill",
+      "ingredient_id": "ingredient-887faf457ae198a2",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-buffalo-bill",
+      "ingredient_id": "ingredient-799a3131664f6f8f",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-buffalo-bill",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-buffalo-bill",
+      "ingredient_id": "ingredient-ac61e3f90716334e",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-body-builder",
+      "ingredient_id": "ingredient-06ddf660750792f0",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-body-builder",
+      "ingredient_id": "ingredient-bfcddcb062a30e84",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-body-builder",
+      "ingredient_id": "ingredient-d5d1cb89f8ebab5f",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-body-builder",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-body-builder",
+      "ingredient_id": "ingredient-89adf40d2c031abd",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-body-builder",
+      "ingredient_id": "ingredient-b4ef0e726be2c1b5",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-hello-honey",
+      "ingredient_id": "ingredient-2866ac1b504725a8",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-hello-honey",
+      "ingredient_id": "ingredient-887faf457ae198a2",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-hello-honey",
+      "ingredient_id": "ingredient-799a3131664f6f8f",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-hello-honey",
+      "ingredient_id": "ingredient-5951bd92bc70778f",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-hello-honey",
+      "ingredient_id": "ingredient-89adf40d2c031abd",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-hello-honey",
+      "ingredient_id": "ingredient-71c76273a25a4cdf",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-yankees",
+      "ingredient_id": "ingredient-887faf457ae198a2",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-yankees",
+      "ingredient_id": "ingredient-07c67d76ef92ac98",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-yankees",
+      "ingredient_id": "ingredient-4ec3c3ac2171276a",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-yankees",
+      "ingredient_id": "ingredient-455e53de6daca4b5",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-yankees",
+      "ingredient_id": "ingredient-8d314fafdcbbc151",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-yankees",
+      "ingredient_id": "ingredient-09a8afc625010d75",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-italiano",
+      "ingredient_id": "ingredient-d5d1cb89f8ebab5f",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-italiano",
+      "ingredient_id": "ingredient-0ee866545a522d5f",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-italiano",
+      "ingredient_id": "ingredient-735b334c9ff939a1",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-italiano",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-italiano",
+      "ingredient_id": "ingredient-89adf40d2c031abd",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-italiano",
+      "ingredient_id": "ingredient-b4ef0e726be2c1b5",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-siscilian",
+      "ingredient_id": "ingredient-4ec3c3ac2171276a",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-siscilian",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-siscilian",
+      "ingredient_id": "ingredient-9557e533cf368590",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-siscilian",
+      "ingredient_id": "ingredient-80f84f4effda84b2",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-siscilian",
+      "ingredient_id": "ingredient-ae7727bc41d5363a",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-siscilian",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-hail-ceaser",
+      "ingredient_id": "ingredient-aeb09a906b26643d",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-hail-ceaser",
+      "ingredient_id": "ingredient-09a8afc625010d75",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-hail-ceaser",
+      "ingredient_id": "ingredient-bfcddcb062a30e84",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-hail-ceaser",
+      "ingredient_id": "ingredient-ee47142a96a85627",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-hail-ceaser",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-hail-ceaser",
+      "ingredient_id": "ingredient-ac61e3f90716334e",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-don-carleone",
+      "ingredient_id": "ingredient-6fe4aba1c3f93bc0",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-don-carleone",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-don-carleone",
+      "ingredient_id": "ingredient-979028dac0670750",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-don-carleone",
+      "ingredient_id": "ingredient-b4ef0e726be2c1b5",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-don-carleone",
+      "ingredient_id": "ingredient-6e1376e65fbc2983",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "ingredient_id": "ingredient-d5d1cb89f8ebab5f",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "ingredient_id": "ingredient-0ee866545a522d5f",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "ingredient_id": "ingredient-735b334c9ff939a1",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "ingredient_id": "ingredient-c165ba10ef9ac42e",
+      "removable": true,
+      "sort_order": 3
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "ingredient_id": "ingredient-e6219df0f8ca5eb0",
+      "removable": true,
+      "sort_order": 4
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "ingredient_id": "ingredient-96cc093f9ea64a52",
+      "removable": true,
+      "sort_order": 5
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "ingredient_id": "ingredient-c0e80db8ac5eaddf",
+      "removable": true,
+      "sort_order": 6
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "ingredient_id": "ingredient-b4ef0e726be2c1b5",
+      "removable": true,
+      "sort_order": 7
+    },
+    {
+      "product_id": "bagels-spreads-cream-cheese",
+      "ingredient_id": "ingredient-8f38e35567233687",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "bagels-spreads-butter",
+      "ingredient_id": "ingredient-05af0612360ece1d",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "bagels-spreads-flavored-cream-cheese",
+      "ingredient_id": "ingredient-86931f4fe00a7308",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "bagels-spreads-flavored-cream-cheese",
+      "ingredient_id": "ingredient-e434ca8310cb6e44",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-cheese",
+      "ingredient_id": "ingredient-f1c1f57728f932ef",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-cheese",
+      "ingredient_id": "ingredient-6e5a59d4fd56f798",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat",
+      "ingredient_id": "ingredient-f1c1f57728f932ef",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat",
+      "ingredient_id": "ingredient-ba4c9e950f0978e0",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "ingredient_id": "ingredient-f1c1f57728f932ef",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "ingredient_id": "ingredient-ba4c9e950f0978e0",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "ingredient_id": "ingredient-6e5a59d4fd56f798",
+      "removable": true,
+      "sort_order": 2
+    },
+    {
+      "product_id": "breakfast-platters-deluxe-combination",
+      "ingredient_id": "ingredient-f1c1f57728f932ef",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "breakfast-platters-deluxe-combination",
+      "ingredient_id": "ingredient-ba4c9e950f0978e0",
+      "removable": true,
+      "sort_order": 1
+    },
+    {
+      "product_id": "breakfast-platters-stuffed-french-toast-two-piece",
+      "ingredient_id": "ingredient-e5997c15b7debd4d",
+      "removable": true,
+      "sort_order": 0
+    },
+    {
+      "product_id": "pancakes-three-piece",
+      "ingredient_id": "ingredient-84274968e74d5c84",
+      "removable": true,
+      "sort_order": 0
     }
   ],
   "option_groups": [
@@ -4003,6 +5315,271 @@
       "id": "catering-heros-balsamic-grilled-vegetable-group-1",
       "name": "Special shape",
       "kind": "shape"
+    },
+    {
+      "id": "special-sandwiches-reuben-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-reuben-group-2",
+      "name": "Dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-blazer-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-americano-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-americano-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-cuban-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-page-special-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-mustang-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2",
+      "name": "Dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-10307-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-10307-group-2",
+      "name": "Chicken",
+      "kind": "preparation"
+    },
+    {
+      "id": "special-sandwiches-10307-group-3",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-yankees-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2",
+      "name": "Dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-italiano-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-siscilian-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-siscilian-group-2",
+      "name": "Dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "special-sandwiches-god-father-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2",
+      "name": "Additional dressing",
+      "kind": "sauce"
+    },
+    {
+      "id": "bagels-spreads-cream-cheese-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "bagels-spreads-butter-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-2",
+      "name": "Add a side",
+      "kind": "side"
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-2",
+      "name": "Add a side",
+      "kind": "side"
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-1",
+      "name": "Bread",
+      "kind": "bread"
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-2",
+      "name": "Add a side",
+      "kind": "side"
+    },
+    {
+      "id": "breakfast-platters-stuffed-french-toast-two-piece-group-1",
+      "name": "Filling",
+      "kind": "filling"
+    },
+    {
+      "id": "pancakes-three-piece-group-1",
+      "name": "Topping",
+      "kind": "topping"
     }
   ],
   "option_choices": [
@@ -5485,6 +7062,3534 @@
       "additional_price_cents": null,
       "available": true,
       "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-reuben-group-1-choice-1",
+      "group_id": "special-sandwiches-reuben-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-reuben-group-1-choice-2",
+      "group_id": "special-sandwiches-reuben-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-reuben-group-1-choice-3",
+      "group_id": "special-sandwiches-reuben-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-reuben-group-2-choice-1",
+      "group_id": "special-sandwiches-reuben-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-reuben-group-2-choice-2",
+      "group_id": "special-sandwiches-reuben-group-2",
+      "name": "1000 Island",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-blazer-group-1-choice-1",
+      "group_id": "special-sandwiches-blazer-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-blazer-group-1-choice-2",
+      "group_id": "special-sandwiches-blazer-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-blazer-group-1-choice-3",
+      "group_id": "special-sandwiches-blazer-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-1",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-2",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-3",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-4",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-5",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-6",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-7",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-8",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-9",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-10",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-11",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-12",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-13",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-14",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-15",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-16",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-17",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-blazer-group-2-choice-18",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-americano-group-1-choice-1",
+      "group_id": "special-sandwiches-americano-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-americano-group-1-choice-2",
+      "group_id": "special-sandwiches-americano-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-americano-group-1-choice-3",
+      "group_id": "special-sandwiches-americano-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-1",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-2",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-3",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-4",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-5",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-6",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-7",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-8",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-9",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-10",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-11",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-12",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-13",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-14",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-15",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-16",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-17",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-americano-group-2-choice-18",
+      "group_id": "special-sandwiches-americano-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-cuban-group-1-choice-1",
+      "group_id": "special-sandwiches-cuban-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-cuban-group-1-choice-2",
+      "group_id": "special-sandwiches-cuban-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-cuban-group-1-choice-3",
+      "group_id": "special-sandwiches-cuban-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-1",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-2",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-3",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-4",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-5",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-6",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-7",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-8",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-9",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-10",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-11",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-12",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-13",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-14",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-15",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-16",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-17",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-cuban-group-2-choice-18",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-1-choice-1",
+      "group_id": "special-sandwiches-tottenville-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-1-choice-2",
+      "group_id": "special-sandwiches-tottenville-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-1-choice-3",
+      "group_id": "special-sandwiches-tottenville-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-1",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-2",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-3",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-4",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-5",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-6",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-7",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-8",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-9",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-10",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-11",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-12",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-13",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-14",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-15",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-16",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-17",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-tottenville-group-2-choice-18",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-page-special-group-1-choice-1",
+      "group_id": "special-sandwiches-page-special-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-page-special-group-1-choice-2",
+      "group_id": "special-sandwiches-page-special-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-page-special-group-1-choice-3",
+      "group_id": "special-sandwiches-page-special-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-1",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-2",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-3",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-4",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-5",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-6",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-7",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-8",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-9",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-10",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-11",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-12",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-13",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-14",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-15",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-16",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-17",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-page-special-group-2-choice-18",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-1-choice-1",
+      "group_id": "special-sandwiches-chop-cheese-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-1-choice-2",
+      "group_id": "special-sandwiches-chop-cheese-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-1-choice-3",
+      "group_id": "special-sandwiches-chop-cheese-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-1",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-2",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-3",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-4",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-5",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-6",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-7",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-8",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-9",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-10",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-11",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-12",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-13",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-14",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-15",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-16",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-17",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-group-2-choice-18",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-mustang-group-1-choice-1",
+      "group_id": "special-sandwiches-mustang-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-mustang-group-1-choice-2",
+      "group_id": "special-sandwiches-mustang-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-mustang-group-1-choice-3",
+      "group_id": "special-sandwiches-mustang-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-1",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-2",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-3",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-4",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-5",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-6",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-7",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-8",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-9",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-10",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-11",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-12",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-13",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-14",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-15",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-16",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-17",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-mustang-group-2-choice-18",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-1-choice-1",
+      "group_id": "special-sandwiches-chicken-parm-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-1-choice-2",
+      "group_id": "special-sandwiches-chicken-parm-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-1-choice-3",
+      "group_id": "special-sandwiches-chicken-parm-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-1",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-2",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-3",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-4",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-5",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-6",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-7",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-8",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-9",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-10",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-11",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-12",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-13",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-14",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-15",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-16",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-17",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-group-2-choice-18",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-1-choice-1",
+      "group_id": "special-sandwiches-peter-lugar-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-1-choice-2",
+      "group_id": "special-sandwiches-peter-lugar-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-1-choice-3",
+      "group_id": "special-sandwiches-peter-lugar-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-1",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-2",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-3",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-4",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-5",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-6",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-7",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-8",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-9",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-10",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-11",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-12",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-13",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-14",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-15",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-16",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-17",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-group-2-choice-18",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-1-choice-1",
+      "group_id": "special-sandwiches-cheesestake-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-1-choice-2",
+      "group_id": "special-sandwiches-cheesestake-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-1-choice-3",
+      "group_id": "special-sandwiches-cheesestake-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-1",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-2",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-3",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-4",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-5",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-6",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-7",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-8",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-9",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-10",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-11",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-12",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-13",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-14",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-15",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-16",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-17",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-cheesestake-group-2-choice-18",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-10307-group-1-choice-1",
+      "group_id": "special-sandwiches-10307-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-10307-group-1-choice-2",
+      "group_id": "special-sandwiches-10307-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-10307-group-1-choice-3",
+      "group_id": "special-sandwiches-10307-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-10307-group-2-choice-1",
+      "group_id": "special-sandwiches-10307-group-2",
+      "name": "Grilled Chicken",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-10307-group-2-choice-2",
+      "group_id": "special-sandwiches-10307-group-2",
+      "name": "Fried Chicken",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-1",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-2",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-3",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-4",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-5",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-6",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-7",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-8",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-9",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-10",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-11",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-12",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-13",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-14",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-15",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-16",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-17",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-10307-group-3-choice-18",
+      "group_id": "special-sandwiches-10307-group-3",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-1-choice-1",
+      "group_id": "special-sandwiches-buffalo-bill-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-1-choice-2",
+      "group_id": "special-sandwiches-buffalo-bill-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-1-choice-3",
+      "group_id": "special-sandwiches-buffalo-bill-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-1",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-2",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-3",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-4",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-5",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-6",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-7",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-8",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-9",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-10",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-11",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-12",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-13",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-14",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-15",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-16",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-17",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-group-2-choice-18",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-1-choice-1",
+      "group_id": "special-sandwiches-body-builder-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-1-choice-2",
+      "group_id": "special-sandwiches-body-builder-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-1-choice-3",
+      "group_id": "special-sandwiches-body-builder-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-1",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-2",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-3",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-4",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-5",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-6",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-7",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-8",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-9",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-10",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-11",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-12",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-13",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-14",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-15",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-16",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-17",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-body-builder-group-2-choice-18",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-1-choice-1",
+      "group_id": "special-sandwiches-hello-honey-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-1-choice-2",
+      "group_id": "special-sandwiches-hello-honey-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-1-choice-3",
+      "group_id": "special-sandwiches-hello-honey-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-1",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-2",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-3",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-4",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-5",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-6",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-7",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-8",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-9",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-10",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-11",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-12",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-13",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-14",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-15",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-16",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-17",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-hello-honey-group-2-choice-18",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-yankees-group-1-choice-1",
+      "group_id": "special-sandwiches-yankees-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-yankees-group-1-choice-2",
+      "group_id": "special-sandwiches-yankees-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-yankees-group-1-choice-3",
+      "group_id": "special-sandwiches-yankees-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-1",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Balsamic",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-2",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-3",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-4",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-5",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-6",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-7",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-8",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-9",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-10",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-11",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-12",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-13",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-14",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-15",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-16",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-17",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-18",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-yankees-group-2-choice-19",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 18
+    },
+    {
+      "id": "special-sandwiches-italiano-group-1-choice-1",
+      "group_id": "special-sandwiches-italiano-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-italiano-group-1-choice-2",
+      "group_id": "special-sandwiches-italiano-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-italiano-group-1-choice-3",
+      "group_id": "special-sandwiches-italiano-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-1",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-2",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-3",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-4",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-5",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-6",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-7",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-8",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-9",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-10",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-11",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-12",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-13",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-14",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-15",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-16",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-17",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-italiano-group-2-choice-18",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-siscilian-group-1-choice-1",
+      "group_id": "special-sandwiches-siscilian-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-siscilian-group-1-choice-2",
+      "group_id": "special-sandwiches-siscilian-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-siscilian-group-1-choice-3",
+      "group_id": "special-sandwiches-siscilian-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-siscilian-group-2-choice-1",
+      "group_id": "special-sandwiches-siscilian-group-2",
+      "name": "Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-siscilian-group-2-choice-2",
+      "group_id": "special-sandwiches-siscilian-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-1-choice-1",
+      "group_id": "special-sandwiches-hail-ceaser-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-1-choice-2",
+      "group_id": "special-sandwiches-hail-ceaser-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-1-choice-3",
+      "group_id": "special-sandwiches-hail-ceaser-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-1",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-2",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-3",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-4",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-5",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-6",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-7",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-8",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-9",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-10",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-11",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-12",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-13",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-14",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-15",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-16",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-17",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-group-2-choice-18",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-1-choice-1",
+      "group_id": "special-sandwiches-don-carleone-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-1-choice-2",
+      "group_id": "special-sandwiches-don-carleone-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-1-choice-3",
+      "group_id": "special-sandwiches-don-carleone-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-1",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-2",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-3",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-4",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-5",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-6",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-7",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-8",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-9",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-10",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-11",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-12",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-13",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-14",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-15",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-16",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-17",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-don-carleone-group-2-choice-18",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "special-sandwiches-god-father-group-1-choice-1",
+      "group_id": "special-sandwiches-god-father-group-1",
+      "name": "Roll",
+      "additional_price_cents": 0,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-god-father-group-1-choice-2",
+      "group_id": "special-sandwiches-god-father-group-1",
+      "name": "Wrap",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-god-father-group-1-choice-3",
+      "group_id": "special-sandwiches-god-father-group-1",
+      "name": "Hero",
+      "additional_price_cents": 300,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-1",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Mayo",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-2",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Chipotle Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-3",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Hot Chopped Peppers",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-4",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Garlic Parmesan",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-5",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Hot Honey",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-6",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Chipotle",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 5
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-7",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Honey Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 6
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-8",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Spicy Mustard",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 7
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-9",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Oily Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 8
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-10",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Creamy Italian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 9
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-11",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "BBQ",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-12",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Russian",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 11
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-13",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Caesar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 12
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-14",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Ranch",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 13
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-15",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Blue Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 14
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-16",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Hot Sauce",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 15
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-17",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Oil Vinegar",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 16
+    },
+    {
+      "id": "special-sandwiches-god-father-group-2-choice-18",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "name": "Olive Oil",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 17
+    },
+    {
+      "id": "bagels-spreads-cream-cheese-group-1-choice-1",
+      "group_id": "bagels-spreads-cream-cheese-group-1",
+      "name": "Bagel",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "bagels-spreads-cream-cheese-group-1-choice-2",
+      "group_id": "bagels-spreads-cream-cheese-group-1",
+      "name": "Roll",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "bagels-spreads-butter-group-1-choice-1",
+      "group_id": "bagels-spreads-butter-group-1",
+      "name": "Bagel",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "bagels-spreads-butter-group-1-choice-2",
+      "group_id": "bagels-spreads-butter-group-1",
+      "name": "Roll",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-1-choice-1",
+      "group_id": "egg-sandwiches-eggs-cheese-group-1",
+      "name": "Bagel",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-1-choice-2",
+      "group_id": "egg-sandwiches-eggs-cheese-group-1",
+      "name": "Roll",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-1-choice-3",
+      "group_id": "egg-sandwiches-eggs-cheese-group-1",
+      "name": "Wrap",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-1-choice-4",
+      "group_id": "egg-sandwiches-eggs-cheese-group-1",
+      "name": "Hero",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-1-choice-5",
+      "group_id": "egg-sandwiches-eggs-cheese-group-1",
+      "name": "Croissant",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-2-choice-1",
+      "group_id": "egg-sandwiches-eggs-cheese-group-2",
+      "name": "Home Fries",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-group-2-choice-2",
+      "group_id": "egg-sandwiches-eggs-cheese-group-2",
+      "name": "Hash Brown",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-1-choice-1",
+      "group_id": "egg-sandwiches-eggs-meat-group-1",
+      "name": "Bagel",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-1-choice-2",
+      "group_id": "egg-sandwiches-eggs-meat-group-1",
+      "name": "Roll",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-1-choice-3",
+      "group_id": "egg-sandwiches-eggs-meat-group-1",
+      "name": "Wrap",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-1-choice-4",
+      "group_id": "egg-sandwiches-eggs-meat-group-1",
+      "name": "Hero",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-1-choice-5",
+      "group_id": "egg-sandwiches-eggs-meat-group-1",
+      "name": "Croissant",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-2-choice-1",
+      "group_id": "egg-sandwiches-eggs-meat-group-2",
+      "name": "Home Fries",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-group-2-choice-2",
+      "group_id": "egg-sandwiches-eggs-meat-group-2",
+      "name": "Hash Brown",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-1",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
+      "name": "Bagel",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-2",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
+      "name": "Roll",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-3",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
+      "name": "Wrap",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 2
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-4",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
+      "name": "Hero",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 3
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-5",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
+      "name": "Croissant",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 4
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-2-choice-1",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-2",
+      "name": "Home Fries",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-group-2-choice-2",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-2",
+      "name": "Hash Brown",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "breakfast-platters-stuffed-french-toast-two-piece-group-1-choice-1",
+      "group_id": "breakfast-platters-stuffed-french-toast-two-piece-group-1",
+      "name": "Cream Cheese",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "breakfast-platters-stuffed-french-toast-two-piece-group-1-choice-2",
+      "group_id": "breakfast-platters-stuffed-french-toast-two-piece-group-1",
+      "name": "Nutella",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
+    },
+    {
+      "id": "pancakes-three-piece-group-1-choice-1",
+      "group_id": "pancakes-three-piece-group-1",
+      "name": "Chocolate Chips",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 0
+    },
+    {
+      "id": "pancakes-three-piece-group-1-choice-2",
+      "group_id": "pancakes-three-piece-group-1",
+      "name": "Blueberries",
+      "additional_price_cents": null,
+      "available": true,
+      "sort_order": 1
     }
   ],
   "product_option_groups": [
@@ -5925,6 +11030,377 @@
     {
       "product_id": "catering-heros-balsamic-grilled-vegetable",
       "group_id": "catering-heros-balsamic-grilled-vegetable-group-1",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-reuben",
+      "group_id": "special-sandwiches-reuben-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-reuben",
+      "group_id": "special-sandwiches-reuben-group-2",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-blazer",
+      "group_id": "special-sandwiches-blazer-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-blazer",
+      "group_id": "special-sandwiches-blazer-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-americano",
+      "group_id": "special-sandwiches-americano-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-americano",
+      "group_id": "special-sandwiches-americano-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "group_id": "special-sandwiches-cuban-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-cuban",
+      "group_id": "special-sandwiches-cuban-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-tottenville",
+      "group_id": "special-sandwiches-tottenville-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-tottenville",
+      "group_id": "special-sandwiches-tottenville-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-page-special",
+      "group_id": "special-sandwiches-page-special-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-page-special",
+      "group_id": "special-sandwiches-page-special-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-chop-cheese",
+      "group_id": "special-sandwiches-chop-cheese-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-chop-cheese",
+      "group_id": "special-sandwiches-chop-cheese-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-mustang",
+      "group_id": "special-sandwiches-mustang-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-mustang",
+      "group_id": "special-sandwiches-mustang-group-2",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-chicken-parm",
+      "group_id": "special-sandwiches-chicken-parm-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-chicken-parm",
+      "group_id": "special-sandwiches-chicken-parm-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-peter-lugar",
+      "group_id": "special-sandwiches-peter-lugar-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-peter-lugar",
+      "group_id": "special-sandwiches-peter-lugar-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-cheesestake",
+      "group_id": "special-sandwiches-cheesestake-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-cheesestake",
+      "group_id": "special-sandwiches-cheesestake-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-10307",
+      "group_id": "special-sandwiches-10307-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-10307",
+      "group_id": "special-sandwiches-10307-group-2",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-10307",
+      "group_id": "special-sandwiches-10307-group-3",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 2
+    },
+    {
+      "product_id": "special-sandwiches-buffalo-bill",
+      "group_id": "special-sandwiches-buffalo-bill-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-buffalo-bill",
+      "group_id": "special-sandwiches-buffalo-bill-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-body-builder",
+      "group_id": "special-sandwiches-body-builder-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-body-builder",
+      "group_id": "special-sandwiches-body-builder-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-hello-honey",
+      "group_id": "special-sandwiches-hello-honey-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-hello-honey",
+      "group_id": "special-sandwiches-hello-honey-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-yankees",
+      "group_id": "special-sandwiches-yankees-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-yankees",
+      "group_id": "special-sandwiches-yankees-group-2",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-italiano",
+      "group_id": "special-sandwiches-italiano-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-italiano",
+      "group_id": "special-sandwiches-italiano-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-siscilian",
+      "group_id": "special-sandwiches-siscilian-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-siscilian",
+      "group_id": "special-sandwiches-siscilian-group-2",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-hail-ceaser",
+      "group_id": "special-sandwiches-hail-ceaser-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-hail-ceaser",
+      "group_id": "special-sandwiches-hail-ceaser-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-don-carleone",
+      "group_id": "special-sandwiches-don-carleone-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-don-carleone",
+      "group_id": "special-sandwiches-don-carleone-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "group_id": "special-sandwiches-god-father-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "special-sandwiches-god-father",
+      "group_id": "special-sandwiches-god-father-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "bagels-spreads-cream-cheese",
+      "group_id": "bagels-spreads-cream-cheese-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "bagels-spreads-butter",
+      "group_id": "bagels-spreads-butter-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-cheese",
+      "group_id": "egg-sandwiches-eggs-cheese-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-cheese",
+      "group_id": "egg-sandwiches-eggs-cheese-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat",
+      "group_id": "egg-sandwiches-eggs-meat-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat",
+      "group_id": "egg-sandwiches-eggs-meat-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "group_id": "egg-sandwiches-eggs-meat-cheese-group-2",
+      "min_selections": 0,
+      "max_selections": 1,
+      "sort_order": 1
+    },
+    {
+      "product_id": "breakfast-platters-stuffed-french-toast-two-piece",
+      "group_id": "breakfast-platters-stuffed-french-toast-two-piece-group-1",
+      "min_selections": 1,
+      "max_selections": 1,
+      "sort_order": 0
+    },
+    {
+      "product_id": "pancakes-three-piece",
+      "group_id": "pancakes-three-piece-group-1",
       "min_selections": 0,
       "max_selections": 1,
       "sort_order": 0
@@ -7235,6 +12711,36 @@
       "portion_count": null,
       "variety_count": null,
       "available": true
+    },
+    {
+      "id": "breakfast-platters-stuffed-french-toast-two-piece-variant-1",
+      "product_id": "breakfast-platters-stuffed-french-toast-two-piece",
+      "name": "2 pieces",
+      "price_cents": null,
+      "unit": "each",
+      "min_quantity": 1,
+      "max_quantity": null,
+      "quantity_step": 1,
+      "serves_min": null,
+      "serves_max": null,
+      "portion_count": 2,
+      "variety_count": null,
+      "available": true
+    },
+    {
+      "id": "pancakes-three-piece-variant-1",
+      "product_id": "pancakes-three-piece",
+      "name": "3 pieces",
+      "price_cents": null,
+      "unit": "each",
+      "min_quantity": 1,
+      "max_quantity": null,
+      "quantity_step": 1,
+      "serves_min": null,
+      "serves_max": null,
+      "portion_count": 3,
+      "variety_count": null,
+      "available": true
     }
   ],
   "import_issues": [
@@ -7715,6 +13221,363 @@
       "resolved": false
     },
     {
+      "id": "special-sandwiches-reuben-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-reuben",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-blazer-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-blazer",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-americano-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-americano",
+      "note": "Photo lists a roll at $11.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-cuban-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-cuban",
+      "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-tottenville-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-tottenville",
+      "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-page-special-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-page-special",
+      "note": "Photo lists a roll at $11.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-chop-cheese-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-chop-cheese",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-mustang-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-mustang",
+      "note": "Photo lists a roll at $11.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-chicken-parm",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-chicken-parm-issue-2",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-chicken-parm",
+      "note": "Chicken Parm appears twice with identical ingredients and price; imported once.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-peter-lugar",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-peter-lugar-issue-2",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-peter-lugar",
+      "note": "Product name retains the printed spelling; confirm the preferred display name.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-cheesestake-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-cheesestake",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-cheesestake-issue-2",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-cheesestake",
+      "note": "Product name retains the printed spelling; confirm the preferred display name.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-10307-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-10307",
+      "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-buffalo-bill-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-buffalo-bill",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-body-builder-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-body-builder",
+      "note": "Photo lists a roll at $12.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-hello-honey-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-hello-honey",
+      "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-yankees-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-yankees",
+      "note": "Photo lists a roll at $12.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-italiano-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-italiano",
+      "note": "Photo lists a roll at $12.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-siscilian-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-siscilian",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-siscilian-issue-2",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-siscilian",
+      "note": "Product name retains the printed spelling; confirm the preferred display name.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-hail-ceaser",
+      "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-hail-ceaser-issue-2",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-hail-ceaser",
+      "note": "Product name retains the printed spelling; confirm the preferred display name.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-don-carleone-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-don-carleone",
+      "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-don-carleone-issue-2",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-don-carleone",
+      "note": "Product name retains the printed spelling; confirm the preferred display name.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-god-father-issue-1",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-god-father",
+      "note": "Photo lists a roll at $12.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
+      "resolved": false
+    },
+    {
+      "id": "special-sandwiches-god-father-issue-2",
+      "source_id": "photo-5",
+      "product_id": "special-sandwiches-god-father",
+      "note": "Photo explicitly says Sun Dried Peppers, not tomatoes; confirm this ingredient.",
+      "resolved": false
+    },
+    {
+      "id": "bagels-spreads-cream-cheese-issue-1",
+      "source_id": "photo-6",
+      "product_id": "bagels-spreads-cream-cheese",
+      "note": "Photo 6 lists $3.99; confirm the current base price before entering it.",
+      "resolved": false
+    },
+    {
+      "id": "bagels-spreads-butter-issue-1",
+      "source_id": "photo-6",
+      "product_id": "bagels-spreads-butter",
+      "note": "Photo 6 lists $2.99; confirm the current base price before entering it.",
+      "resolved": false
+    },
+    {
+      "id": "bagels-spreads-flavored-cream-cheese-issue-1",
+      "source_id": "photo-6",
+      "product_id": "bagels-spreads-flavored-cream-cheese",
+      "note": "Photo 6 lists $3.99; confirm the current base price before entering it.",
+      "resolved": false
+    },
+    {
+      "id": "bagels-spreads-flavored-cream-cheese-issue-2",
+      "source_id": "photo-6",
+      "product_id": "bagels-spreads-flavored-cream-cheese",
+      "note": "Cream cheese flavors are not named on this board. Confirm the offered flavors before publication.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-issue-1",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-cheese",
+      "note": "Photo 6 lists $4.99; confirm the current base price before entering it.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-issue-2",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-cheese",
+      "note": "Photo 6 lists Wrap +$1, Hero +$3, Croissant +$2 and Home Fries / Hash Brown +$1.50. Confirm current charges and applicability; these are separate from the confirmed Special Sandwiches charges.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-issue-3",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-cheese",
+      "note": "Egg preparation and egg count are not specified for this row; confirm before publication.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-cheese-issue-4",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-cheese",
+      "note": "Cheese type is not specified on this board; confirm the included cheese and any choices.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-issue-1",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat",
+      "note": "Photo 6 lists $5.99; confirm the current base price before entering it.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-issue-2",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat",
+      "note": "Photo 6 lists Wrap +$1, Hero +$3, Croissant +$2 and Home Fries / Hash Brown +$1.50. Confirm current charges and applicability; these are separate from the confirmed Special Sandwiches charges.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-issue-3",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat",
+      "note": "Egg preparation and egg count are not specified for this row; confirm before publication.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-issue-4",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat",
+      "note": "Meat choices are not enumerated on this board. Meat is part of the dish, but selectable meat types must be confirmed before publication.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-issue-1",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "note": "Photo 6 lists $6.99; confirm the current base price before entering it.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-issue-2",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "note": "Photo 6 lists Wrap +$1, Hero +$3, Croissant +$2 and Home Fries / Hash Brown +$1.50. Confirm current charges and applicability; these are separate from the confirmed Special Sandwiches charges.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-issue-3",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "note": "Egg preparation and egg count are not specified for this row; confirm before publication.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-issue-4",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "note": "Meat choices are not enumerated on this board. Meat is part of the dish, but selectable meat types must be confirmed before publication.",
+      "resolved": false
+    },
+    {
+      "id": "egg-sandwiches-eggs-meat-cheese-issue-5",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-eggs-meat-cheese",
+      "note": "Cheese type is not specified on this board; confirm the included cheese and any choices.",
+      "resolved": false
+    },
+    {
+      "id": "breakfast-platters-deluxe-combination-issue-1",
+      "source_id": "photo-6",
+      "product_id": "breakfast-platters-deluxe-combination",
+      "note": "Photo 6 price is cropped at the right edge; do not infer the missing digit.",
+      "resolved": false
+    },
+    {
+      "id": "breakfast-platters-deluxe-combination-issue-2",
+      "source_id": "photo-6",
+      "product_id": "breakfast-platters-deluxe-combination",
+      "note": "The separator between French Toast and Pancakes is unclear. Confirm whether both are included or this is the older either/or Deluxe (pancakes-23); merge with that entry if equivalent. Breakfast base and portion count remain unassigned until confirmed. Define the meat choices and egg preparation.",
+      "resolved": false
+    },
+    {
+      "id": "breakfast-platters-stuffed-french-toast-two-piece-issue-1",
+      "source_id": "photo-6",
+      "product_id": "breakfast-platters-stuffed-french-toast-two-piece",
+      "note": "Photo 6 price is cropped at the right edge; do not infer the missing digit.",
+      "resolved": false
+    },
+    {
+      "id": "breakfast-platters-stuffed-french-toast-two-piece-issue-2",
+      "source_id": "photo-6",
+      "product_id": "breakfast-platters-stuffed-french-toast-two-piece",
+      "note": "This two-piece version offers plain cream cheese or Nutella; the older stuffed French toast has different flavored fillings. Confirm whether both versions should be offered.",
+      "resolved": false
+    },
+    {
+      "id": "pancakes-three-piece-issue-1",
+      "source_id": "photo-6",
+      "product_id": "pancakes-three-piece",
+      "note": "Photo 6 base price is cropped at the right edge; do not infer the missing digit.",
+      "resolved": false
+    },
+    {
+      "id": "pancakes-three-piece-issue-2",
+      "source_id": "photo-6",
+      "product_id": "pancakes-three-piece",
+      "note": "Photo 6 lists +$1 for chocolate chips or blueberries; confirm the current topping charge.",
+      "resolved": false
+    },
+    {
       "id": "source-issue-1",
       "source_id": "photo-1",
       "note": "Left adjacent panel is cropped; its isolated prices cannot identify additional products. Right panel is also cropped.",
@@ -7742,6 +13605,93 @@
       "id": "source-issue-5",
       "source_id": "photo-1",
       "note": "Historical beverage inclusions (coffee service, coffee, juice) are omitted from food descriptions and options as requested. They are not represented as products.",
+      "resolved": false
+    },
+    {
+      "id": "source-issue-6",
+      "source_id": "photo-5",
+      "note": "Ingredient abbreviations and obvious spelling normalized: F/Moz and Fresh Moz to Fresh Mozzarella; Chadder to Cheddar; Munster to Muenster; Procuitto to Prosciutto; Saulsalito to Sausalito; Saurkraut to Sauerkraut; Gardiniera to Giardiniera; Coppacollo/Capacollo to Capocollo. Confirm these readings.",
+      "resolved": false
+    },
+    {
+      "id": "source-issue-7",
+      "source_id": "photo-5",
+      "note": "Footer dressings are modeled as optional additions except the explicitly required dressing alternatives. Confirm applicability and charges. Chioptle, Ceaser and Blue Cheesy normalized to Chipotle, Caesar and Blue Cheese; Oily Italian and Oil Vinegar retained. Cropped handwritten prices at the left have no identifiable products and are omitted.",
+      "resolved": false
+    },
+    {
+      "id": "source-issue-8",
+      "source_id": "photo-6",
+      "note": "Breakfast board overlaps the older breakfast photo. Nine existing dishes receive linked review notes rather than duplicate records or silent recipe changes. Resolve differences in toast, mozzarella, zucchini, egg counts and preparation before publication. Review notes can hide an already-published affected item until resolved.",
+      "resolved": false
+    },
+    {
+      "id": "source-issue-9",
+      "source_id": "photo-6",
+      "note": "Photo 6 lists Wrap +$1, Hero +$3, Croissant +$2 and Home Fries / Hash Brown +$1.50. Confirm current charges and applicability; these are separate from the confirmed Special Sandwiches charges. The footer does not establish that all bread upgrades or sides apply to the cream cheese/butter items; those items keep only explicitly listed breads. No unnamed cream cheese flavors, meats or cheese types are invented.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-egg-sandwiches-two-egg",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-two-egg",
+      "note": "Photo 6 lists $3.99; confirm the current base price before entering it. Board wording: Two Eggs on Roll. Photo 6 lists Wrap +$1, Hero +$3, Croissant +$2 and Home Fries / Hash Brown +$1.50. Confirm current charges and applicability; these are separate from the confirmed Special Sandwiches charges. Confirm bread choices against the older roll/bagel entry.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-omelets-7",
+      "source_id": "photo-6",
+      "product_id": "omelets-7",
+      "note": "Photo 6 lists $9.99; confirm the current base price before entering it. Western: Ham, Peppers, Onions, Cheddar. Photo 6 includes 3 eggs, toast and home fries; toast is absent from the older entry. Confirm before updating defaults.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-omelets-12",
+      "source_id": "photo-6",
+      "product_id": "omelets-12",
+      "note": "Photo 6 lists $9.99; confirm the current base price before entering it. Irish: Corned Beef, Swiss, Onion, Potatoes. Photo 6 includes 3 eggs, toast and home fries; toast is absent from the older entry. Confirm before updating defaults.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-omelets-16",
+      "source_id": "photo-6",
+      "product_id": "omelets-16",
+      "note": "Photo 6 lists $9.99; confirm the current base price before entering it. Italian: Salami, Romano, Peppers, Spinach; served with 3 eggs, toast and home fries. The older recipe specifies roasted pepper, baby spinach and fresh mozzarella. This board does not list mozzarella. Confirm the current recipe.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-omelets-15",
+      "source_id": "photo-6",
+      "product_id": "omelets-15",
+      "note": "Photo 6 lists $9.99; confirm the current base price before entering it. Protein: Chicken, Turkey, EW, Spinach, Scallion. EW is interpreted as egg whites; confirm. Header says 3 eggs, toast and home fries. Older recipe specifies grilled chicken and baby spinach and omits toast. Confirm the current recipe.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-omelets-13",
+      "source_id": "photo-6",
+      "product_id": "omelets-13",
+      "note": "Photo 6 lists $7.99; confirm the current base price before entering it. Garden: Spinach, Onion, Peppers, Mushrooms; served with 3 eggs, toast and home fries. The older recipe includes zucchini and omits toast. Confirm the current recipe.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-breakfast-platters-17",
+      "source_id": "photo-6",
+      "product_id": "breakfast-platters-17",
+      "note": "Photo 6 Monte Cristo lists French Toast, Ham, Turkey, Swiss, Fried Egg. The older entry specifies smoked ham, roasted turkey and 2 fried eggs. Confirm the current preparation and egg count. The photo 6 price is cropped; do not infer the missing digit.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-breakfast-platters-18",
+      "source_id": "photo-6",
+      "product_id": "breakfast-platters-18",
+      "note": "Photo 6 Hungry Man lists Pancakes, Sausage, Bacon, Ham, Homefries & Eggs; quantities are not given. Retained as the existing Hungryman, pending confirmation of the older portion counts. The photo 6 price is cropped; do not infer the missing digit.",
+      "resolved": false
+    },
+    {
+      "id": "photo-6-review-egg-sandwiches-4",
+      "source_id": "photo-6",
+      "product_id": "egg-sandwiches-4",
+      "note": "Photo 6 Nova Lox lists Cream Cheese, Fresh Lox (Onion, Tomato, Capers). It does not specify an everything bagel, red onion or hand slicing as the older entry does. Confirm bread and preparation. The photo 6 price is cropped; do not infer the missing digit.",
       "resolved": false
     }
   ]

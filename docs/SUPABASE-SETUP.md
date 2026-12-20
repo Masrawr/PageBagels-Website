@@ -14,7 +14,9 @@ For a fresh hosted development project, apply these files in order using its SQL
 2. `supabase/migrations/202611300002_admin_options.sql`
 3. `supabase/seed.sql`
 
-These are first-install migrations, not scripts to replay against existing tables with the same names. Review conflicts before applying to an established database. The seed itself is replay-safe through `private.menu_import_batches`: the entire `historical-photos-v1` batch is skipped once imported. This also protects defaults and choices intentionally removed by the owner.
+These are first-install migrations, not scripts to replay against existing tables with the same names. Review conflicts before applying to an established database. The seed itself is replay-safe through `private.menu_import_batches`: each of `historical-photos-v1`, `special-sandwiches-photo-v1` and `breakfast-board-photo-v1` is skipped once imported. This also protects defaults and choices intentionally removed by the owner.
+
+For a database that already imported the original menu, run the updated **`supabase/seed.sql` only** to add the 21 Special Sandwiches and nine breakfast-board drafts. No schema change or reset is needed. Completed batches are skipped. The breakfast batch also adds linked source-review notes to nine existing dishes; unresolved notes hide affected dishes from public reads until the owner resolves them. Review the source differences and new drafts in the owner studio. Running the seed alone does not publish new items.
 
 To change transcription before first import, edit `data/transcription.cjs`, then run `node scripts/build-menu-import.cjs`. After import, use the owner dashboard. A later import revision needs a reviewed migration/diff with a new batch identity; regenerating the same seed will not overwrite owner edits.
 

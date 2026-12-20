@@ -2,7 +2,7 @@
 
 Buildless HTML/CSS/JavaScript website with a Supabase PostgreSQL menu foundation. The existing paper, navy and rust design is retained. **Nothing has been deployed or connected to a real Supabase project.** Online checkout and payment are disabled.
 
-The four historical menu photographs were manually transcribed into **105 draft food products across 12 categories**, with **73 review notes**. Beverages are omitted. All base prices, portion prices and option charges are `NULL`. Printed historical prices were not used. Products and categories begin unpublished; products also begin unavailable.
+The six supplied menu photographs are represented by **135 draft food products across 14 categories**, with **137 review notes**. This includes **21 Special Sandwiches** (the repeated Chicken Parm is imported once) and **nine breakfast-board additions**, plus linked source reviews for nine existing breakfast dishes. Beverages are omitted. Base and portion prices remain `NULL`; readable prices in the new photos are preserved only in owner review notes. Special Sandwiches use the user-confirmed bread charges: **Roll included, Wrap +$3, Hero +$3**. Other option charges, including the separate breakfast-board charges, remain `NULL`. Products and categories begin unpublished; products also begin unavailable.
 
 ## Start here
 
@@ -30,12 +30,14 @@ python3 -m http.server 8080 --bind 127.0.0.1
 | `data/transcription.cjs` | Human-edited historical transcription with stable IDs and source notes |
 | `data/menu-import.json` | Generated normalized draft import and local review data |
 | `supabase/migrations/` | PostgreSQL tables, RLS, audit/history protection and owner/quote RPCs |
-| `supabase/seed.sql` | Generated transaction-safe historical import; batch ledger prevents replay |
+| `supabase/seed.sql` | Generated transaction-safe imports; separate historical, special-sandwich and breakfast-board batches prevent replay |
 | `scripts/build-menu-import.cjs` | Regenerates local JSON and SQL without contacting a database |
 | `scripts/package-static.cjs` | Builds a safe static `dist/` allowlist, excluding draft JSON, photos, SQL and tests |
 | `tests/menu.test.cjs`, `scripts/test-database.mjs` | Menu logic and actual PostgreSQL/RLS checks |
 
 The previous sample catalog/cart was removed from the active site, including its invented prices and beverage items. The new customization view does not collect customer contact or payment details and does not submit orders.
+
+To add the new menus to an already initialized database, run the regenerated `supabase/seed.sql` in its SQL editor. Previously imported batches are skipped; `special-sandwiches-photo-v1` and `breakfast-board-photo-v1` add their items, ingredients, choices and review notes once. Existing owner edits and removed defaults are preserved. **The breakfast board adds unresolved review notes to nine existing dishes; those affected dishes require note resolution to appear publicly.** Review the new items and source differences in `/admin.html`, enter current base/option prices, then publish through the usual workflow.
 
 ## Owner workflow after setup
 

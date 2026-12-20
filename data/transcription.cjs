@@ -1,5 +1,5 @@
-/* Authoritative manual transcription of the four supplied historical photographs.
- * No historical prices are imported. A pipe separates explicitly listed ingredients.
+/* Authoritative manual transcription of the supplied menu photographs.
+ * Photo prices are reference notes, not current base prices. A pipe separates ingredients.
  * Names such as “with ...” and printed spelling are intentionally retained.
  * Draft option assignments are evidence-based, but still require owner approval.
  */
@@ -152,19 +152,125 @@ category('catering-heros','Catering · Heros');
  if(name==='Grilled or Fried Eggplant') p.option_groups.push(group('Eggplant','preparation',['Grilled Eggplant','Fried Eggplant'],1));
 });
 
+category('special-sandwiches', 'Special Sandwiches');
+const specialDressings = ['Mayo', 'Chipotle Ranch', 'Hot Chopped Peppers', 'Garlic Parmesan',
+  'Hot Honey', 'Chipotle', 'Honey Mustard', 'Spicy Mustard', 'Oily Italian', 'Creamy Italian',
+  'BBQ', 'Russian', 'Caesar', 'Ranch', 'Blue Cheese', 'Hot Sauce', 'Oil Vinegar', 'Olive Oil'];
+const specialRows = [
+  ['Reuben', 999, 'Pastrami|Swiss|Sauerkraut', 'Russian or 1000 Island dressing.'],
+  ['Blazer', 999, 'Hot Sausalito Turkey|Pepper Jack|Jalapenos|Pickles|Lettuce|Tomatoes'],
+  ['Americano', 1199, 'Ham|Turkey|Cheddar|Bacon|Lettuce|Tomatoes'],
+  ['Cuban', 1099, 'Ham|Salami|Swiss|Mustard|Pickle|Lettuce|Tomatoes'],
+  ['Tottenville', 1099, 'Fried Chicken|Soppressata|Fresh Mozzarella|Cheddar|Onions|Balsamic Glaze'],
+  ['Page Special', 1199, 'Grilled Chicken|Roast Beef|Bacon|Cheddar|Lettuce|Tomatoes'],
+  ['Chop Cheese', 999, 'Ground Beef|Onions|Cheese|Pickles|Lettuce|Tomatoes'],
+  ['Mustang', 1199, 'Grilled Chicken|Roast Beef|Fresh Mozzarella|Bacon|Lettuce|Tomato', 'Choice of dressing.'],
+  ['Chicken Parm', 999, 'Chicken Cutlet|Melted Fresh Mozzarella|Marinara Sauce'],
+  ['Peter Lugar', 999, 'Grilled Roast Beef|Onion|Fresh Mozzarella|Peter Lugar Sauce'],
+  ['Cheesestake', 999, 'Roast Beef|Onions|Peppers|Cheese'],
+  ['10307', 1099, 'Fresh Mozzarella|Broccoli Rabe|Sun Dried Tomatoes|Balsamic', 'Grilled or fried chicken.'],
+  ['Buffalo Bill', 999, 'Buffalo Chicken|Ham|Muenster|Lettuce|Tomatoes'],
+  ['Body Builder', 1299, 'Grilled Chicken|Bacon|Prosciutto|Fresh Mozzarella|Roasted Peppers|Balsamic Glaze'],
+  ['Hello Honey', 1099, 'Honey Turkey|Ham|Muenster|Pepper Jack|Roasted Peppers|Hot Honey'],
+  ['Yankees', 1299, 'Ham|Turkey|Salami|Roast Beef|Roasted Pepper|Provolone', 'Balsamic or choice of dressing.'],
+  ['Italiano', 1299, 'Prosciutto|Soppressata|Mortadella|Fresh Mozzarella|Roasted Peppers|Balsamic Glaze'],
+  ['Siscilian', 999, 'Salami|Fresh Mozzarella|Olives|Giardiniera|Parsley|Lettuce', 'Italian or Caesar dressing.'],
+  ['Hail Ceaser', 1099, 'Chicken Cutlet|Provolone|Bacon|Caesar Dressing|Lettuce|Tomatoes'],
+  ['Don Carleone', 999, 'Hot Capocollo|Fresh Mozzarella|Cherry Peppers|Balsamic Glaze|Olive Oil'],
+  ['God Father', 1299, 'Prosciutto|Soppressata|Mortadella|Capocollo|Fresh Mozzarella|Sun Dried Peppers|Lettuce|Balsamic Glaze']
+];
+specialRows.forEach(([name, photographedPrice, ingredients, choiceText = '']) => {
+  const issues = [`Photo lists a roll at $${(photographedPrice / 100).toFixed(2)}; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.`];
+  if (name === 'Chicken Parm') issues.push('Chicken Parm appears twice with identical ingredients and price; imported once.');
+  if (['Peter Lugar', 'Cheesestake', 'Siscilian', 'Hail Ceaser', 'Don Carleone'].includes(name)) issues.push('Product name retains the printed spelling; confirm the preferred display name.');
+  if (name === 'God Father') issues.push('Photo explicitly says Sun Dried Peppers, not tomatoes; confirm this ingredient.');
+  const p = add(5, 'special-sandwiches', null, name,
+    `${ingredients.replaceAll('|', ', ')}. ${choiceText} Served on a roll; Wrap or Hero +$3.`.replace(/  +/g, ' '), ingredients, issues);
+  const bread = group('Bread', 'bread', ['Roll', 'Wrap', 'Hero'], 1);
+  bread.choices.forEach((c, i) => { c.additional_price_cents = i === 0 ? 0 : 300; });
+  p.option_groups = [bread];
+  if (name === '10307') p.option_groups.push(group('Chicken', 'preparation', ['Grilled Chicken', 'Fried Chicken'], 1));
+  if (name === 'Reuben') p.option_groups.push(group('Dressing', 'sauce', ['Russian', '1000 Island'], 1));
+  else if (name === 'Siscilian') p.option_groups.push(group('Dressing', 'sauce', ['Italian', 'Caesar'], 1));
+  else if (name === 'Mustang' || name === 'Yankees') p.option_groups.push(group('Dressing', 'sauce', name === 'Yankees' ? ['Balsamic', ...specialDressings] : specialDressings, 1));
+  else p.option_groups.push(group('Additional dressing', 'sauce', specialDressings));
+});
+
+// The breakfast board overlaps photo 4. Add distinct dishes only; retain differences
+// as linked review notes so a later import cannot silently rewrite an owner's menu.
+category('bagels-spreads', 'Breakfast · Bagels & Spreads');
+const boardPrice = cents => `Photo 6 lists $${(cents / 100).toFixed(2)}; confirm the current base price before entering it.`;
+const boardBreadNote = 'Photo 6 lists Wrap +$1, Hero +$3, Croissant +$2 and Home Fries / Hash Brown +$1.50. Confirm current charges and applicability; these are separate from the confirmed Special Sandwiches charges.';
+const boardBread = names => group('Bread', 'bread', names, 1);
+const boardSides = () => group('Add a side', 'side', ['Home Fries', 'Hash Brown']);
+[
+  ['cream-cheese', 'Cream Cheese Bagel / Roll', 'Cream Cheese', 399],
+  ['butter', 'Butter Bagel / Roll', 'Butter', 299],
+  ['flavored-cream-cheese', 'Flavored Cream Cheese Bagel', 'Flavored Cream Cheese', 399]
+].forEach(([id, name, ingredients, cents]) => {
+  const flavored = id === 'flavored-cream-cheese';
+  const p = add(6, 'bagels-spreads', id, name, flavored ? 'Bagel with flavored cream cheese. Flavor selection pending confirmation.' : `${ingredients} on your choice of bagel or roll.`, ingredients,
+    [boardPrice(cents), ...(flavored ? ['Cream cheese flavors are not named on this board. Confirm the offered flavors before publication.'] : [])]);
+  if (flavored) p.ingredients.push('Bagel');
+  else p.option_groups = [boardBread(['Bagel', 'Roll'])];
+});
+[
+  ['eggs-cheese', 'Eggs & Cheese on Bagel / Roll', 'Eggs|Cheese', 499],
+  ['eggs-meat', 'Eggs & Meat on Bagel / Roll', 'Eggs|Meat', 599],
+  ['eggs-meat-cheese', 'Eggs, Meat & Cheese', 'Eggs|Meat|Cheese', 699]
+].forEach(([id, name, ingredients, cents]) => {
+  const issues = [boardPrice(cents), boardBreadNote, 'Egg preparation and egg count are not specified for this row; confirm before publication.'];
+  if (id.includes('meat')) issues.push('Meat choices are not enumerated on this board. Meat is part of the dish, but selectable meat types must be confirmed before publication.');
+  if (ingredients.includes('Cheese')) issues.push('Cheese type is not specified on this board; confirm the included cheese and any choices.');
+  const p = add(6, 'egg-sandwiches', id, name, `${name}. Wrap, hero and croissant alternatives; optional home fries or hash brown. Choices and charges pending review.`, ingredients, issues);
+  p.option_groups = [boardBread(['Bagel', 'Roll', 'Wrap', 'Hero', 'Croissant']), boardSides()];
+});
+add(6, 'breakfast-platters', 'deluxe-combination', 'Deluxe Breakfast Combination', 'French toast / pancakes, 2 eggs and 1 choice of meat. Breakfast base pending confirmation.', 'Eggs|Meat',
+  ['Photo 6 price is cropped at the right edge; do not infer the missing digit.', 'The separator between French Toast and Pancakes is unclear. Confirm whether both are included or this is the older either/or Deluxe (pancakes-23); merge with that entry if equivalent. Breakfast base and portion count remain unassigned until confirmed. Define the meat choices and egg preparation.']);
+add(6, 'breakfast-platters', 'stuffed-french-toast-two-piece', 'Stuffed French Toast (2 Pieces)', '2 pieces stuffed with cream cheese or Nutella.', 'French Toast',
+  ['Photo 6 price is cropped at the right edge; do not infer the missing digit.', 'This two-piece version offers plain cream cheese or Nutella; the older stuffed French toast has different flavored fillings. Confirm whether both versions should be offered.'],
+  [variant('2 pieces', {portion_count:2})]).option_groups = [group('Filling', 'filling', ['Cream Cheese', 'Nutella'], 1)];
+add(6, 'pancakes', 'three-piece', 'Pancakes (3 Pieces)', '3 pancakes; optional chocolate chips or blueberries.', 'Pancakes',
+  ['Photo 6 base price is cropped at the right edge; do not infer the missing digit.', 'Photo 6 lists +$1 for chocolate chips or blueberries; confirm the current topping charge.'],
+  [variant('3 pieces', {portion_count:3})]).option_groups = [group('Topping', 'topping', ['Chocolate Chips', 'Blueberries'])];
+
+const breakfastBoardReviews = [
+  ['egg-sandwiches-two-egg', `${boardPrice(399)} Board wording: Two Eggs on Roll. ${boardBreadNote} Confirm bread choices against the older roll/bagel entry.`],
+  ['omelets-7', `${boardPrice(999)} Western: Ham, Peppers, Onions, Cheddar. Photo 6 includes 3 eggs, toast and home fries; toast is absent from the older entry. Confirm before updating defaults.`],
+  ['omelets-12', `${boardPrice(999)} Irish: Corned Beef, Swiss, Onion, Potatoes. Photo 6 includes 3 eggs, toast and home fries; toast is absent from the older entry. Confirm before updating defaults.`],
+  ['omelets-16', `${boardPrice(999)} Italian: Salami, Romano, Peppers, Spinach; served with 3 eggs, toast and home fries. The older recipe specifies roasted pepper, baby spinach and fresh mozzarella. This board does not list mozzarella. Confirm the current recipe.`],
+  ['omelets-15', `${boardPrice(999)} Protein: Chicken, Turkey, EW, Spinach, Scallion. EW is interpreted as egg whites; confirm. Header says 3 eggs, toast and home fries. Older recipe specifies grilled chicken and baby spinach and omits toast. Confirm the current recipe.`],
+  ['omelets-13', `${boardPrice(799)} Garden: Spinach, Onion, Peppers, Mushrooms; served with 3 eggs, toast and home fries. The older recipe includes zucchini and omits toast. Confirm the current recipe.`],
+  ['breakfast-platters-17', 'Photo 6 Monte Cristo lists French Toast, Ham, Turkey, Swiss, Fried Egg. The older entry specifies smoked ham, roasted turkey and 2 fried eggs. Confirm the current preparation and egg count. The photo 6 price is cropped; do not infer the missing digit.'],
+  ['breakfast-platters-18', 'Photo 6 Hungry Man lists Pancakes, Sausage, Bacon, Ham, Homefries & Eggs; quantities are not given. Retained as the existing Hungryman, pending confirmation of the older portion counts. The photo 6 price is cropped; do not infer the missing digit.'],
+  ['egg-sandwiches-4', 'Photo 6 Nova Lox lists Cream Cheese, Fresh Lox (Onion, Tomato, Capers). It does not specify an everything bagel, red onion or hand slicing as the older entry does. Confirm bread and preparation. The photo 6 price is cropped; do not infer the missing digit.']
+].map(([product_id, note]) => ({id:`photo-6-review-${product_id}`, source_id:'photo-6', product_id, note, resolved:false}));
+
 module.exports = {
   version: 1, categories, products,
+  additional_issues: breakfastBoardReviews,
+  batches: [
+    {id:'historical-photos-v1', source_ids:['photo-1','photo-2','photo-3','photo-4']},
+    {id:'special-sandwiches-photo-v1', source_ids:['photo-5']},
+    {id:'breakfast-board-photo-v1', source_ids:['photo-6']}
+  ],
   sources: [
     {id:'photo-1',filename:'42b24fbd-3564-4605-a101-085cc6dc0e76.jpeg',description:'Breakfast catering, platters and heros'},
     {id:'photo-2',filename:'21a76544-d4fa-4f21-ba3a-bfd40327948f.jpeg',description:'Catering appetizers, salads and pasta'},
     {id:'photo-3',filename:'1c59c989-e57d-43eb-ad85-c25154cdd90b.jpeg',description:'Rolls, wraps, heros and salads; photographed sideways'},
-    {id:'photo-4',filename:'9ab9f5c6-b6ca-4ddb-8a41-a8dd34cee2d3.jpeg',description:'Breakfast sandwiches, omelets and platters'}
+    {id:'photo-4',filename:'9ab9f5c6-b6ca-4ddb-8a41-a8dd34cee2d3.jpeg',description:'Breakfast sandwiches, omelets and platters'},
+    {id:'photo-5',filename:'User attachment supplied 2026-12-20 (original filename unavailable)',description:'Special sandwiches: 22 printed rows, 21 unique items. Roll prices are reference only. User confirmed Wrap and Hero +$3 each on 2026-12-20, superseding the printed +$2/+$4 footer.'},
+    {id:'photo-6',filename:'Breakfast board attachment supplied 2026-12-20 (original filename unavailable)',description:'7 breakfast rows, 5 omelets and 6 platters. Nine new dishes and nine linked reviews of existing dishes. Home fries/hash brown modeled as sides. Prices and breakfast-specific extra charges are reference only; platter prices are cropped.'}
   ],
   global_issues: [
     {source_id:'photo-1',note:'Left adjacent panel is cropped; its isolated prices cannot identify additional products. Right panel is also cropped.'},
     {source_id:'photo-3',note:'Left adjacent breakfast column is cropped. Do not invent its missing names; use photo 4 for overlapping readable entries. Bottom salad continuation is clipped.'},
     {source_id:'photo-4',note:'Right adjacent sandwich panel is cropped; use photo 3 for readable overlapping entries.'},
     {source_id:'photo-4',note:'Printed 22 is a Chocolate Chip or Blueberry pancake add-on, modeled as topping choices rather than a standalone food product.'},
-    {source_id:'photo-1',note:'Historical beverage inclusions (coffee service, coffee, juice) are omitted from food descriptions and options as requested. They are not represented as products.'}
+    {source_id:'photo-1',note:'Historical beverage inclusions (coffee service, coffee, juice) are omitted from food descriptions and options as requested. They are not represented as products.'},
+    {source_id:'photo-5',note:'Ingredient abbreviations and obvious spelling normalized: F/Moz and Fresh Moz to Fresh Mozzarella; Chadder to Cheddar; Munster to Muenster; Procuitto to Prosciutto; Saulsalito to Sausalito; Saurkraut to Sauerkraut; Gardiniera to Giardiniera; Coppacollo/Capacollo to Capocollo. Confirm these readings.'},
+    {source_id:'photo-5',note:'Footer dressings are modeled as optional additions except the explicitly required dressing alternatives. Confirm applicability and charges. Chioptle, Ceaser and Blue Cheesy normalized to Chipotle, Caesar and Blue Cheese; Oily Italian and Oil Vinegar retained. Cropped handwritten prices at the left have no identifiable products and are omitted.'},
+    {source_id:'photo-6',note:'Breakfast board overlaps the older breakfast photo. Nine existing dishes receive linked review notes rather than duplicate records or silent recipe changes. Resolve differences in toast, mozzarella, zucchini, egg counts and preparation before publication. Review notes can hide an already-published affected item until resolved.'},
+    {source_id:'photo-6',note:boardBreadNote + ' The footer does not establish that all bread upgrades or sides apply to the cream cheese/butter items; those items keep only explicitly listed breads. No unnamed cream cheese flavors, meats or cheese types are invented.'}
   ]
 };
