@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- EDIT: Your business name and search-result description. -->
-  <title>Page Bagels &amp; Deli | Your neighborhood deli</title>
+  <title>Page Bagels &amp; Deli | Pickup orders</title>
   <meta name="description"
-    content="Meet your neighborhood bagel shop and deli. Explore our breakfast, lunch, and catering menus, find our hours, and order delivery.">
+    content="Page Bagels & Deli menu and pickup ordering. 289 Page Avenue, Staten Island, NY 10307.">
   <meta name="theme-color" content="#182c37">
   <link rel="stylesheet" href="styles.css">
   <script src="motion.js" defer></script>
@@ -16,77 +16,33 @@
   <script src="menu-api.js" defer></script>
   <script src="menu-model.js" defer></script>
   <script src="customizer.js" defer></script>
+  <script src="cart.js" defer></script>
   <script src="ordering.js" defer></script>
 </head>
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <!-- EDIT: Remove this notice when your actual information is ready. -->
-  <div class="announcement">A little something for every appetite. <span>Our updated food menu is coming soon.</span>
-  </div>
 
   <header class="site-header">
     <div class="container header-inner">
       <!-- EDIT: Business name; also update the footer. -->
-      <a class="brand" href="#home" aria-label="Page Bagels and Deli home">
-        <span class="brand-mark" aria-hidden="true">PB<span>✦</span></span>
+      <a class="brand" href="#menu" aria-label="Page Bagels and Deli home">
         <span class="brand-name">PAGE BAGELS<span>&amp; DELI</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu <span class="nav-icons" aria-hidden="true"><span class="nav-menu-icon">☰</span><span class="nav-close-icon">×</span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#menu">Deli menu</a>
-        <a href="#catering">Catering</a>
         <a href="#visit">Visit &amp; contact</a>
-        <a class="button button-small" href="#menu">Explore food menu</a>
+        <a class="button button-small" href="#pickup-order">View order <span id="cart-count">0</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero container" id="home" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="little-star" aria-hidden="true">✦</span> YOUR NEIGHBORHOOD, YOUR DELI</p>
-        <!-- EDIT: Your headline and introduction. -->
-        <h1 id="hero-heading">Good mornings.<br>Great sandwiches.<br><em>Come on in.</em></h1>
-        <p class="hero-description">Your everyday stop for bagels, breakfast favorites, and a lunch worth looking
-          forward to. Pull up a chair. We’ll take care of the rest.</p>
-        <div class="button-row">
-          <a class="button" href="#menu">Explore the menu <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="#visit">Find our shop <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="hero-footnote"><span aria-hidden="true">✦</span> Breakfast, lunch &amp; a little neighborhood love.
-        </div>
-      </div>
-      <figure class="hero-image">
-        <!-- EDIT: Replace store-placeholder.svg with your store photo's filename. Update alt text too. -->
-        <img src="store-placeholder.svg" alt="Illustrated bagel placeholder; replace with a photo of your deli"
-          width="800" height="900">
-        <div class="photo-stamp" aria-hidden="true">THE GOOD<br>STUFF<br><span>STARTS HERE</span></div>
-        <figcaption>YOUR STORE PHOTO GOES HERE <span aria-hidden="true">↗</span></figcaption>
-      </figure>
-    </section>
-
-    <div class="feature-strip" aria-label="What we serve">
-      <div class="container"><span>Bagels &amp; breakfast</span><span aria-hidden="true">✦</span><span>Deli
-          classics</span><span aria-hidden="true">✦</span><span>Catering for your crew</span><span
-          aria-hidden="true">✦</span><span>Your daily go-to</span></div>
-    </div>
-
     <section class="section container" id="menu" aria-labelledby="menu-heading">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">THE EVERYDAY FAVORITES</p>
-          <h2 id="menu-heading">Made for your appetite.</h2>
-        </div>
-        <p>Breakfast favorites, deli classics, and food for a crowd.<br><span class="sample-note">Current menu and
-            prices are being confirmed.</span></p>
-      </div>
-      <div class="ordering-banner">
-        <div><span class="demo-label">MADE YOUR WAY</span>
-          <h3>A little more you.</h3>
-          <p>Choose a favorite, keep what you love, and make it yours.</p>
-        </div>
-        <span class="menu-status-pill">Online checkout coming later</span>
+        <div><h1 id="menu-heading">Menu</h1><p>Pickup at 289 Page Avenue, Staten Island.</p></div>
+        <a class="text-link" href="tel:+17189481414">(718) 948-1414</a>
       </div>
       <noscript>
         <p class="ordering-notice">Please enable JavaScript to view the current menu. Contact the deli for menu and
@@ -97,48 +53,31 @@
       <label class="category-picker" hidden>Choose a category<select id="menu-category"></select></label>
       <p class="sr-only" id="menu-status" role="status" aria-live="polite"></p>
       <div class="menu-grid" id="food-menu"></div>
-      <p class="menu-disclaimer">Prices marked pending are awaiting confirmation. Online orders and payments are not yet
-        available. Please discuss food allergies with the deli.</p>
+      <p class="menu-disclaimer">Please call the deli about food allergies before ordering.</p>
     </section>
 
-    <section class="catering-section" id="catering" aria-labelledby="catering-heading">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">MORE PEOPLE. MORE GOOD FOOD.</p>
-            <h2 id="catering-heading">Bring the deli to the party.</h2>
-          </div>
-          <p>Meetings, family gatherings, and everything in between.<br>Let us help you feed the whole table.</p>
-        </div>
-        <div class="catering-grid">
-          <article class="catering-card"><span class="card-label">START TOGETHER</span>
-            <h3>Breakfast catering</h3>
-            <p>Explore breakfast packages once the updated menu is ready.</p>
-          </article>
-          <article class="catering-card"><span class="card-label">SHARE A FAVORITE</span>
-            <h3>Platters &amp; heros</h3>
-            <p>Portions and customization will be shown with each published item.</p>
-          </article>
-          <article class="catering-card"><span class="card-label">ROUND OUT THE TABLE</span>
-            <h3>Salads &amp; pasta</h3>
-            <p>Ask the deli about availability and serving sizes for your gathering.</p>
-          </article>
-        </div>
-        <div class="catering-bottom">
-          <p><strong>A gathering on the calendar?</strong><br>Add your advance notice, minimum order, and pickup or
-            delivery details here.</p><a class="button button-cream" href="#visit">Ask about catering <span
-              aria-hidden="true">→</span></a>
-        </div>
-      </div>
+    <section class="section container" id="pickup-order" aria-labelledby="pickup-heading">
+      <h2 id="pickup-heading">Your pickup order</h2>
+      <p id="pickup-availability" role="status">Checking pickup availability…</p>
+      <div id="cart-items"></div>
+      <p id="cart-total" class="cart-total"></p>
+      <form id="checkout-form" hidden>
+        <label for="pickup-name">Pickup name</label><input id="pickup-name" name="name" autocomplete="name" maxlength="80" required>
+        <label for="pickup-phone">Phone</label><input id="pickup-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required>
+        <label for="pickup-email">Email for receipt</label><input id="pickup-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <button class="button" id="checkout-button" type="submit" disabled>Continue to payment</button>
+        <p class="form-help">Review the total before paying. Pickup only.</p>
+      </form>
+      <p id="checkout-status" role="status" aria-live="polite"></p>
     </section>
 
     <section class="order-section" id="order" aria-labelledby="order-heading">
       <div class="container">
         <div class="section-heading">
           <div>
-            <h2 id="order-heading">Deli. Delivered.</h2>
+            <h2 id="order-heading">Delivery</h2>
           </div>
-          <p>Choose your favorite delivery service<br>and it will be delivered to your door.</p>
+          <p>For delivery, use the store’s delivery partner.</p>
         </div>
         <!-- EDIT: Replace each href="#" with your store's real delivery URL. The script automatically enables it. -->
         <div class="delivery-grid">
@@ -148,13 +87,6 @@
             data-delivery="DoorDash" target="_blank" rel="noopener noreferrer"><span><strong>DoorDash</strong><small
                 class="delivery-status">Delivery with DoorDash</small></span><span aria-hidden="true">↗</span></a>
 
-          <a class="delivery-link" href="#" data-delivery="Uber Eats" target="_blank"
-            rel="noopener noreferrer"><span><strong>Uber Eats</strong><small class="delivery-status">Delivery with
-                UberEats</small></span><span aria-hidden="true">↗</span></a>
-
-          <a class="delivery-link" href="#" data-delivery="Grubhub" target="_blank"
-            rel="noopener noreferrer"><span><strong>Grubhub</strong><small class="delivery-status">Delivery with
-                Grubhub</small></span><span aria-hidden="true">↗</span></a>
         </div>
         <p id="delivery-note" class="delivery-note" role="status"></p>
 
@@ -164,10 +96,8 @@
     <section class="section container" id="visit" aria-labelledby="visit-heading">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">COME SAY HELLO</p>
-          <h2 id="visit-heading">Meet you at the deli.</h2>
+          <h2 id="visit-heading">Contact &amp; hours</h2>
         </div>
-        <p>Stop by, give us a call, or plan your next order.</p>
       </div>
       <div class="visit-grid">
         <div class="contact-panel">
@@ -184,8 +114,7 @@
 
             <h3>Get in touch</h3>
 
-            <p><span class="contact-label">PHONE</span><a class="placeholder-link" href="#"
-                data-placeholder="Phone number">(718) 948 1414</a></p>
+            <p><span class="contact-label">PHONE</span><a href="tel:+17189481414">(718) 948 1414</a></p>
 
             <p class="contact-note">For catering questions, give us a call.</p>
           </div>
@@ -210,7 +139,7 @@
   </main>
 
   <dialog id="product-dialog" class="order-dialog" aria-labelledby="product-title">
-    <div class="dialog-top"><span class="demo-label">MAKE IT YOURS</span><button type="button" class="quiet-button"
+    <div class="dialog-top"><span class="demo-label">Customize item</span><button type="button" class="quiet-button"
         data-close-dialog>Close</button></div>
     <div id="product-context"></div>
     <h2 id="product-title"></h2>
@@ -220,8 +149,8 @@
       <label for="item-quantity">Quantity</label><input id="item-quantity" type="number" min="1" max="999" value="1"
         required>
       <div id="customization-summary" class="ordering-notice" role="status" aria-live="polite"></div>
-      <button class="button full-width" type="button" disabled>Checkout unavailable</button>
-      <p class="form-help">No order is sent. Online checkout is not connected.</p>
+      <button id="add-to-order" class="button full-width" type="submit" disabled>Add to order</button>
+      <p id="add-to-order-help" class="form-help"></p>
     </form>
   </dialog>
 </body>

@@ -3,21 +3,22 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const data=require('../data/menu-import.json');
 const model=require('../menu-model.js');
+const confirmed=require('../data/confirmed-prices.cjs');
 const products=model.hydrate(data);
 const product=id=>structuredClone(products.find(p=>p.id===id));
 const selection=(overrides={})=>({quantity:1,choices:[],removed:[],variantId:null,...overrides});
 const preview={preview:true};
-test('menu import has stable provenance, drafts only, pending base prices and no beverages',()=>{
+test('menu import has stable provenance, drafts only, confirmed photo prices and no beverages',()=>{
   assert.equal(data.products.length,135);assert.equal(data.menu_sources.length,6);
   assert.equal(data.categories.length,14);
   for(const p of data.products) {
-    assert.equal(p.base_price_cents,null);assert.equal(p.published,false);assert.equal(p.available,false);assert.equal(p.review_status,'pending');
+    assert.equal(p.base_price_cents,confirmed.base[p.id]??null);assert.equal(p.published,false);assert.equal(p.available,false);assert.equal(p.review_status,'pending');
     assert.ok(data.menu_sources.some(s=>s.id===p.source_id));
     assert.doesNotMatch(`${p.name} ${p.description}`,/\b(coffee|juice|drinks|tea|soda)\b/i);
   }
   for(const c of data.option_choices) {
-    const confirmedBread=c.group_id.startsWith('special-sandwiches-') && c.group_id.endsWith('-group-1');
-    assert.equal(c.additional_price_cents,confirmedBread ? (c.name==='Roll'?0:300) : null);
+    if(c.group_id.startsWith('special-sandwiches-') && c.group_id.endsWith('-group-1')) assert.equal(c.additional_price_cents,c.name==='Roll'?0:300);
+    else assert.ok(c.additional_price_cents===null||Number.isInteger(c.additional_price_cents));
   }
   for(const v of data.product_variants) assert.equal(v.price_cents,null);
   assert.ok(data.import_issues.some(i=>i.note.includes('Bacon is printed twice')));
@@ -61,11 +62,12 @@ test('breakfast portions, fillings, sides and toppings follow the board without 
   assert.deepEqual(pancakes.groups[0].choices.map(c=>c.name),['Chocolate Chips','Blueberries']);
   pancakes.variants[0].price_cents=699;
   assert.equal(model.evaluate(pancakes,selection({variantId:pancakes.variants[0].id}),preview).subtotalCents,699);
-  assert.equal(model.evaluate(pancakes,selection({variantId:pancakes.variants[0].id,choices:[pancakes.groups[0].choices[0].id]}),preview).priceComplete,false);
+  assert.equal(model.evaluate(pancakes,selection({variantId:pancakes.variants[0].id,choices:[pancakes.groups[0].choices[0].id]}),preview).subtotalCents,799);
   const egg=product('egg-sandwiches-eggs-meat-cheese');
   assert.deepEqual(egg.groups[0].choices.map(c=>c.name),['Bagel','Roll','Wrap','Hero','Croissant']);
   assert.deepEqual(egg.groups[1].choices.map(c=>c.name),['Home Fries','Hash Brown']);
-  assert.ok(egg.groups.flatMap(g=>g.choices).every(c=>c.additional_price_cents===null));
+  assert.deepEqual(egg.groups[0].choices.map(c=>c.additional_price_cents),[0,0,100,300,200]);
+  assert.deepEqual(egg.groups[1].choices.map(c=>c.additional_price_cents),[150,150]);
   assert.ok(!egg.groups.some(g=>g.name==='Meat'));
   assert.ok(data.import_issues.some(i=>i.product_id===egg.id && i.note.includes('Meat choices are not enumerated')));
   assert.deepEqual(product('bagels-spreads-cream-cheese').groups[0].choices.map(c=>c.name),['Bagel','Roll']);
@@ -74,7 +76,7 @@ test('breakfast portions, fillings, sides and toppings follow the board without 
 test('special bread extras use confirmed charges without guessing base or dressing prices',()=>{
   const p=product('special-sandwiches-page-special');
   const bread=p.groups.find(g=>g.kind==='bread');
-  assert.equal(model.evaluate(p,selection({choices:[bread.choices[0].id]}),preview).priceComplete,false);
+  assert.equal(model.evaluate(p,selection({choices:[bread.choices[0].id]}),preview).subtotalCents,1199);
   p.base_price_cents=1199;
   for(const [i,total] of [1199,1499,1499].entries()) {
     assert.equal(model.evaluate(p,selection({quantity:2,choices:[bread.choices[i].id]}),preview).subtotalCents,total*2);
@@ -153,6 +155,7 @@ test('all unavailable variants cannot fall back to base price; quantities are in
 });
 test('no static sample prices or legacy checkout scripts remain in the public page',()=>{
   const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
-  assert.doesNotMatch(html,/\$\d|menu-data\.js|cart\.js|checkout-form|data-open-cart/);
-  assert.ok(html.includes('Checkout unavailable'));
+  assert.doesNotMatch(html,/menu-data\.js|sample prices/i);
+  assert.ok(html.includes('id="checkout-form"'));
+  assert.ok(html.includes('id="checkout-button" type="submit" disabled'));
 });

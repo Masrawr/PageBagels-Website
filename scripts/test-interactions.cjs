@@ -64,13 +64,13 @@ async function owner(setupOptions={}) {
   }
   {
     const {dom,w,d,complete}=await owner();
-    const form=d.querySelector('#product-editor form'),button=form.querySelector('[type=submit]');
+    const form=d.querySelector('#product-editor form:not(.quick-price)'),button=form.querySelector('[type=submit]');
     form.dispatchEvent(new w.Event('submit',{cancelable:true}));
     assert.equal(button.dataset.state,'pending');assert.equal(button.disabled,true);assert.equal(form.getAttribute('aria-busy'),'true');
     assert.equal(d.querySelector('#admin-status').dataset.state,'pending');
     assert.ok(!button.textContent.includes('Draft saved'));
     complete();await tick();await tick();
-    assert.strictEqual(d.querySelector('#product-editor form'),form);assert.strictEqual(form.querySelector('[type=submit]'),button);
+    assert.strictEqual(d.querySelector('#product-editor form:not(.quick-price)'),form);assert.strictEqual(form.querySelector('[type=submit]'),button);
     assert.equal(button.dataset.state,'success');assert.equal(button.disabled,false);assert.equal(form.inert,false);
     assert.equal(d.querySelector('#admin-status').dataset.state,'success');
     form.dispatchEvent(new w.Event('submit',{cancelable:true}));complete(true);await tick();await tick();

@@ -47,12 +47,12 @@ try {
     assert.equal((await db.query("select count(*)::int n from import_issues i join products p on p.id=i.product_id where i.source_id='photo-6' and p.source_id<>'photo-6'")).rows[0].n,9);
     assert.equal((await db.query("select name from products where id='egg-sandwiches-two-egg'")).rows[0].name,'Owner corrected name');
     assert.equal((await db.query("select count(*)::int n from product_ingredients where product_id='egg-sandwiches-two-egg'")).rows[0].n,0);
-    assert.equal((await db.query('select count(*)::int n from private.menu_import_batches')).rows[0].n,3);
+    assert.equal((await db.query('select count(*)::int n from private.menu_import_batches')).rows[0].n,4);
   });
   await db.query('insert into public.menu_admins(user_id) values($1)',[admin]);
   await check('migrations and all draft imports execute',async()=>{
     assert.equal((await db.query('select count(*)::int n from products')).rows[0].n,135);
-    assert.equal((await db.query('select count(*)::int n from products where base_price_cents is not null or published')).rows[0].n,0);
+    assert.equal((await db.query('select count(*)::int n from products where base_price_cents is not null')).rows[0].n,33);
   });
   await check('anonymous and ordinary authenticated users cannot read draft catalog or source reviews',async()=>{
     for(const r of [['anon',null],['authenticated',customer]]) for(const table of ['products','categories','product_ingredients','ingredients','product_option_groups','option_groups','option_choices','product_variants','import_issues','menu_sources']) {

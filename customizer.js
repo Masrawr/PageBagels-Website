@@ -26,7 +26,11 @@
     dialog.setAttribute('aria-labelledby','product-title');closing=false;
     document.body.classList.remove('ordering-modal-open');opener?.focus({preventScroll:true});
   });
-  form.onsubmit=e=>e.preventDefault();
+  form.onsubmit=e=>{
+    e.preventDefault();if(preview||!root.PickupCart)return;
+    try{root.PickupCart.add(product,selection());MenuMotion.pulse(document.querySelector('#cart-count'));close();}
+    catch(error){document.querySelector('#customization-summary').textContent=error.message;}
+  };
   function selection() {
     return {quantity:Number(form.querySelector('#item-quantity').value),
       variantId:form.querySelector('[data-variant]')?.value||null,
@@ -35,6 +39,7 @@
   }
   function update() {
     const host=document.querySelector('#customization-summary');
+    const add=document.querySelector('#add-to-order');if(add)add.disabled=true;
     host.replaceChildren();
     try {
       const result=root.MenuModel.evaluate(product,selection(),{preview});
@@ -43,6 +48,7 @@
       if(result.removed.length) host.append(node('p',`Leave off: ${result.removed.join(', ')}.`));
       if(result.choices.length) host.append(node('p',`Your choices: ${result.choices.join(', ')}.`));
       if(!result.priceComplete) host.append(node('p','The base price or a selected option charge is not set.'));
+      if(add){add.disabled=preview||!result.priceComplete||!root.PickupCart||selection().quantity>25;document.querySelector('#add-to-order-help').textContent=result.priceComplete?'':'Call the deli for this item’s price.';}
     } catch(error) {host.append(node('p',error.message));}
   }
   form.addEventListener('input',update);

@@ -64,6 +64,13 @@
     const heading=node('h2',p.name);heading.tabIndex=-1;
     const stateLabel=node('p',`${p.published?'PUBLISHED':'DRAFT'} · ${p.review_status==='approved'?'Reviewed':'Awaiting review'}`,'eyebrow');
     host.append(stateLabel,heading);
+    if(!p.uses_variants){
+      const quick=node('form',undefined,'quick-price'),amount=price('Store price ($)',p.base_price_cents),stock=check('Available',p.available),button=node('button','Update price / availability','button');button.type='submit';button.disabled=offline;
+      quick.append(amount.wrap,stock.wrap,button,node('p','Updates immediately for an already published item. Use the full editor below for recipe changes.','form-help'));host.append(quick);
+      quick.onsubmit=async e=>{e.preventDefault();if(offline||busy)return;busy=true;button.disabled=true;MenuMotion.feedback(button,'pending','Saving…');
+        try{await MenuAPI.update('products',p.id,{base_price_cents:cents(amount.input),available:stock.input.checked});await load();status('Price and availability updated.','success');}
+        catch(error){status(error.message,'error');}finally{busy=false;button.disabled=offline;}};
+    }
     const source=data.menu_sources.find(s=>s.id===p.source_id);
     host.append(node('p',`${source?.filename||'Owner entry'} · ${p.source_locator||''}`,'form-help'));
     const preview=node('button','Preview customization','quiet-button');preview.type='button';preview.onclick=()=>MenuCustomizer.open(p,preview,true);host.append(preview);
@@ -129,7 +136,7 @@
     const review=node('section',undefined,'admin-review');review.append(node('h3','Before publishing'));
     if(!issues.length) review.append(node('p','No item-specific ambiguity flagged. Confirm the transcription, ingredient defaults, option choices, and all required prices.'));
     issues.forEach(i=>review.append(issueCard(i)));
-    review.append(node('p','Only saved changes appear in preview and publication. Publishing with missing prices allows browsing only; checkout remains disabled.','form-help'));
+    review.append(node('p','Only saved changes appear in preview. Items need confirmed prices and required option charges before they can be ordered.','form-help'));
     const approve=action('Approve transcription',()=>MenuAPI.update('products',p.id,{review_status:'approved'}));
     const publish=action(p.published?'Unpublish':'Publish reviewed item',async()=>{
       if(!p.published&&(!p.available||!data.categories.find(c=>c.id===p.category_id)?.published)) throw Error('Mark the item available and publish its category first.');
@@ -168,9 +175,15 @@
       const card=node('div');card.append(node('strong',String(value)),node('span',label));metrics.append(card);
     }
     drawList();drawCategories();if(activeId&&!keepEditor)editProduct(products.find(p=>p.id===activeId));
+    const newCategory=$('#new-product-form select');newCategory.replaceChildren(...data.categories.map(c=>new Option(c.name,c.id)));$('#new-product-form button').disabled=offline;
     const review=$('#source-review');review.replaceChildren();data.import_issues.filter(i=>!i.product_id).forEach(i=>review.append(issueCard(i)));
   }
   $('#search-menu').oninput=drawList;$('#review-filter').onchange=drawList;
+  $('#new-product-form').onsubmit=async e=>{
+    e.preventDefault();if(offline||busy)return;busy=true;const button=e.target.querySelector('button');button.disabled=true;
+    try{activeId=await MenuAPI.rpc('add_menu_product',{product_name:e.target.elements.name.value.trim(),category:e.target.elements.category.value,price:cents(e.target.elements.price)});await load();e.target.reset();status('Draft created. Add ingredients and choices, then publish.','success');}
+    catch(error){status(error.message,'error');}finally{busy=false;button.disabled=offline;}
+  };
   $('#new-category-form').onsubmit=async event=>{
     event.preventDefault();if(offline||busy)return;busy=true;
     const button=event.target.querySelector('button');button.disabled=true;MenuMotion.feedback(button,'pending','Adding…');status('Adding your category…','pending');
@@ -180,7 +193,7 @@
   $('#login-form').onsubmit=async event=>{
     event.preventDefault();if(busy)return;busy=true;
     const button=event.target.querySelector('button');button.disabled=true;MenuMotion.feedback(button,'pending','Signing in…');status('Signing in…','pending');
-    try{await MenuAPI.signIn($('#email').value,$('#password').value);$('#password').value='';await load();$('#login-form').hidden=true;$('#sign-out').hidden=false;status('Signed in. Edits are saved as drafts until reviewed.','success');MenuMotion.reveal($('#admin-workspace'),'workspace');}
+    try{await MenuAPI.signIn($('#email').value,$('#password').value);$('#password').value='';await load();$('#login-form').hidden=true;$('#sign-out').hidden=false;status('Signed in.','success');MenuMotion.reveal($('#admin-workspace'),'workspace');window.dispatchEvent(new Event('menu-owner-ready'));}
     catch(error){status(error.message,'error');MenuMotion.feedback(button,'error','Try again');}finally{busy=false;button.disabled=false;$('#password').value='';}
   };
   $('#sign-out').onclick=async()=>{

@@ -4,6 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const source = require('../data/transcription.cjs');
+const confirmed = require('../data/confirmed-prices.cjs');
 const stable = (prefix, value) => `${prefix}-${crypto.createHash('sha256').update(value).digest('hex').slice(0,16)}`;
 const tables = {menu_sources:source.sources, categories:source.categories, products:[],ingredients:[],
   product_ingredients:[],option_groups:[],option_choices:[],product_option_groups:[],product_variants:[],import_issues:[]};
@@ -59,7 +60,14 @@ for (const batch of source.batches) {
   }
   sql += `insert into private.menu_import_batches(id) values(${literal(batch.id)});\nend $menu_seed$;\n`;
 }
-sql+='commit;\n';
+// Apply owner-confirmed photo prices as a separate replay-safe batch, including existing installations.
+// Existing non-null prices and resolved owner notes are never overwritten.
+const {choiceUpdates,resolved}=confirmed.apply(tables);
+sql+="-- Import batch: confirmed-photo-prices-20261221\ndo $confirmed$ begin\nif exists(select 1 from private.menu_import_batches where id='confirmed-photo-prices-20261221') then return; end if;\n";
+for(const [id,price] of Object.entries(confirmed.base))sql+=`update public.products set base_price_cents=${price} where id=${literal(id)} and base_price_cents is null;\n`;
+for(const c of choiceUpdates)sql+=`update public.option_choices set additional_price_cents=${c.additional_price_cents} where id=${literal(c.id)} and additional_price_cents is null;\n`;
+for(const i of resolved)sql+=`update public.import_issues set resolved=true,resolution=${literal(i.resolution)} where id=${literal(i.id)} and not resolved;\n`;
+sql+="insert into private.menu_import_batches(id) values('confirmed-photo-prices-20261221');\nend $confirmed$;\ncommit;\n";
 fs.writeFileSync(path.join(root,'supabase/seed.sql'),sql);
 fs.writeFileSync(path.join(root,'data/menu-import.json'),JSON.stringify(tables,null,2)+'\n');
-console.log(`Generated ${tables.products.length} draft products, ${tables.categories.length} categories, ${tables.import_issues.length} review issues. Base prices pending; only confirmed option charges populated.`);
+console.log(`Generated ${tables.products.length} draft products; ${Object.keys(confirmed.base).length} confirmed base prices. ${tables.import_issues.filter(i=>!i.resolved).length} review notes remain.`);

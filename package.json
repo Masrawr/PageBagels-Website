@@ -1,0 +1,15 @@
+{
+  "name": "pagebagels-pickup",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.cjs",
+    "build": "node scripts/package-static.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:ui": "node scripts/test-ui.cjs && node scripts/test-interactions.cjs && node scripts/test-cart.cjs",
+    "test:db": "node scripts/test-database.mjs && node scripts/test-pickup-database.mjs"
+  },
+  "dependencies": {"express": "^5.1.0", "express-rate-limit": "^8.2.0", "stripe": "^20.0.0"},
+  "devDependencies": {"@electric-sql/pglite": "^0.3.14", "jsdom": "^27.0.0"}
+}

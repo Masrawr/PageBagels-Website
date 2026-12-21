@@ -4,15 +4,16 @@
   const {node}=window.MenuCustomizer;
   const notice=document.querySelector('#ordering-notice');
   if(!MenuAPI.configured) {
-    notice.textContent='Our updated menu is coming soon. Please contact the deli for current food choices and prices.';
+    notice.textContent='Menu unavailable online. Call (718) 948-1414 to order.';
     return;
   }
   const host=document.querySelector('#food-menu');host.setAttribute('aria-busy','true');
   try {
     const data=await MenuAPI.catalog();
     const products=MenuModel.hydrate(data);
+    window.PickupCart?.setCatalog(products);
     const categories=data.categories.sort((a,b)=>a.sort_order-b.sort_order).filter(c=>products.some(p=>p.category_id===c.id));
-    notice.textContent=products.length?'Choose an item to explore ingredients and options.':'The updated menu is being reviewed. Please check back soon.';
+    notice.textContent=products.length?'Select an item to customize it.':'No items are currently available online. Call the deli to order.';
     const filters=document.querySelector('.menu-filters'),picker=document.querySelector('#menu-category');
     const family=c=>c.id.includes('catering')?'catering':/egg|omelet|breakfast|pancake|bagel/.test(c.id)?'breakfast':'lunch';
     const sections=new Map();let activeFamily='all';
@@ -24,7 +25,7 @@
         const item=node('article',undefined,'menu-item');item.dataset.product=p.id;
         const heading=node('div',undefined,'item-heading');
         heading.append(node('h4',p.name),node('span',p.uses_variants?'Choose portion':MenuModel.money(p.base_price_cents),'price'));
-        const button=node('button','Make it yours','add-item-button');button.type='button';button.onclick=()=>MenuCustomizer.open(p,button);
+        const button=node('button','Customize','add-item-button');button.type='button';button.onclick=()=>MenuCustomizer.open(p,button);
         item.append(heading,node('p',p.description),button);section.append(item);
       }
       sections.set(c.id,section);host.append(section);

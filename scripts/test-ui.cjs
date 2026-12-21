@@ -58,7 +58,7 @@ function labelled(d,text) {
     assert.equal(d.querySelector('#admin-workspace').hidden,false);assert.equal(d.querySelector('#password').value,'');
     selectProduct(w,d,'Monte Cristo');
     labelled(d,'Base price').value='12.34';labelled(d,'Product name').value='<img src=x onerror=alert(1)>';
-    d.querySelector('#product-editor form').dispatchEvent(new w.Event('submit',{cancelable:true}));await tick();await tick();
+    d.querySelector('#product-editor form:not(.quick-price)').dispatchEvent(new w.Event('submit',{cancelable:true}));await tick();await tick();
     const call=calls.find(c=>Array.isArray(c)&&c[0]==='save_menu_product');assert.equal(call[1].patch.base_price_cents,1234);
     assert.equal(d.querySelector('#product-editor h2').textContent,'<img src=x onerror=alert(1)>');
     assert.equal(d.querySelectorAll('#product-editor img').length,0);
@@ -69,7 +69,7 @@ function labelled(d,text) {
   {
     const {dom,w,d}=setup('index.html');w.MenuAPI={configured:false};await w.eval(read('ordering.js'));
     assert.equal(d.querySelectorAll('#food-menu .menu-item').length,0);
-    assert.ok(d.querySelector('#ordering-notice').textContent.includes('coming soon'));
+    assert.ok(d.querySelector('#ordering-notice').textContent.includes('Menu unavailable online'));
     assert.equal(d.querySelector('#product-form button.full-width').disabled,true);
     console.log('PASS unconfigured public site does not expose draft products');dom.window.close();
   }

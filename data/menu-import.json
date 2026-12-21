@@ -125,7 +125,7 @@
       "category_id": "egg-sandwiches",
       "name": "Two Egg - Any Style",
       "description": "All served on rolls or bagels. Croissant extra.",
-      "base_price_cents": null,
+      "base_price_cents": 399,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -229,7 +229,7 @@
       "category_id": "omelets",
       "name": "Western",
       "description": "Ham, Peppers, Onions, Cheddar. All Omelets made with three eggs and served with homefries. Egg whites extra.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -294,7 +294,7 @@
       "category_id": "omelets",
       "name": "Irish",
       "description": "Corned Beef, Swiss, Potato, Onions. All Omelets made with three eggs and served with homefries. Egg whites extra.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -307,7 +307,7 @@
       "category_id": "omelets",
       "name": "Garden",
       "description": "Spinach, Peppers, Onion, Mushroom, Zucchini. All Omelets made with three eggs and served with homefries. Egg whites extra.",
-      "base_price_cents": null,
+      "base_price_cents": 799,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -333,7 +333,7 @@
       "category_id": "omelets",
       "name": "Protein",
       "description": "Grilled Chicken, Turkey, Egg Whites, Baby Spinach, Scallion. All Omelets made with three eggs and served with homefries. Egg whites extra.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -346,7 +346,7 @@
       "category_id": "omelets",
       "name": "Italian",
       "description": "Salami, Romano, Roasted Pepper, Baby Spinach, Fresh Mozzarella. All Omelets made with three eggs and served with homefries. Egg whites extra.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1490,7 +1490,7 @@
       "category_id": "special-sandwiches",
       "name": "Reuben",
       "description": "Pastrami, Swiss, Sauerkraut. Russian or 1000 Island dressing. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1503,7 +1503,7 @@
       "category_id": "special-sandwiches",
       "name": "Blazer",
       "description": "Hot Sausalito Turkey, Pepper Jack, Jalapenos, Pickles, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1516,7 +1516,7 @@
       "category_id": "special-sandwiches",
       "name": "Americano",
       "description": "Ham, Turkey, Cheddar, Bacon, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1199,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1529,7 +1529,7 @@
       "category_id": "special-sandwiches",
       "name": "Cuban",
       "description": "Ham, Salami, Swiss, Mustard, Pickle, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1099,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1542,7 +1542,7 @@
       "category_id": "special-sandwiches",
       "name": "Tottenville",
       "description": "Fried Chicken, Soppressata, Fresh Mozzarella, Cheddar, Onions, Balsamic Glaze. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1099,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1555,7 +1555,7 @@
       "category_id": "special-sandwiches",
       "name": "Page Special",
       "description": "Grilled Chicken, Roast Beef, Bacon, Cheddar, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1199,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1568,7 +1568,7 @@
       "category_id": "special-sandwiches",
       "name": "Chop Cheese",
       "description": "Ground Beef, Onions, Cheese, Pickles, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1581,7 +1581,7 @@
       "category_id": "special-sandwiches",
       "name": "Mustang",
       "description": "Grilled Chicken, Roast Beef, Fresh Mozzarella, Bacon, Lettuce, Tomato. Choice of dressing. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1199,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1594,7 +1594,7 @@
       "category_id": "special-sandwiches",
       "name": "Chicken Parm",
       "description": "Chicken Cutlet, Melted Fresh Mozzarella, Marinara Sauce. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1607,7 +1607,7 @@
       "category_id": "special-sandwiches",
       "name": "Peter Lugar",
       "description": "Grilled Roast Beef, Onion, Fresh Mozzarella, Peter Lugar Sauce. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1620,7 +1620,7 @@
       "category_id": "special-sandwiches",
       "name": "Cheesestake",
       "description": "Roast Beef, Onions, Peppers, Cheese. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1633,7 +1633,7 @@
       "category_id": "special-sandwiches",
       "name": "10307",
       "description": "Fresh Mozzarella, Broccoli Rabe, Sun Dried Tomatoes, Balsamic. Grilled or fried chicken. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1099,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1646,7 +1646,7 @@
       "category_id": "special-sandwiches",
       "name": "Buffalo Bill",
       "description": "Buffalo Chicken, Ham, Muenster, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1659,7 +1659,7 @@
       "category_id": "special-sandwiches",
       "name": "Body Builder",
       "description": "Grilled Chicken, Bacon, Prosciutto, Fresh Mozzarella, Roasted Peppers, Balsamic Glaze. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1299,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1672,7 +1672,7 @@
       "category_id": "special-sandwiches",
       "name": "Hello Honey",
       "description": "Honey Turkey, Ham, Muenster, Pepper Jack, Roasted Peppers, Hot Honey. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1099,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1685,7 +1685,7 @@
       "category_id": "special-sandwiches",
       "name": "Yankees",
       "description": "Ham, Turkey, Salami, Roast Beef, Roasted Pepper, Provolone. Balsamic or choice of dressing. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1299,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1698,7 +1698,7 @@
       "category_id": "special-sandwiches",
       "name": "Italiano",
       "description": "Prosciutto, Soppressata, Mortadella, Fresh Mozzarella, Roasted Peppers, Balsamic Glaze. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1299,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1711,7 +1711,7 @@
       "category_id": "special-sandwiches",
       "name": "Siscilian",
       "description": "Salami, Fresh Mozzarella, Olives, Giardiniera, Parsley, Lettuce. Italian or Caesar dressing. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1724,7 +1724,7 @@
       "category_id": "special-sandwiches",
       "name": "Hail Ceaser",
       "description": "Chicken Cutlet, Provolone, Bacon, Caesar Dressing, Lettuce, Tomatoes. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1099,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1737,7 +1737,7 @@
       "category_id": "special-sandwiches",
       "name": "Don Carleone",
       "description": "Hot Capocollo, Fresh Mozzarella, Cherry Peppers, Balsamic Glaze, Olive Oil. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 999,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1750,7 +1750,7 @@
       "category_id": "special-sandwiches",
       "name": "God Father",
       "description": "Prosciutto, Soppressata, Mortadella, Capocollo, Fresh Mozzarella, Sun Dried Peppers, Lettuce, Balsamic Glaze. Served on a roll; Wrap or Hero +$3.",
-      "base_price_cents": null,
+      "base_price_cents": 1299,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1763,7 +1763,7 @@
       "category_id": "bagels-spreads",
       "name": "Cream Cheese Bagel / Roll",
       "description": "Cream Cheese on your choice of bagel or roll.",
-      "base_price_cents": null,
+      "base_price_cents": 399,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1776,7 +1776,7 @@
       "category_id": "bagels-spreads",
       "name": "Butter Bagel / Roll",
       "description": "Butter on your choice of bagel or roll.",
-      "base_price_cents": null,
+      "base_price_cents": 299,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1789,7 +1789,7 @@
       "category_id": "bagels-spreads",
       "name": "Flavored Cream Cheese Bagel",
       "description": "Bagel with flavored cream cheese. Flavor selection pending confirmation.",
-      "base_price_cents": null,
+      "base_price_cents": 399,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1802,7 +1802,7 @@
       "category_id": "egg-sandwiches",
       "name": "Eggs & Cheese on Bagel / Roll",
       "description": "Eggs & Cheese on Bagel / Roll. Wrap, hero and croissant alternatives; optional home fries or hash brown. Choices and charges pending review.",
-      "base_price_cents": null,
+      "base_price_cents": 499,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1815,7 +1815,7 @@
       "category_id": "egg-sandwiches",
       "name": "Eggs & Meat on Bagel / Roll",
       "description": "Eggs & Meat on Bagel / Roll. Wrap, hero and croissant alternatives; optional home fries or hash brown. Choices and charges pending review.",
-      "base_price_cents": null,
+      "base_price_cents": 599,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -1828,7 +1828,7 @@
       "category_id": "egg-sandwiches",
       "name": "Eggs, Meat & Cheese",
       "description": "Eggs, Meat & Cheese. Wrap, hero and croissant alternatives; optional home fries or hash brown. Choices and charges pending review.",
-      "base_price_cents": null,
+      "base_price_cents": 699,
       "published": false,
       "available": false,
       "review_status": "pending",
@@ -5587,7 +5587,7 @@
       "id": "egg-sandwiches-two-egg-group-1-choice-1",
       "group_id": "egg-sandwiches-two-egg-group-1",
       "name": "Roll",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -5595,7 +5595,7 @@
       "id": "egg-sandwiches-two-egg-group-1-choice-2",
       "group_id": "egg-sandwiches-two-egg-group-1",
       "name": "Bagel",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -5603,7 +5603,7 @@
       "id": "egg-sandwiches-two-egg-group-1-choice-3",
       "group_id": "egg-sandwiches-two-egg-group-1",
       "name": "Croissant",
-      "additional_price_cents": null,
+      "additional_price_cents": 200,
       "available": true,
       "sort_order": 2
     },
@@ -7091,7 +7091,7 @@
       "id": "special-sandwiches-reuben-group-2-choice-1",
       "group_id": "special-sandwiches-reuben-group-2",
       "name": "Russian",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -7099,7 +7099,7 @@
       "id": "special-sandwiches-reuben-group-2-choice-2",
       "group_id": "special-sandwiches-reuben-group-2",
       "name": "1000 Island",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -8139,7 +8139,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-1",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Mayo",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -8147,7 +8147,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-2",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Chipotle Ranch",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -8155,7 +8155,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-3",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Hot Chopped Peppers",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 2
     },
@@ -8163,7 +8163,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-4",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Garlic Parmesan",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 3
     },
@@ -8171,7 +8171,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-5",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Hot Honey",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 4
     },
@@ -8179,7 +8179,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-6",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Chipotle",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 5
     },
@@ -8187,7 +8187,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-7",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Honey Mustard",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 6
     },
@@ -8195,7 +8195,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-8",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Spicy Mustard",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 7
     },
@@ -8203,7 +8203,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-9",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Oily Italian",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 8
     },
@@ -8211,7 +8211,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-10",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Creamy Italian",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 9
     },
@@ -8219,7 +8219,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-11",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "BBQ",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 10
     },
@@ -8227,7 +8227,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-12",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Russian",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 11
     },
@@ -8235,7 +8235,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-13",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Caesar",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 12
     },
@@ -8243,7 +8243,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-14",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Ranch",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 13
     },
@@ -8251,7 +8251,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-15",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Blue Cheese",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 14
     },
@@ -8259,7 +8259,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-16",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Hot Sauce",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 15
     },
@@ -8267,7 +8267,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-17",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Oil Vinegar",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 16
     },
@@ -8275,7 +8275,7 @@
       "id": "special-sandwiches-mustang-group-2-choice-18",
       "group_id": "special-sandwiches-mustang-group-2",
       "name": "Olive Oil",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 17
     },
@@ -8811,7 +8811,7 @@
       "id": "special-sandwiches-10307-group-2-choice-1",
       "group_id": "special-sandwiches-10307-group-2",
       "name": "Grilled Chicken",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -8819,7 +8819,7 @@
       "id": "special-sandwiches-10307-group-2-choice-2",
       "group_id": "special-sandwiches-10307-group-2",
       "name": "Fried Chicken",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -9499,7 +9499,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-1",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Balsamic",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -9507,7 +9507,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-2",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Mayo",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -9515,7 +9515,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-3",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Chipotle Ranch",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 2
     },
@@ -9523,7 +9523,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-4",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Hot Chopped Peppers",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 3
     },
@@ -9531,7 +9531,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-5",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Garlic Parmesan",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 4
     },
@@ -9539,7 +9539,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-6",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Hot Honey",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 5
     },
@@ -9547,7 +9547,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-7",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Chipotle",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 6
     },
@@ -9555,7 +9555,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-8",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Honey Mustard",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 7
     },
@@ -9563,7 +9563,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-9",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Spicy Mustard",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 8
     },
@@ -9571,7 +9571,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-10",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Oily Italian",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 9
     },
@@ -9579,7 +9579,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-11",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Creamy Italian",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 10
     },
@@ -9587,7 +9587,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-12",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "BBQ",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 11
     },
@@ -9595,7 +9595,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-13",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Russian",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 12
     },
@@ -9603,7 +9603,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-14",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Caesar",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 13
     },
@@ -9611,7 +9611,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-15",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Ranch",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 14
     },
@@ -9619,7 +9619,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-16",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Blue Cheese",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 15
     },
@@ -9627,7 +9627,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-17",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Hot Sauce",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 16
     },
@@ -9635,7 +9635,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-18",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Oil Vinegar",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 17
     },
@@ -9643,7 +9643,7 @@
       "id": "special-sandwiches-yankees-group-2-choice-19",
       "group_id": "special-sandwiches-yankees-group-2",
       "name": "Olive Oil",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 18
     },
@@ -9843,7 +9843,7 @@
       "id": "special-sandwiches-siscilian-group-2-choice-1",
       "group_id": "special-sandwiches-siscilian-group-2",
       "name": "Italian",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -9851,7 +9851,7 @@
       "id": "special-sandwiches-siscilian-group-2-choice-2",
       "group_id": "special-sandwiches-siscilian-group-2",
       "name": "Caesar",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -10363,7 +10363,7 @@
       "id": "bagels-spreads-cream-cheese-group-1-choice-1",
       "group_id": "bagels-spreads-cream-cheese-group-1",
       "name": "Bagel",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -10371,7 +10371,7 @@
       "id": "bagels-spreads-cream-cheese-group-1-choice-2",
       "group_id": "bagels-spreads-cream-cheese-group-1",
       "name": "Roll",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -10379,7 +10379,7 @@
       "id": "bagels-spreads-butter-group-1-choice-1",
       "group_id": "bagels-spreads-butter-group-1",
       "name": "Bagel",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -10387,7 +10387,7 @@
       "id": "bagels-spreads-butter-group-1-choice-2",
       "group_id": "bagels-spreads-butter-group-1",
       "name": "Roll",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -10395,7 +10395,7 @@
       "id": "egg-sandwiches-eggs-cheese-group-1-choice-1",
       "group_id": "egg-sandwiches-eggs-cheese-group-1",
       "name": "Bagel",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -10403,7 +10403,7 @@
       "id": "egg-sandwiches-eggs-cheese-group-1-choice-2",
       "group_id": "egg-sandwiches-eggs-cheese-group-1",
       "name": "Roll",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -10411,7 +10411,7 @@
       "id": "egg-sandwiches-eggs-cheese-group-1-choice-3",
       "group_id": "egg-sandwiches-eggs-cheese-group-1",
       "name": "Wrap",
-      "additional_price_cents": null,
+      "additional_price_cents": 100,
       "available": true,
       "sort_order": 2
     },
@@ -10419,7 +10419,7 @@
       "id": "egg-sandwiches-eggs-cheese-group-1-choice-4",
       "group_id": "egg-sandwiches-eggs-cheese-group-1",
       "name": "Hero",
-      "additional_price_cents": null,
+      "additional_price_cents": 300,
       "available": true,
       "sort_order": 3
     },
@@ -10427,7 +10427,7 @@
       "id": "egg-sandwiches-eggs-cheese-group-1-choice-5",
       "group_id": "egg-sandwiches-eggs-cheese-group-1",
       "name": "Croissant",
-      "additional_price_cents": null,
+      "additional_price_cents": 200,
       "available": true,
       "sort_order": 4
     },
@@ -10435,7 +10435,7 @@
       "id": "egg-sandwiches-eggs-cheese-group-2-choice-1",
       "group_id": "egg-sandwiches-eggs-cheese-group-2",
       "name": "Home Fries",
-      "additional_price_cents": null,
+      "additional_price_cents": 150,
       "available": true,
       "sort_order": 0
     },
@@ -10443,7 +10443,7 @@
       "id": "egg-sandwiches-eggs-cheese-group-2-choice-2",
       "group_id": "egg-sandwiches-eggs-cheese-group-2",
       "name": "Hash Brown",
-      "additional_price_cents": null,
+      "additional_price_cents": 150,
       "available": true,
       "sort_order": 1
     },
@@ -10451,7 +10451,7 @@
       "id": "egg-sandwiches-eggs-meat-group-1-choice-1",
       "group_id": "egg-sandwiches-eggs-meat-group-1",
       "name": "Bagel",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -10459,7 +10459,7 @@
       "id": "egg-sandwiches-eggs-meat-group-1-choice-2",
       "group_id": "egg-sandwiches-eggs-meat-group-1",
       "name": "Roll",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -10467,7 +10467,7 @@
       "id": "egg-sandwiches-eggs-meat-group-1-choice-3",
       "group_id": "egg-sandwiches-eggs-meat-group-1",
       "name": "Wrap",
-      "additional_price_cents": null,
+      "additional_price_cents": 100,
       "available": true,
       "sort_order": 2
     },
@@ -10475,7 +10475,7 @@
       "id": "egg-sandwiches-eggs-meat-group-1-choice-4",
       "group_id": "egg-sandwiches-eggs-meat-group-1",
       "name": "Hero",
-      "additional_price_cents": null,
+      "additional_price_cents": 300,
       "available": true,
       "sort_order": 3
     },
@@ -10483,7 +10483,7 @@
       "id": "egg-sandwiches-eggs-meat-group-1-choice-5",
       "group_id": "egg-sandwiches-eggs-meat-group-1",
       "name": "Croissant",
-      "additional_price_cents": null,
+      "additional_price_cents": 200,
       "available": true,
       "sort_order": 4
     },
@@ -10491,7 +10491,7 @@
       "id": "egg-sandwiches-eggs-meat-group-2-choice-1",
       "group_id": "egg-sandwiches-eggs-meat-group-2",
       "name": "Home Fries",
-      "additional_price_cents": null,
+      "additional_price_cents": 150,
       "available": true,
       "sort_order": 0
     },
@@ -10499,7 +10499,7 @@
       "id": "egg-sandwiches-eggs-meat-group-2-choice-2",
       "group_id": "egg-sandwiches-eggs-meat-group-2",
       "name": "Hash Brown",
-      "additional_price_cents": null,
+      "additional_price_cents": 150,
       "available": true,
       "sort_order": 1
     },
@@ -10507,7 +10507,7 @@
       "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-1",
       "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
       "name": "Bagel",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -10515,7 +10515,7 @@
       "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-2",
       "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
       "name": "Roll",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -10523,7 +10523,7 @@
       "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-3",
       "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
       "name": "Wrap",
-      "additional_price_cents": null,
+      "additional_price_cents": 100,
       "available": true,
       "sort_order": 2
     },
@@ -10531,7 +10531,7 @@
       "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-4",
       "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
       "name": "Hero",
-      "additional_price_cents": null,
+      "additional_price_cents": 300,
       "available": true,
       "sort_order": 3
     },
@@ -10539,7 +10539,7 @@
       "id": "egg-sandwiches-eggs-meat-cheese-group-1-choice-5",
       "group_id": "egg-sandwiches-eggs-meat-cheese-group-1",
       "name": "Croissant",
-      "additional_price_cents": null,
+      "additional_price_cents": 200,
       "available": true,
       "sort_order": 4
     },
@@ -10547,7 +10547,7 @@
       "id": "egg-sandwiches-eggs-meat-cheese-group-2-choice-1",
       "group_id": "egg-sandwiches-eggs-meat-cheese-group-2",
       "name": "Home Fries",
-      "additional_price_cents": null,
+      "additional_price_cents": 150,
       "available": true,
       "sort_order": 0
     },
@@ -10555,7 +10555,7 @@
       "id": "egg-sandwiches-eggs-meat-cheese-group-2-choice-2",
       "group_id": "egg-sandwiches-eggs-meat-cheese-group-2",
       "name": "Hash Brown",
-      "additional_price_cents": null,
+      "additional_price_cents": 150,
       "available": true,
       "sort_order": 1
     },
@@ -10563,7 +10563,7 @@
       "id": "breakfast-platters-stuffed-french-toast-two-piece-group-1-choice-1",
       "group_id": "breakfast-platters-stuffed-french-toast-two-piece-group-1",
       "name": "Cream Cheese",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 0
     },
@@ -10571,7 +10571,7 @@
       "id": "breakfast-platters-stuffed-french-toast-two-piece-group-1-choice-2",
       "group_id": "breakfast-platters-stuffed-french-toast-two-piece-group-1",
       "name": "Nutella",
-      "additional_price_cents": null,
+      "additional_price_cents": 0,
       "available": true,
       "sort_order": 1
     },
@@ -10579,7 +10579,7 @@
       "id": "pancakes-three-piece-group-1-choice-1",
       "group_id": "pancakes-three-piece-group-1",
       "name": "Chocolate Chips",
-      "additional_price_cents": null,
+      "additional_price_cents": 100,
       "available": true,
       "sort_order": 0
     },
@@ -10587,7 +10587,7 @@
       "id": "pancakes-three-piece-group-1-choice-2",
       "group_id": "pancakes-three-piece-group-1",
       "name": "Blueberries",
-      "additional_price_cents": null,
+      "additional_price_cents": 100,
       "available": true,
       "sort_order": 1
     }
@@ -13225,63 +13225,72 @@
       "source_id": "photo-5",
       "product_id": "special-sandwiches-reuben",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-blazer-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-blazer",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-americano-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-americano",
       "note": "Photo lists a roll at $11.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-cuban-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-cuban",
       "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-tottenville-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-tottenville",
       "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-page-special-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-page-special",
       "note": "Photo lists a roll at $11.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-chop-cheese-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-chop-cheese",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-mustang-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-mustang",
       "note": "Photo lists a roll at $11.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-chicken-parm-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-chicken-parm",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-chicken-parm-issue-2",
@@ -13295,7 +13304,8 @@
       "source_id": "photo-5",
       "product_id": "special-sandwiches-peter-lugar",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-peter-lugar-issue-2",
@@ -13309,7 +13319,8 @@
       "source_id": "photo-5",
       "product_id": "special-sandwiches-cheesestake",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-cheesestake-issue-2",
@@ -13323,49 +13334,56 @@
       "source_id": "photo-5",
       "product_id": "special-sandwiches-10307",
       "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-buffalo-bill-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-buffalo-bill",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-body-builder-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-body-builder",
       "note": "Photo lists a roll at $12.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-hello-honey-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-hello-honey",
       "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-yankees-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-yankees",
       "note": "Photo lists a roll at $12.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-italiano-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-italiano",
       "note": "Photo lists a roll at $12.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-siscilian-issue-1",
       "source_id": "photo-5",
       "product_id": "special-sandwiches-siscilian",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-siscilian-issue-2",
@@ -13379,7 +13397,8 @@
       "source_id": "photo-5",
       "product_id": "special-sandwiches-hail-ceaser",
       "note": "Photo lists a roll at $10.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-hail-ceaser-issue-2",
@@ -13393,7 +13412,8 @@
       "source_id": "photo-5",
       "product_id": "special-sandwiches-don-carleone",
       "note": "Photo lists a roll at $9.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-don-carleone-issue-2",
@@ -13407,7 +13427,8 @@
       "source_id": "photo-5",
       "product_id": "special-sandwiches-god-father",
       "note": "Photo lists a roll at $12.99; confirm the current base price before entering it. Wrap and Hero extras were confirmed by the user at +$3 each on 2026-12-20; Roll is included.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "special-sandwiches-god-father-issue-2",
@@ -13421,21 +13442,24 @@
       "source_id": "photo-6",
       "product_id": "bagels-spreads-cream-cheese",
       "note": "Photo 6 lists $3.99; confirm the current base price before entering it.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "bagels-spreads-butter-issue-1",
       "source_id": "photo-6",
       "product_id": "bagels-spreads-butter",
       "note": "Photo 6 lists $2.99; confirm the current base price before entering it.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "bagels-spreads-flavored-cream-cheese-issue-1",
       "source_id": "photo-6",
       "product_id": "bagels-spreads-flavored-cream-cheese",
       "note": "Photo 6 lists $3.99; confirm the current base price before entering it.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "bagels-spreads-flavored-cream-cheese-issue-2",
@@ -13449,7 +13473,8 @@
       "source_id": "photo-6",
       "product_id": "egg-sandwiches-eggs-cheese",
       "note": "Photo 6 lists $4.99; confirm the current base price before entering it.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "egg-sandwiches-eggs-cheese-issue-2",
@@ -13477,7 +13502,8 @@
       "source_id": "photo-6",
       "product_id": "egg-sandwiches-eggs-meat",
       "note": "Photo 6 lists $5.99; confirm the current base price before entering it.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "egg-sandwiches-eggs-meat-issue-2",
@@ -13505,7 +13531,8 @@
       "source_id": "photo-6",
       "product_id": "egg-sandwiches-eggs-meat-cheese",
       "note": "Photo 6 lists $6.99; confirm the current base price before entering it.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "egg-sandwiches-eggs-meat-cheese-issue-2",
@@ -13575,7 +13602,8 @@
       "source_id": "photo-6",
       "product_id": "pancakes-three-piece",
       "note": "Photo 6 lists +$1 for chocolate chips or blueberries; confirm the current topping charge.",
-      "resolved": false
+      "resolved": true,
+      "resolution": "Owner confirmed photo prices on 2026-12-21. Readable price applied; no cropped value inferred."
     },
     {
       "id": "source-issue-1",
