@@ -13,6 +13,7 @@ if(env.TRUST_PROXY_HOPS)app.set('trust proxy',Number(env.TRUST_PROXY_HOPS));
 app.disable('x-powered-by');
 const supabase=(env.SUPABASE_URL||'').replace(/\/$/,'');
 const ready=Boolean(supabase&&env.SUPABASE_SECRET_KEY&&env.STRIPE_SECRET_KEY&&env.STRIPE_WEBHOOK_SECRET&&env.STRIPE_TAX_RATE_ID);
+if(env.SUPABASE_SECRET_KEY&&!env.SUPABASE_SECRET_KEY.startsWith('sb_secret_'))throw Error('Use a Supabase server secret key in the private environment.');
 if(supabase&&!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(supabase))throw Error('Use your Supabase HTTPS project URL.');
 if(env.SUPABASE_PUBLISHABLE_KEY&&!env.SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_'))throw Error('Use a publishable key for the browser.');
 app.use((req,res,next)=>{
@@ -61,6 +62,14 @@ app.get('/supabase-config.js',(_req,res)=>{
  if(!env.SUPABASE_PUBLISHABLE_KEY)return res.sendFile(path.resolve(__dirname,'../dist/supabase-config.js'));
  res.type('application/javascript').set('Cache-Control','no-store').send(`window.PageBagelsConfig=Object.freeze(${JSON.stringify({url:supabase,publishableKey:env.SUPABASE_PUBLISHABLE_KEY})});`);
 });
+// Read-only source preview is available only over a loopback connection in an unconfigured local install.
+app.get('/data/menu-import.json',(req,res)=>{
+ if(!supabase&&['localhost','127.0.0.1'].includes(site.hostname)&&['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress))return res.sendFile(path.resolve(__dirname,'../data/menu-import.json'));
+ res.sendStatus(404);
+});
 app.use(express.static(path.resolve(__dirname,'../dist'),{dotfiles:'deny',index:'index.html'}));
 app.use((error,_req,res,_next)=>res.status(400).json({error:'Request could not be processed.'}));
-app.listen(port,()=>console.log(`Page Bagels listening on port ${port}. Payments ${ready?'configured':'disabled until setup'}.`));
+app.listen(port,error=>{
+ if(error){console.error('Could not start the web server. Check the port and hosting permissions.');process.exitCode=1;return;}
+ console.log(`Page Bagels listening on port ${port}. Payments ${ready?'configured':'disabled until setup'}.`);
+});

@@ -5,7 +5,7 @@ function fixture(){
  const calls=[],created=[],sessions=new Map();let sessionId=null;
  const db={rpc:async(name,args)=>{calls.push({name,args});if(name==='prepare_pickup_order')return {id:'order-id',number:4,subtotal_cents:1998,pickup_minutes:20,expires_at:'2030-01-01T12:31:00Z',session_id:sessionId};if(name==='attach_pickup_session')sessionId=args.session_id;},
  rows:async table=>table==='order_items'?[{product_name:'Sandwich',quantity:2,unit_price_cents:999}]:[{order_number:4,status:'accepted',payment_status:'paid',total_cents:2175,refunded_cents:0,pickup_minutes:20,paid_at:'2030-01-01T12:00:00Z'}]};
- const stripe={taxRates:{retrieve:async()=>({active:true,inclusive:false,percentage:8.875})},checkout:{sessions:{create:async(params,options)=>{created.push({params,options});const s={id:'cs_test_123456789012345',url:'https://checkout.stripe.com/c/pay/test',status:'open'};sessions.set(s.id,s);return s;},retrieve:async id=>sessions.get(id),list:async()=>({data:[...sessions.values()]})}};
+ const stripe={taxRates:{retrieve:async()=>({active:true,inclusive:false,percentage:8.875})},checkout:{sessions:{create:async(params,options)=>{created.push({params,options});const s={id:'cs_test_123456789012345',url:'https://checkout.stripe.com/c/pay/test',status:'open'};sessions.set(s.id,s);return s;},retrieve:async id=>sessions.get(id),list:async()=>({data:[...sessions.values()]})}}};
  const service=createCheckoutService({db,stripe,origin:'https://example.com',taxRateId:'txr_test'});
  return {service,calls,created,sessions,stripe};
 }

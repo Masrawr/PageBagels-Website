@@ -3,10 +3,11 @@
  'use strict';
  const {node}=MenuCustomizer,$=s=>document.querySelector(s),storageKey='pagebagels-cart-v1';
  let cart=[],catalog=[],enabled=false,working=false,attempt=null;
+ try{attempt=sessionStorage.getItem('pagebagels-checkout-key');}catch{}
  try{const saved=JSON.parse(sessionStorage.getItem(storageKey)||'[]');if(Array.isArray(saved)&&saved.length<=30)cart=saved;}catch{}
  const save=()=>{try{sessionStorage.setItem(storageKey,JSON.stringify(cart));}catch{}};
  function lineValue(line){const p=catalog.find(p=>p.id===line.productId);if(!p)throw Error('Item no longer available');return {p,result:MenuModel.evaluate(p,line)};}
- function invalidate(){attempt=null;}
+ function invalidate(){attempt=null;try{sessionStorage.removeItem('pagebagels-checkout-key');}catch{}}
  function render(){
   const host=$('#cart-items');host.replaceChildren();let total=0,valid=true;
   if(!cart.length)host.append(node('p','Your order is empty.'));
@@ -43,19 +44,19 @@
    cart.push({productId:p.id,quantity:selection.quantity,variantId:selection.variantId,choices:selection.choices,removed:selection.removed});invalidate();save();render();
   }
  };
- $('#checkout-form').addEventListener('input',invalidate);
  $('#checkout-form').onsubmit=async e=>{
   e.preventDefault();if(working||!enabled||!e.target.reportValidity())return;
   working=true;render();e.target.inert=true;const button=$('#checkout-button');MenuMotion.feedback(button,'pending','Opening payment…');$('#checkout-status').textContent='Checking prices and pickup availability…';
   try {
    attempt=attempt||crypto.randomUUID();
+   try{sessionStorage.setItem('pagebagels-checkout-key',attempt);}catch{}
    const response=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:attempt,items:cart,customer:{name:$('#pickup-name').value,phone:$('#pickup-phone').value,email:$('#pickup-email').value}})});
    const data=await response.json();if(!response.ok)throw Error(data.error||'Checkout is unavailable.');
-   if(data.complete){$('#checkout-status').textContent='This order is already paid. Use your confirmation link or call the deli.';return;}
+   if(data.complete){const destination=new URL(data.confirmation,location.origin);if(destination.origin!==location.origin||destination.pathname!=='/order-confirmation.html')throw Error('Invalid confirmation link.');location.assign(destination.href);return;}
    const url=new URL(data.url);if(url.protocol!=='https:'||url.hostname!=='checkout.stripe.com')throw Error('Invalid payment destination.');
    location.assign(url.href);
   }catch(error){$('#checkout-status').textContent=error.message;MenuMotion.feedback(button,'error','Try again');
-   if(/expired/i.test(error.message))invalidate();
+   if(/expired|different order/i.test(error.message)){invalidate();$('#checkout-status').textContent+=' Click Continue to payment to start a new checkout.';}
   }finally{working=false;e.target.inert=false;render();}
  };
  if(new URLSearchParams(location.search).get('checkout')==='cancelled')$('#checkout-status').textContent='Payment was cancelled. Your items are still here.';

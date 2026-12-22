@@ -4,7 +4,7 @@
  * Manage the interactive menu in admin.html after configuring Supabase.
  * Edit colors, spacing, and fonts in styles.css.
  * This file handles the mobile navigation, menu filters, and unfinished links.
- * No installation or build tools required: open index.html in a browser.
+ * Run npm start after building; full ordering requires the server and account setup.
  */
 
 document.documentElement.classList.add('js-enabled');

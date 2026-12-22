@@ -1,5 +1,15 @@
 # Validation
 
+## December 21–22, 2026 — Pickup ordering and storefront branding
+
+- **62 automated checks passed**: 26 Node checks (menu, checkout service, HTTP routes and repository security), 14 DOM scenarios and 22 PostgreSQL scenarios. Commands: `npm test`, `npm run test:ui`, `npm run test:db`.
+- Payment tests cover authoritative database prices, stable checkout retries, paused pickup, rejected invalid selections, immutable order snapshots, signed-webhook rejection, payment/session/amount matching, refund reconciliation, owner-only controls and denied public order access. Stripe API responses are mocked; no real payment was made.
+- Chrome verified the actual local page and read-only owner menu, including Page Special at $11.99. An isolated menu fixture verified adding a $14.99 wrap without bacon, cart contents and contact fields at desktop and 320px width. The fixture did not connect Stripe or change publication data. Upright red lettering was checked after receiving the storefront banner photo.
+- 33 base prices now reflect the owner's photo-price approval; 102 products still require base or portion pricing. Cropped values were not inferred. Confirmed-price seed updates preserve non-null owner prices and run only once.
+- Production dependency audit reported **0 known vulnerabilities** at the time of the check. Gitleaks found no exposed secrets in the tracked/nonignored source snapshot. JavaScript syntax, HTML IDs/local assets, static packaging and whitespace checks passed.
+
+Remaining launch requirements: connect real Supabase Auth/PostgREST and Stripe test accounts, verify tax treatment, register and test the webhook, review/publish menu items, test a real counter workflow, then configure live accounts and hosting. No deployment, bank connection or live charge occurred. See [SETUP.md](SETUP.md).
+
 ## December 20, 2026 — Interaction design
 
 - **6 interaction scenarios passed**: four menu families and category filtering; original card/dialog identity and focus restoration; immediate pending, confirmed save success and failed-save feedback; preserved editor controls and reopening invalid collapsed fields; reduced animation with repeated use, interrupted toggles and reduced-motion/storage restrictions; mobile navigation and bounded elastic dragging.

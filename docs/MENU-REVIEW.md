@@ -1,3 +1,7 @@
+# Current pricing update — December 21, 2026
+
+The owner confirmed readable prices in the two latest attachments. `data/confirmed-prices.cjs` applies 33 base prices, breakfast bread/side/topping charges and included required alternatives. Special Sandwiches retain +$3 for either wrap or hero. The seed fills previously blank prices once and preserves existing owner edits. Cropped prices remain blank, and recipe differences still require review. The older notes below document the import history; references to all photo prices being excluded are superseded by this approval.
+
 # Historical menu transcription review
 
 Six user-supplied photographs are the source of the food catalog. Known original filenames are stored in `menu_sources`; the December 20 attachments are labeled by subject and date because their original filenames are unavailable. Each product includes a source ID and printed item number or named section locator. Overlapping breakfast-board rows link to existing products through review notes with their own source IDs. The actual photos remain in the original attachments. Keep your originals for owner review. No image files are included in public packaging.

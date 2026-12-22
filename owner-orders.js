@@ -38,8 +38,9 @@
  }
  async function change(button,fn){
   if(busy||!active)return;busy=true;button.disabled=true;MenuMotion.feedback(button,'pending','Saving…');
-  try{await fn();MenuMotion.pulse($('#pickup-owner-status'));}catch(error){say(error.message);MenuMotion.feedback(button,'error','Try again');}
-  finally{busy=false;button.disabled=false;}await refresh();
+  let saved=false;
+  try{await fn();saved=true;MenuMotion.pulse($('#pickup-owner-status'));}catch(error){say(error.message);MenuMotion.feedback(button,'error','Try again');}
+  finally{busy=false;button.disabled=false;}if(saved)await refresh();
  }
  $('#open-pickup').onclick=e=>change(e.currentTarget,()=>MenuAPI.rpc('set_pickup_availability',{is_open:true,minutes:Number($('#prep-minutes').value)}));
  $('#pause-pickup').onclick=e=>change(e.currentTarget,()=>MenuAPI.rpc('set_pickup_availability',{is_open:false,minutes:Number($('#prep-minutes').value)}));

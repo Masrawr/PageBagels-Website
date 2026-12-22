@@ -17,6 +17,6 @@ The public menu and owner studio share `motion.js`. The existing paper, navy and
 
 Animations last at most 320ms; repeated actions settle at 160ms and then 90ms. `prefers-reduced-motion` removes animation and elastic displacement while preserving feedback text, focus and state changes. Storage being unavailable does not prevent interaction.
 
-Use `/admin.html` on the local server to preview imported food items. The public menu still requires configured Supabase access and reviewed, published products. Nothing in the motion layer changes prices, publication rules or checkout availability.
+Use `/admin.html` on the local server to preview imported food items. The public menu still requires configured Supabase access and reviewed, published products. The motion layer does not decide prices or authorize payment. Pickup checkout is handled by the server described in [SETUP.md](SETUP.md).
 
 For verification commands and remaining limits, see [Testing](TESTING.md).

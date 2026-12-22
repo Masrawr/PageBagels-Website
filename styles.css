@@ -740,11 +740,13 @@ button[data-state="pending"]:disabled { opacity: .85; cursor: progress; }
   button:active:not(:disabled), .button:active, .button:hover { transform: none; }
 }
 
-/* Store lettering: replace with the supplied logo image when the original artwork is available. */
-.brand-name, .admin-brand { color: #f01824; font-family: Impact, 'Arial Black', sans-serif; font-weight: 900; font-style: italic; letter-spacing: .7px; text-transform: uppercase; text-shadow: 1px 1px 0 #bb0612, 2px 2px 0 #9a0610, 3px 3px 0 #73050c, 4px 5px 0 #182c3720; }
-.brand-name { font-size: clamp(22px, 3vw, 32px); }
-.brand-name > span { color: #e51120; font-size: .55em; letter-spacing: 2px; }
-.admin-brand span { color: inherit; }
+/* Upright red channel lettering based on the supplied storefront banner. */
+.brand-name { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; color: #f51c27; font-family: 'Arial Black', 'Avenir Next', Arial, sans-serif; font-weight: 900; font-style: normal; text-transform: uppercase; line-height: 1; }
+.brand-name > .brand-page { margin: 0 0 0 2px; font-size: 10px; letter-spacing: 5px; color: #a32227; text-shadow: none; }
+.brand-name > .brand-row { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 31px; letter-spacing: -.6px; text-shadow: 0 1px 0 #d5101b, 1px 2px 0 #a80a14, 2px 3px 0 #79070e, 0 0 8px #f51c2726; }
+.brand-row .brand-deli { color: #d91622; font-size: 16px; letter-spacing: -.5px; -webkit-text-stroke: 2px #fffdf7; paint-order: stroke fill; text-shadow: 1px 2px 0 #9c0912, 0 0 3px #9c091250; }
+.admin-brand { font-style: normal; text-decoration: none; }
+.admin-brand .brand-row { color: #f51c27; }
 #menu { padding-top: 40px; }
 #menu h1 { font-size: clamp(32px,4vw,48px); }
 #menu .section-heading p { margin-top: 12px; }
@@ -767,7 +769,8 @@ button[data-state="pending"]:disabled { opacity: .85; cursor: progress; }
 .quick-price { padding: 16px; background: var(--paper); border: 1px solid var(--line); margin-block: 18px; }
 @media (max-width: 650px) {
  .header-inner { gap: 12px; }
- .brand-name { font-size: 24px; }
+ .brand-name > .brand-row { font-size: 27px; gap: 6px; }
+ .brand-row .brand-deli { font-size: 14px; }
  #menu .section-heading { align-items: start; }
  .container { width: calc(100% - 32px); }
 }

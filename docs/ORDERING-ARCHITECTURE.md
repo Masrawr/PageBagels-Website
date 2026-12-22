@@ -1,51 +1,35 @@
-# Menu and ordering architecture
+# Pickup ordering architecture
 
-Implemented November 30, 2026. Supabase PostgreSQL is the menu authority once configured; the static site reads published data, and the owner studio uses Supabase Auth plus RLS for edits. This replaces the previous priced sample-cart prototype. The payment provider remains undecided; Toast is neither assumed nor integrated.
+The browser handles menu selection. Supabase holds the menu and immutable order-item snapshots. The Node service creates Stripe Checkout sessions and verifies payments. The owner dashboard reads paid orders through authenticated database RPCs.
 
-## Schema proposal implemented
+## Price and payment flow
 
-| Relation | Responsibility |
-| --- | --- |
-| `categories` → `products` | Menu organization, independent category publication, product availability, draft approval, nullable current price |
-| `ingredients` + `product_ingredients` | Deduplicated ingredient names and ordered, individually removable defaults |
-| `option_groups` + `option_choices` | Bread/cheese/topping/sauce/etc. choices with nullable additional charges and availability |
-| `product_option_groups` | Explicit applicability, minimum/maximum selections and ordering per product |
-| `product_variants` | Complete portion price, unit, quantity minimum/maximum/step, serving range, pieces and variety count |
-| `menu_sources` + `import_issues` | Historical filename/section provenance, uncertainty, written resolutions |
-| `private.menu_import_batches` | One-time import identity; seed replay cannot restore owner-deleted defaults |
-| `menu_admins` | Trusted membership in the administrator allowlist; inaccessible to client table writes |
-| `menu_audit` | Append-only actor/time/before/after records for menu and review mutations |
-| `orders` | Future order identity, idempotency, monetary totals and independent fulfillment/payment status |
-| `order_items` | Immutable names, variant/portion snapshot, quantity, unit price, line total and instructions |
-| `order_item_ingredients` | Immutable included and removed default ingredient snapshots |
-| `order_item_options` | Immutable selected group/choice labels and charges |
+1. The public menu reads only published, available, approved items from Supabase, with published categories and resolved product review notes.
+2. The cart submits product, portion, choice and removal IDs plus quantity and pickup contact details. Browser prices and names are not accepted as authoritative.
+3. `prepare_pickup_order` runs only for the server role. It locks the menu during validation, calls `quote_menu_item`, and snapshots names, portions, included/removed ingredients, options and prices in one database transaction. Retry keys are serialized and bound to their original payload.
+4. Stripe Checkout receives the stored line prices and the configured exclusive tax rate. A stable Stripe idempotency key prevents retries from creating another session for the same order. Contact information stays out of browser storage.
+5. A signed Stripe webhook retrieves the Checkout Session from Stripe, verifies paid status/currency, and records payment only if session, subtotal, tax and total match the order. Repeated events do not reset order progress.
+6. The confirmation page independently retrieves verified status through the server. Visiting a success URL cannot mark an order paid. Its response contains only order number, status, total/refund amount and estimated time, not contact data or item details.
+7. Only paid orders enter the authenticated owner queue. Owners move them through accepted → preparing → ready → completed, or cancel. Full refunds received from Stripe mark the order refunded/cancelled. Partial refunds are displayed; refunds cannot be initiated by the public API.
 
-Prices are integer USD cents and may be null in the catalog. No historical prices are imported. A variant's complete price replaces its parent base price. Option charges add to that unit price before multiplying by quantity; removals have no automatic refund. Unknown prices/charges are never coalesced to zero. History prices are nonnull and snapshot tables have no cascading catalog foreign keys, so catalog changes cannot rewrite previous purchases. The future trusted order writer must populate all snapshots transactionally.
+The older `quote_menu_item` response still has `checkout_enabled: false`: a standalone quote is not payment authorization. The new `/api/checkout` service is the only path to a paid pickup order.
 
-## Read and write boundaries
+## Operations
 
-Every public table has RLS enabled. Public readers can see only approved, published, available products under published categories and with no unresolved product review issues. Defaults, groups, ingredients, choices and portions are scoped through visible product relationships; unavailable choices/portions are hidden. Draft source material/review notes and audit/history are not public.
+- Pickup starts closed. An owner opens it for a 12-hour window and chooses a preparation estimate. Pausing stops new order creation, but already reserved checkout sessions can still complete for about 31 minutes.
+- Orders are paid before kitchen preparation. This release does not reserve limited inventory or require separate staff acceptance before payment. Staff must keep availability accurate and refund any order they cannot fulfill.
+- The owner queue polls every 15 seconds while its tab is visible. No printer, text notification or background alarm is connected. Use a dedicated counter screen.
+- Stripe handles card entry and configured email receipts. The store handles fulfillment and refunds. No delivery charge, marketplace commission or application markup is added by this code; Stripe processing fees still apply to the merchant.
+- One owner-confirmed exclusive Stripe tax rate applies to all online items. Different product tax classes require an extension before those products are enabled online.
 
-A private security-definer helper checks the server-controlled administrator table with a pinned empty search path. Browser-supplied user metadata cannot grant access. Enrolled administrators have menu editing rights; ordinary authenticated accounts do not. Browser roles have no order/history write privileges. Snapshot/audit mutations are blocked even for otherwise privileged edits by immutability triggers.
+## Access and hosting
 
-`save_menu_product` saves the product, defaults, group limits, choice charges/availability and portion fields in one database transaction and returns the product to pending/unpublished. The owner can resolve notes, approve transcription and publish it separately. The publication trigger refuses unresolved product issues. RLS also hides a published product if a new unresolved issue is later added. All menu changes are audited.
+`SUPABASE_SECRET_KEY`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are private server environment values. The browser receives only the Supabase URL and publishable key. Owner authentication tokens stay in page memory, and server/SQL authorization is independent of UI controls.
 
-The admin page is a public static shell; its content is not a security boundary. Authenticated requests and RLS protect actual data. The special unconfigured preview reads local draft JSON only on localhost; packaging excludes that JSON entirely. Admin sessions use memory-only access tokens with reauthentication after expiry/reload; there are no client secrets.
+Customer order tables have no public read or write access. Payment functions are executable only by `service_role`; owner operations check `private.is_admin()`. Snapshot rows cannot be edited after creation. Owner accounts should be limited to trusted staff, with backups and periodic review of access and order retention.
 
-## Customization and authoritative pricing
+The Node server serves an explicit `dist/` allowlist, with security headers and same-origin checkout requests. Rate limits are in memory for one server instance. Set trusted proxy hops correctly; a multi-instance deployment should use a shared limiter before scaling. Stripe webhook failures return errors so Stripe can retry.
 
-The customer interface uses native dialogs, starts every default ingredient checked, and records unchecked ingredients as removals. Only assigned option groups appear. It enforces group counts, choice availability, integer quantity, portion minimum/maximum and quantity increments. A blank charge displays as pending. No client path can submit an order.
+Local read-only menu preview is restricted to an unconfigured local origin and loopback connection. It never becomes a hosted public fallback for draft menu items.
 
-`quote_menu_item` independently validates IDs, public visibility, variant applicability, all min/max rules, option availability, ingredient removal permissions and required prices in PostgreSQL. It rejects unrelated/duplicate choices, unknown prices and unknown portion units/minimums. Products with all portions unavailable cannot fall back to their base price. It always returns checkout disabled and tax unknown. Client estimates are for presentation only; this quote is not an expiring reservation or payment authorization.
-
-## Separate future checkout service
-
-No payment SDK, checkout endpoint, Toast adapter or secret is included. Do not enable a button alone to make ordering live. A later trusted service must:
-
-1. Re-read and validate the catalog in its order transaction, including capacity, pickup windows, preparation lead times and operational availability.
-2. Compute authoritative taxes/fees, validate the complete configuration and issue an expiring quote with a menu version.
-3. Create an idempotent order, item snapshots, default/removal snapshots and selected-option snapshots transactionally; no browser-supplied totals may be trusted.
-4. Use a separately selected provider for hosted payment; verify signed callbacks and reconcile retries, refunds and failures. A success redirect is not payment proof.
-5. Implement staff acceptance, operational alerts, payment/fulfillment state transitions and customer order authorization before fulfillment.
-
-The history schema is a foundation, not a complete operational ordering system. Tax rules, contact-data handling, retention, customer tracking, store hours/capacity, payment records/webhook deduplication and kitchen/POS delivery require separate implementation and testing. Backend secret keys, if needed later, belong only in a server secret store.
+See [SETUP.md](SETUP.md) to configure accounts, test payments and deploy.

@@ -28,7 +28,7 @@ function createCheckoutService({db,stripe,origin,taxRateId}) {
     const order=await db.rpc('prepare_pickup_order',{request_key:key,payload});
     if(order.session_id) {
       const existing=await stripe.checkout.sessions.retrieve(order.session_id);
-      if(existing.payment_status==='paid') {await complete(existing);return {complete:true};}
+      if(existing.payment_status==='paid') {await complete(existing);return {complete:true,confirmation:`/order-confirmation.html?session_id=${encodeURIComponent(existing.id)}`};}
       if(existing.status!=='open'||!existing.url)throw Error('Checkout expired. Start a new checkout.');
       return {url:existing.url};
     }

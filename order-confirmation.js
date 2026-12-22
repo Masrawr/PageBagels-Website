@@ -8,7 +8,7 @@ async function updateOrder(){
   const response=await fetch(`/api/order-status?session_id=${encodeURIComponent(session||'')}`,{cache:'no-store'});
   const order=await response.json();if(!response.ok)throw Error(order.error);
   if(!['paid','refunded'].includes(order.paymentStatus)){heading.textContent='Payment not confirmed';statusText.textContent='Do not place another order yet. Refresh or call the deli if you have a payment receipt.';return;}
-  try{sessionStorage.removeItem('pagebagels-cart-v1');}catch{}
+  try{sessionStorage.removeItem('pagebagels-cart-v1');sessionStorage.removeItem('pagebagels-checkout-key');}catch{}
   heading.textContent=`Order #${order.number}`;
   const labels={accepted:'Paid · received by the deli',preparing:'Preparing your order',ready:'Ready for pickup',completed:'Collected',cancelled:'Order cancelled'};
   statusText.textContent=labels[order.status]||order.status;
