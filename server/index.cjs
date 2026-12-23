@@ -26,8 +26,14 @@ app.use((req,res,next)=>{
 const db={
  async request(route,{method='GET',body}={}) {
    const response=await fetch(`${supabase}/rest/v1/${route}`,{method,headers:{apikey:env.SUPABASE_SECRET_KEY,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
-   const result=await response.json();
-   if(!response.ok){const error=new Error(result.code==='P0001'?result.message:'The store service is unavailable. Please try again.');throw error;}
+   // PostgREST returns no JSON for successful void functions (including payment writes).
+   const raw=await response.text();
+   let result=null;
+   if(raw.trim()){
+     try{result=JSON.parse(raw);}
+     catch{throw Error('The store service is unavailable. Please try again.');}
+   }
+   if(!response.ok)throw Error(result?.code==='P0001'?result.message:'The store service is unavailable. Please try again.');
    return result;
  },
  rpc(name,body){return this.request(`rpc/${name}`,{method:'POST',body});},
