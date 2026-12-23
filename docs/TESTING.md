@@ -1,5 +1,14 @@
 # Validation
 
+## December 22, 2026 — Setup handoff after Stripe account setup
+
+- The owner reported completing Stripe setup. This is not evidence that website credentials, webhooks, tax configuration, business activation or bank details have been verified.
+- **4 setup-check tests passed**: menu versus payment requirements, invalid key types/origins, test/live classification, and non-disclosure of valid or malformed setting values. Command: `node --test tests/setup.test.cjs`.
+- `npm run setup:check` correctly reported missing Supabase and Stripe application settings in the local checkout. It makes no network requests and checks format/presence only; exit code 1 means settings still need attention.
+- JavaScript syntax, static packaging and whitespace checks passed. The README, private environment template and setup guides now direct setup through Supabase, menu publication, Stripe test checkout, then hosting/live launch.
+
+No Supabase project, migrations, owner accounts, payment, refund or deployment was changed or tested remotely during this documentation update. Follow [SUPABASE-SETUP.md](SUPABASE-SETUP.md) next. Earlier test runs below remain historical evidence.
+
 ## December 21–22, 2026 — Pickup ordering and storefront branding
 
 - **62 automated checks passed**: 26 Node checks (menu, checkout service, HTTP routes and repository security), 14 DOM scenarios and 22 PostgreSQL scenarios. Commands: `npm test`, `npm run test:ui`, `npm run test:db`.

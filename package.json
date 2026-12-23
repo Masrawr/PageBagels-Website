@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server/index.cjs",
     "build": "node scripts/package-static.cjs",
+    "setup:check": "node --env-file-if-exists=.env scripts/check-setup.cjs",
     "test": "node --test tests/*.test.cjs",
     "test:ui": "node scripts/test-ui.cjs && node scripts/test-interactions.cjs && node scripts/test-cart.cjs && node scripts/test-owner-orders.cjs",
     "test:db": "node scripts/test-database.mjs && node scripts/test-pickup-database.mjs"

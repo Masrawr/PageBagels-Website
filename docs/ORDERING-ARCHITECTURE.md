@@ -32,4 +32,6 @@ The Node server serves an explicit `dist/` allowlist, with security headers and 
 
 Local read-only menu preview is restricted to an unconfigured local origin and loopback connection. It never becomes a hosted public fallback for draft menu items.
 
-See [SETUP.md](SETUP.md) to configure accounts, test payments and deploy.
+The Stripe plugin/MCP connection is for development assistance only; the website authenticates separately with its private environment settings. Hosted Checkout needs a server secret key, webhook signing secret and tax-rate ID, but no Stripe publishable key in this implementation.
+
+Run `npm run setup:check` to check local setting formats without printing values or contacting either provider. It is not a connectivity or launch-readiness test. Start with [SUPABASE-SETUP.md](SUPABASE-SETUP.md), then [SETUP.md](SETUP.md) for payment testing and deployment.

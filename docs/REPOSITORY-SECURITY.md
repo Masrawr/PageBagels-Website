@@ -35,7 +35,9 @@ The staged check examines the index; stage intended edits before relying on it. 
 
 ## Public browser configuration
 
-`supabase-config.js` deliberately remains tracked: the browser must receive its project URL and **publishable** key. It currently contains empty values. Never put a Supabase secret/service-role key, database password, access token, private key or customer export in any browser-delivered file. Ignoring a secret-containing file does not make it safe to ship to browsers. Keep Supabase RLS and owner authorization enabled; hiding admin HTML or SQL source is not an access-control mechanism.
+`supabase-config.js` deliberately remains tracked as an empty fallback. Leave it blank when using `npm start`: the server generates its response from `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the private environment. Only that URL and **publishable** key go to the browser. Never put a Supabase secret/service-role key, database password, access token, private key or customer export in any browser-delivered file. Ignoring a secret-containing file does not make it safe to ship to browsers. Keep Supabase RLS and owner authorization enabled; hiding admin HTML or SQL source is not an access-control mechanism.
+
+Use `npm run setup:check` for a local check that reports setting names and format status without printing values. It does not verify credentials remotely or replace a secret scan. The Stripe plugin/MCP login is separate from the website's server credentials; never add MCP OAuth tokens to application configuration.
 
 Continue to publish only `dist/`, built by `node scripts/package-static.cjs`. The allowlist keeps drafts, SQL, tests, documentation, security tooling and credentials out of the deployed files. A public GitHub repository still exposes its tracked source separately.
 
